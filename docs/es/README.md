@@ -1,6 +1,6 @@
-# Documentación FIELD
+# Documentación F.I.E.L.D.
 
-FIELD significa Forward-deployed Implementation, Engineering, Learning & Delivery.
+F.I.E.L.D. significa Forward-deployed Implementation, Engineering, Learning & Delivery.
 
 El inglés es canónico y el español se mantiene en paralelo en docs/es/. La documentación para personas debe estar disponible en ambos idiomas; los identificadores de máquina permanecen estables.
 

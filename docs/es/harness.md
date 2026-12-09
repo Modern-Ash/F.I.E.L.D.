@@ -1,27 +1,27 @@
-# Arquitectura del harness FIELD
+# Arquitectura del harness F.I.E.L.D.
 
 **Estado: Propuesta.** Este documento define el ciclo previsto entre runtimes. No afirma que la CLI, el almacenamiento de sesiones o los adaptadores ya estén implementados. Los contratos de etapas y artefactos siguen siendo propuestas hasta su revisión.
 
 ## Objetivos de diseño
 
 - Continuar un engagement entre sesiones nuevas del agente usando archivos del proyecto, no el historial del chat.
-- Dar a un runtime de agente seleccionado un método FIELD portable y una tarea acotada por vez.
+- Dar a un runtime de agente seleccionado un método F.I.E.L.D. portable y una tarea acotada por vez.
 - Mantener visibles la evidencia, las decisiones, la autoridad y las preguntas sin resolver.
-- Hacer útiles las operaciones locales sin que FIELD llame a APIs de modelos ni almacene credenciales del proveedor.
+- Hacer útiles las operaciones locales sin que F.I.E.L.D. llame a APIs de modelos ni almacene credenciales del proveedor.
 - Detenerse ante información esencial faltante o una decisión que corresponda a una persona responsable.
 
 ## Límites entre componentes
 
 | Componente | Es responsable de | No es responsable de |
 |---|---|---|
-| Núcleo FIELD | Contratos de etapas y artefactos, instrucciones, plantillas, reglas del ciclo y criterios de validación | Aprobación de negocio, credenciales del proveedor o ejecución de un modelo |
+| Núcleo F.I.E.L.D. | Contratos de etapas y artefactos, instrucciones, plantillas, reglas del ciclo y criterios de validación | Aprobación de negocio, credenciales del proveedor o ejecución de un modelo |
 | Adaptador de runtime | Skill, agente, comando nativo o fallback documentado por archivo de instrucciones para el runtime elegido | El método canónico o el registro durable del proyecto |
-| CLI y scripts FIELD | Inicializar un workspace; inspeccionar, validar y actualizar el estado local; preparar handoffs | Elegir modelo/proveedor, llamar APIs o tomar decisiones de aprobación |
-| Modelo/proveedor | Capacidades y ejecución configuradas por el usuario dentro del runtime seleccionado | La fuente de verdad de FIELD o los derechos de decisión de la organización |
+| CLI y scripts F.I.E.L.D. | Inicializar un workspace; inspeccionar, validar y actualizar el estado local; preparar handoffs | Elegir modelo/proveedor, llamar APIs o tomar decisiones de aprobación |
+| Modelo/proveedor | Capacidades y ejecución configuradas por el usuario dentro del runtime seleccionado | La fuente de verdad de F.I.E.L.D. o los derechos de decisión de la organización |
 | Responsables humanos | Aportar contexto, validar el trabajo, aceptar responsabilidades operativas y decidir dentro de su autoridad | Completar automáticamente decisiones mediante el harness |
 | Planificador/evaluador opcional | Descomponer trabajo complejo o evaluar evidencia de forma independiente contra criterios explícitos | Aprobar, aceptar el trabajo operativo o exigir un patrón multiagente |
 
-El workspace dentro de `.field/` es la fuente durable del estado del engagement. La conversación con el agente es contexto temporal de trabajo. Un adaptador de runtime dirige al agente a las instrucciones FIELD y los registros del workspace; debe ser delgado y no bifurcar el método.
+El workspace dentro de `.field/` es la fuente durable del estado del engagement. La conversación con el agente es contexto temporal de trabajo. Un adaptador de runtime dirige al agente a las instrucciones F.I.E.L.D. y los registros del workspace; debe ser delgado y no bifurcar el método.
 
 ## Ciclo de vida
 
@@ -39,10 +39,10 @@ flowchart TD
 
 | Paso | Entradas | Acción | Salida durable | Límite y recuperación |
 |---|---|---|---|---|
-| Inicializar | Directorio destino, idioma, runtime, nombre del engagement | Inspeccionar conflictos y luego crear el workspace FIELD seleccionado | Instrucciones, plantillas localizadas, registros `.field/`, manifiesto | Informar conflictos antes de escribir; no sobrescribir silenciosamente |
+| Inicializar | Directorio destino, idioma, runtime, nombre del engagement | Inspeccionar conflictos y luego crear el workspace F.I.E.L.D. seleccionado | Instrucciones, plantillas localizadas, registros `.field/`, manifiesto | Informar conflictos antes de escribir; no sobrescribir silenciosamente |
 | Reanudar | `FIELD.md`, manifiesto, tarea activa, registros de evidencia/decisiones y último handoff | Reconstruir el estado actual y mostrárselo al usuario | Resumen de reanudación; no inferir decisiones nuevas | Si el estado falta o es inconsistente, informar la brecha y detenerse antes de modificar el registro |
 | Orientar | Resumen de reanudación y pedido actual | Identificar etapa/gate, responsables, evidencia, bloqueos y decisión actual | Una próxima tarea propuesta | Agrupar preguntas esenciales y esperar si hacen falta respuestas |
-| Derivar | Pedido, estado e IDs de contratos | Elegir la tarea FIELD pertinente más pequeña; se pueden omitir etapas con justificación | Descripción de tarea con artefacto y verificaciones esperadas | No forzar una cascada ni abrir varias tareas activas por defecto |
+| Derivar | Pedido, estado e IDs de contratos | Elegir la tarea F.I.E.L.D. pertinente más pequeña; se pueden omitir etapas con justificación | Descripción de tarea con artefacto y verificaciones esperadas | No forzar una cascada ni abrir varias tareas activas por defecto |
 | Ejecutar | Descripción de tarea, evidencia suministrada, archivos autorizados | Trabajar dentro del alcance y autoridad indicados | Borrador de artefacto o cambios de código con afirmaciones trazables | Etiquetar hechos, inferencias, supuestos, propuestas y pendientes |
 | Verificar | Artefactos modificados, fuentes y criterios explícitos | Comprobar integridad y límites de evidencia; evaluación independiente solo si se justifica | Hallazgos y revisiones sugeridas | Evidencia ausente o contradictoria es una brecha, nunca una aprobación automática |
 | Guardar y hacer handoff | Estado, cambios, hallazgos y bloqueos | Guardar estado fuera del chat y preparar una próxima acción acotada | Registros actualizados y handoff de sesión | El trabajo interrumpido sigue En progreso o Bloqueado |
