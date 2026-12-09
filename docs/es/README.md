@@ -17,3 +17,6 @@ El inglés es canónico y el español se mantiene en paralelo en docs/es/. La do
 Estados de artefactos: Draft, Evidence-backed, Proposed, Unresolved, Owner-validated, Approved. Nunca marques un artefacto como validado o aprobado sin confirmación explícita de la persona responsable.
 
 [Documentación en inglés](../en/README.md)
+
+
+Validación: [Validación](validacion.md).

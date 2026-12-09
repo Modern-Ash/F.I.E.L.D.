@@ -1,5 +1,9 @@
 # Design references and attribution
 
+<!-- language-link -->
+[Español](../es/references.md)
+
+
 F.I.E.L.D. is an independent project, not affiliated with or endorsed by the sources below. It adapts concepts and public examples; it does not claim their code, names, or methods.
 
 ## Spec Kit as an installer and workflow reference

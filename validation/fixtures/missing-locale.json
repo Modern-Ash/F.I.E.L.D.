@@ -1,0 +1,7 @@
+{
+  "id": "sample-artifact",
+  "stage": "F",
+  "labels": {
+    "en": "Sample artifact"
+  }
+}

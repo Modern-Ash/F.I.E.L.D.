@@ -1,5 +1,9 @@
 # ADR 0001: Límites del harness F.I.E.L.D. y estado durable
 
+<!-- language-link -->
+[English](../../en/decisions/0001-harness-boundaries.md)
+
+
 - **Estado:** Propuesta
 - **Fecha:** 2026-12-09
 - **Responsables de decisión:** Sin resolver

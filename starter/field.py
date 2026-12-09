@@ -229,6 +229,12 @@ def build_parser():
     init = commands.add_parser("init", help="Create a F.I.E.L.D. workspace / Crear un workspace F.I.E.L.D.")
     init.add_argument("target", nargs="?", help="Destination directory")
 
+    validate = commands.add_parser(
+        "validate",
+        help="Validate contracts, localized docs, links, and adapters / Validar contratos, documentación, enlaces y adaptadores",
+    )
+    validate.add_argument("root", nargs="?", help="Repository root / Raíz del repositorio")
+
     for name, help_text in (
         ("status", "Show durable engagement and session state / Mostrar el estado durable"),
         ("resume", "Read the latest handoff / Leer el último handoff"),
@@ -272,6 +278,9 @@ def main():
             run_resume(data)
         elif args.command == "handoff":
             run_handoff(args)
+        elif args.command == "validate":
+            import field_validate
+            raise SystemExit(field_validate.main([args.root] if args.root else []))
     except (OSError, ValueError) as exc:
         print(f"F.I.E.L.D.: {exc}", file=sys.stderr)
         raise SystemExit(2) from exc

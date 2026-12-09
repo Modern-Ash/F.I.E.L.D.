@@ -1,5 +1,9 @@
 # ADR 0001: F.I.E.L.D. harness boundaries and durable state
 
+<!-- language-link -->
+[Español](../../es/decisions/0001-harness-boundaries.md)
+
+
 - **Status:** Proposed
 - **Date:** 2026-12-09
 - **Decision owners:** Unresolved

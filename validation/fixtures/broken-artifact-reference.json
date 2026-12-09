@@ -1,0 +1,9 @@
+{
+  "stages": [
+    {
+      "id": "F",
+      "artifacts": ["missing-artifact"]
+    }
+  ],
+  "registered_artifacts": []
+}

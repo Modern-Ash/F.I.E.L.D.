@@ -29,3 +29,6 @@ Choose the agent runtime here. Configure its model and provider in that runtime.
 Template catalogs: [English](../templates/en/index.md) · [Español](../templates/es/index.md).
 
 Canonical coordinator: [English](../agent/coordinator.en.md) · [Español](../agent/coordinator.es.md).\n\nSee [Spanish guide](README.es.md) and [agent registry](agents.json).
+
+
+Validation: [Repository validation](../docs/en/validation.md).

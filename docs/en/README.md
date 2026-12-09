@@ -17,3 +17,6 @@ English is canonical. Spanish is maintained in parallel under docs/es/. Human-fa
 Artifact statuses: Draft, Evidence-backed, Proposed, Unresolved, Owner-validated, Approved. Never mark an artifact validated or approved without explicit confirmation from the accountable person.
 
 [Spanish documentation](../es/README.md)
+
+
+Validation: [Validation](validation.md).
