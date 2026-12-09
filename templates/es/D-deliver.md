@@ -16,6 +16,8 @@ Usa estas secciones para los artefactos de la etapa D. Conserva el ID tal como e
 - Fuentes / evidencia:
 - Supuestos:
 - Preguntas abiertas:
+- Clasificación de cada afirmación relevante: Hecho (Fact) | Inferencia (Inference) | Supuesto (Assumption) | Propuesta (Proposal) | Sin resolver (Unresolved)
+- Registro de decisión, si corresponde: decisión | clasificación | fuente | responsable de decisión | estado de aprobación
 
 ### Notas de trabajo
 [Reemplaza las indicaciones con información respaldada por fuentes. Marca como Propuesto o Sin resolver lo que no esté sustentado. Enlaza evidencia con referencias estables. No inventes responsables, aprobaciones, fechas, políticas ni resultados.]

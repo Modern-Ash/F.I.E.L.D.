@@ -16,6 +16,8 @@ Use these sections for the E stage artifacts. Keep the artifact ID as written; I
 - Sources / evidence:
 - Assumptions:
 - Open questions:
+- Claim classification per material statement: Fact | Inference | Assumption | Proposal | Unresolved
+- Decision record, if applicable: decision | classification | source | decision owner | approval status
 
 ### Work notes
 [Replace prompts with sourced information. Mark unsupported items Proposed or Unresolved. Link evidence by stable reference. Do not invent owners, approvals, dates, policies, or results.]
