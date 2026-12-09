@@ -10,15 +10,23 @@ HERE = Path(__file__).resolve().parent
 AGENTS = json.loads((HERE / "agents.json").read_text(encoding="utf-8"))["agents"]
 
 def ask_language():
-    answer = input("Language / Idioma: 1) English [default]  2) Español\n> ").strip().lower()
-    return "es" if answer in {"2", "es", "español", "spanish"} else "en"
+    while True:
+        answer = input("Language / Idioma: 1) English [default]  2) Español\n> ").strip().lower()
+        if answer in {"", "1", "en", "english"}:
+            return "en"
+        if answer in {"2", "es", "español", "spanish"}:
+            return "es"
+        print("Invalid selection / Selección inválida.")
 
 def slugify(value):
     value = re.sub(r"[^a-zA-Z0-9]+", "-", value.strip()).strip("-").lower()
     return value or "field-engagement"
 
-def select_agent():
-    print("Choose agent runtime / Elegí runtime del agente:")
+def select_agent(language):
+    prompt = "Choose agent runtime / Elegí runtime del agente:"
+    if language == "es":
+        prompt = "Elegí runtime del agente / Choose agent runtime:"
+    print(prompt)
     for i, agent in enumerate(AGENTS, 1):
         print(f"  {i}) {agent['label']}")
     while True:
@@ -58,33 +66,53 @@ def main():
     args = parser.parse_args()
 
     language = ask_language()
-    agent = select_agent()
+    agent = select_agent(language)
     name = input("Engagement name / Nombre del engagement: ").strip()
     if not name:
         raise SystemExit("Name required / El nombre es obligatorio.")
     default_target = slugify(name)
-    target = Path(args.target or input(
-        f"Destination / Destino (default: {default_target}): "
-    ).strip() or default_target).expanduser().resolve()
+    target_input = args.target
+    if not target_input:
+        target_input = input(
+            f"Destination / Destino (default: {default_target}): "
+        ).strip() or default_target
+    target = Path(target_input).expanduser().resolve()
 
-    outputs = {
-        agent["instruction_file"]: instruction_text(language),
-        "FIELD.md": (
+    if language == "es":
+        field_doc = (
+            f"# Engagement FIELD: {name}\n\n"
+            f"- Idioma / Language: Español\n- Runtime del agente / Agent runtime: {agent['label']}\n"
+            "- Modelo/proveedor: se configura en el agente; FIELD no lo gestiona\n"
+            "- Etapa actual: F — Enmarcar la misión\n- Estado: Draft\n\n"
+            "Completa .field/mission.md. Conserva evidencia y decisiones en sus registros.\n"
+        )
+        records = {
+            ".field/mission.md": "# Misión\n\nEstado: Draft\n\n",
+            ".field/evidence.md": "# Evidencia\n\nEstado: Draft\n\n",
+            ".field/decisions.md": "# Decisiones\n\nEstado: Draft\n\n",
+            ".field/handoffs.md": "# Handoffs\n\nEstado: Draft\n\n",
+            ".field/session-handoff.md": "# Handoff de sesión\n\nEstado: Draft\n\n",
+        }
+        created = "Espacio FIELD creado"
+    else:
+        field_doc = (
             f"# FIELD engagement: {name}\n\n"
-            f"- Language / Idioma: {'Español' if language == 'es' else 'English'}\n"
-            f"- Agent runtime: {agent['label']}\n"
+            f"- Language: English\n- Agent runtime: {agent['label']}\n"
             "- Model/provider: configured in the selected agent; not managed by FIELD\n"
-            "- Current stage: F — Frame the mission\n"
-            "- Status: Draft\n\n"
-            "Complete .field/mission.md first. Keep evidence and decisions in their records.\n"
-        ),
-        ".field/mission.md": "# Mission / Misión\n\nStatus / Estado: Draft\n\n",
-        ".field/evidence.md": "# Evidence / Evidencia\n\nStatus / Estado: Draft\n\n",
-        ".field/decisions.md": "# Decisions / Decisiones\n\nStatus / Estado: Draft\n\n",
-        ".field/handoffs.md": "# Handoffs\n\nStatus / Estado: Draft\n\n",
-        ".field/session-handoff.md": "# Session handoff / Handoff de sesión\n\nStatus / Estado: Draft\n\n"
-    }
-    conflicts = [str(Path(k)) for k in outputs if (target / k).exists()]
+            "- Current stage: F — Frame the mission\n- Status: Draft\n\n"
+            "Complete .field/mission.md. Keep evidence and decisions in their records.\n"
+        )
+        records = {
+            ".field/mission.md": "# Mission\n\nStatus: Draft\n\n",
+            ".field/evidence.md": "# Evidence\n\nStatus: Draft\n\n",
+            ".field/decisions.md": "# Decisions\n\nStatus: Draft\n\n",
+            ".field/handoffs.md": "# Handoffs\n\nStatus: Draft\n\n",
+            ".field/session-handoff.md": "# Session handoff\n\nStatus: Draft\n\n",
+        }
+        created = "FIELD workspace created"
+
+    outputs = {agent["instruction_file"]: instruction_text(language), "FIELD.md": field_doc, **records}
+    conflicts = [str(Path(item)) for item in outputs if (target / item).exists()]
     if conflicts:
         print("Refusing to overwrite / No se sobrescriben archivos:")
         print("\n".join(f"- {item}" for item in conflicts))
@@ -95,7 +123,7 @@ def main():
         path = target / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
-    print(f"FIELD workspace created / Espacio FIELD creado: {target}")
+    print(f"{created} / Workspace: {target}")
     print(f"Agent: {agent['label']} | Language / Idioma: {language}")
     print("Review generated instructions before use / Revisá las instrucciones antes de usarlas.")
 
