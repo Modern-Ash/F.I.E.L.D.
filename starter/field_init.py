@@ -60,6 +60,13 @@ def instruction_text(language):
         "blockers, and one bounded next action.\n"
     )
 
+def agent_instruction(language, agent):
+    content = instruction_text(language)
+    if agent["id"] == "cursor":
+        frontmatter = "---\ndescription: FIELD engagement workflow\nalwaysApply: true\n---\n\n"
+        return frontmatter + content
+    return content
+
 def main():
     parser = argparse.ArgumentParser(description="Create a FIELD engagement workspace.")
     parser.add_argument("target", nargs="?", help="Destination directory")
@@ -111,7 +118,7 @@ def main():
         }
         created = "FIELD workspace created"
 
-    outputs = {agent["instruction_file"]: instruction_text(language), "FIELD.md": field_doc, **records}
+    outputs = {agent["instruction_file"]: agent_instruction(language, agent), "FIELD.md": field_doc, **records}
     conflicts = [str(Path(item)) for item in outputs if (target / item).exists()]
     if conflicts:
         print("Refusing to overwrite / No se sobrescriben archivos:")
