@@ -1,6 +1,6 @@
-# FIELD method
+# F.I.E.L.D. method
 
-FIELD is modular, not a mandatory waterfall. Use the smallest useful process. A skipped stage needs evidence that its exit conditions are already met and a recorded rationale.
+F.I.E.L.D. is modular, not a mandatory waterfall. Use the smallest useful process. A skipped stage needs evidence that its exit conditions are already met and a recorded rationale.
 
 ## F — Frame the mission
 Clarify the business problem, outcome, affected operators, decision owner, and opportunity hypothesis.
@@ -19,7 +19,7 @@ Gate G2 — Build-ready: scope, owners, safeguards, test cases, acceptance crite
 
 ## L — Launch a bounded loop
 Build and test a bounded workflow with representative cases, human review, user guidance, and support. Compare evidence to baseline.
-Artifacts: Minimum Viable Loop; Case Replay Pack; evaluation results; Field Signal Log; adoption plan; pilot decision.
+Artifacts: Minimum Viable Loop; Case Replay Pack; evaluation results; Operator Signal Log; adoption plan; pilot decision.
 Gate G3 — Pilot decision: workflow owner reviews evidence and recommends Revise, Pause, Stop, Continue, or Expand. Expansion requires approval.
 
 ## D — Deliver, operate & learn
@@ -27,4 +27,4 @@ Prepare deployment, monitoring, incident response, rollback, support, maintenanc
 Artifacts: Production Readiness Review; Day-2 Operations Plan; Runbook; Handoff Record; Expansion Roadmap; Asset Distillation Log.
 Gate G4 — Operational acceptance: operating owner accepts responsibilities, support routes, monitoring, and escalation.
 
-Control loops across stages: customer value; system quality; production reliability; field learning. Every handoff records trigger, inputs, recipient, next action, and decision authority.
+Control loops across stages: customer value; system quality; production reliability; operator learning. Every handoff records trigger, inputs, recipient, next action, and decision authority.

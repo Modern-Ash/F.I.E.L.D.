@@ -1,6 +1,6 @@
-# FIELD documentation
+# F.I.E.L.D. documentation
 
-FIELD means Forward-deployed Implementation, Engineering, Learning & Delivery.
+F.I.E.L.D. stands for Forward-deployed Implementation, Engineering, Learning & Delivery.
 
 English is canonical. Spanish is maintained in parallel under docs/es/. Human-facing documentation must be available in both languages; machine identifiers remain stable.
 

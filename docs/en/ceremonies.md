@@ -1,4 +1,4 @@
-# FIELD ceremonies
+# F.I.E.L.D. ceremonies
 
 Ceremonies are decision and learning moments, not mandatory meetings on a fixed calendar. Combine them for small engagements. Keep a record of decisions, evidence, owners, and handoffs.
 
@@ -9,6 +9,6 @@ Ceremonies are decision and learning moments, not mandatory meetings on a fixed 
 5. **Build/eval review** — inspect representative cases and record failures, limits, revisions, and remaining uncertainty.
 6. **Pilot readout** — compare results with baseline; agree Revise, Pause, Stop, Continue, or Expand within decision authority.
 7. **Production readiness and handoff** — confirm support, monitoring, rollback, escalation, and receiving-owner acceptance.
-8. **Field learning debrief** — identify reusable patterns, evaluation cases, controls, and product feedback.
+8. **Operator learning debrief** — identify reusable patterns, evaluation cases, controls, and product feedback.
 
 Every handoff records: trigger, inputs, recipient, next action, and decision authority.

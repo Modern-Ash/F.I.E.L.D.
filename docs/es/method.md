@@ -1,6 +1,6 @@
-# Método FIELD
+# Método F.I.E.L.D.
 
-FIELD es modular, no una cascada obligatoria. Usa el proceso útil más pequeño. Para saltar una etapa, debe haber evidencia de que ya se cumplen sus condiciones de salida y registrarse el motivo.
+F.I.E.L.D. es modular, no una cascada obligatoria. Usa el proceso útil más pequeño. Para saltar una etapa, debe haber evidencia de que ya se cumplen sus condiciones de salida y registrarse el motivo.
 
 ## F — Frame the mission / Enmarcar la misión
 Aclarar problema de negocio, resultado, operadores afectados, responsable de decisión e hipótesis de oportunidad.
@@ -19,7 +19,7 @@ Gate G2 — Listo para construir: alcance, responsables, salvaguardas, pruebas, 
 
 ## L — Launch a bounded loop / Lanzar un ciclo acotado
 Construir y probar un flujo acotado con casos representativos, revisión humana, orientación y soporte. Comparar evidencia con la línea base.
-Artefactos: Minimum Viable Loop; Case Replay Pack; resultados de evaluación; Field Signal Log; plan de adopción; decisión del piloto.
+Artefactos: Minimum Viable Loop; Case Replay Pack; resultados de evaluación; Registro de señales operativas; plan de adopción; decisión del piloto.
 Gate G3 — Decisión del piloto: el responsable del flujo revisa evidencia y recomienda Revise, Pause, Stop, Continue o Expand. Expandir requiere aprobación.
 
 ## D — Deliver, operate & learn / Entregar, operar y aprender

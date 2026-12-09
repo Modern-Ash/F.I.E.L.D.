@@ -1,4 +1,4 @@
-# Ceremonias FIELD
+# Ceremonias F.I.E.L.D.
 
 Las ceremonias son momentos de decisión y aprendizaje, no reuniones obligatorias con calendario fijo. Se pueden combinar en engagements pequeños. Registrar decisiones, evidencia, responsables y handoffs.
 

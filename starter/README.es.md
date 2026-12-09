@@ -1,6 +1,6 @@
-# Starter de FIELD
+# Starter de F.I.E.L.D.
 
-Desde un clon de FIELD, ejecutá:
+Desde un clon de F.I.E.L.D., ejecutá:
 
     python3 starter/field.py init
 
@@ -16,6 +16,6 @@ Comandos locales de sesión:
 
 Los handoffs se agregan a .field/session-handoff.md y actualizan .field/session.json. Se pueden repetir --artifact, --check, --completed, --changed-file, --evidence, --decision y --blocker para agregar elementos. Estos comandos operan solo sobre archivos locales: no llaman APIs de modelos ni aprueban trabajo.
 
-Acá elegís el runtime del agente. Configurá modelo y proveedor dentro de ese runtime. FIELD nunca solicita ni almacena claves de API.
+Acá elegís el runtime del agente. Configurá modelo y proveedor dentro de ese runtime. F.I.E.L.D. nunca solicita ni almacena claves de API.
 
 Ver [guía en inglés](README.md) y [registro de agentes](agents.json).

@@ -1,10 +1,10 @@
 # Design references and attribution
 
-FIELD is an independent project, not affiliated with or endorsed by the sources below. It adapts concepts and public examples; it does not claim their code, names, or methods.
+F.I.E.L.D. is an independent project, not affiliated with or endorsed by the sources below. It adapts concepts and public examples; it does not claim their code, names, or methods.
 
 ## Spec Kit as an installer and workflow reference
 
-[GitHub Spec Kit](https://github.com/github/spec-kit) is a reference for the product shape of FIELD: a CLI initializes a project, lets the user choose an agent integration, and installs project structure, templates, scripts, and agent-facing files. Its documentation also separates terminal installation from agent-side skills and workflows.
+[GitHub Spec Kit](https://github.com/github/spec-kit) is a reference for the product shape of F.I.E.L.D.: a CLI initializes a project, lets the user choose an agent integration, and installs project structure, templates, scripts, and agent-facing files. Its documentation also separates terminal installation from agent-side skills and workflows.
 
 Useful upstream references:
 
@@ -14,12 +14,12 @@ Useful upstream references:
 - [Customization with extensions, presets, and workflows](https://github.github.io/spec-kit/how-to/customization.html)
 - [Workflow overview](https://github.github.io/spec-kit/workflows/overview.html)
 
-FIELD adapts the installer flow, agent selection, project-local assets, reusable scripts, and explicit review points. FIELD's stages and artifacts are designed for forward-deployed AI work: mission framing, operational discovery, intervention design, bounded launch, and delivery/operations. They are not a copy of Spec Kit's software feature specification lifecycle.
+F.I.E.L.D. adapts the installer flow, agent selection, project-local assets, reusable scripts, and explicit review points. F.I.E.L.D.'s stages and artifacts are designed for forward-deployed AI work: mission framing, operational discovery, intervention design, bounded launch, and delivery/operations. They are not a copy of Spec Kit's software feature specification lifecycle.
 
 ## Anthropic research articles
 
-- Justin Young, Anthropic, [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents). Relevant concepts: initializer, prioritized work list, incremental sessions, persistent progress notes, clean handoff, and verification. FIELD maps these to engagement initialization, .field records, bounded next actions, and evidence-based completion.
-- Prithvi Rajasekaran, Anthropic, [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps). Relevant concepts: planning, chunking when useful, structured handoffs, independent evaluation when valuable, and simplifying by measuring one change at a time. FIELD treats orchestration and evaluation as optional, evidence-driven complexity.
+- Justin Young, Anthropic, [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents). Relevant concepts: initializer, prioritized work list, incremental sessions, persistent progress notes, clean handoff, and verification. F.I.E.L.D. maps these to engagement initialization, .field records, bounded next actions, and evidence-based completion.
+- Prithvi Rajasekaran, Anthropic, [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps). Relevant concepts: planning, chunking when useful, structured handoffs, independent evaluation when valuable, and simplifying by measuring one change at a time. F.I.E.L.D. treats orchestration and evaluation as optional, evidence-driven complexity.
 
 These are Anthropic research articles, not peer-reviewed academic papers.
 
@@ -28,7 +28,7 @@ These are Anthropic research articles, not peer-reviewed academic papers.
 - [FDEOps](https://github.com/suboss87/FDEOps): modular task skills, a coordinator, persistent customer memory, traceable client-facing artifacts, and using only the process the engagement needs.
 - [Applied AI Operator OS](https://github.com/dlxeva/fde-operator-os): stage/artifact contracts, gates, representative evaluations, production readiness, control loops, and asset distillation.
 
-FIELD adapts ideas from these projects to its own bilingual method and starter. It is not a reimplementation of those repositories.
+F.I.E.L.D. adapts ideas from these projects to its own bilingual method and starter. It is not a reimplementation of those repositories.
 
 ## Agent configuration references
 

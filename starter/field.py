@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Manage FIELD session state using local project files only."""
+"""Manage F.I.E.L.D. session state using local project files only."""
 
 import argparse
 import json
@@ -222,11 +222,11 @@ def run_handoff(args):
 
 def build_parser():
     parser = argparse.ArgumentParser(
-        description="Manage FIELD engagement sessions / Gestiona sesiones de engagement FIELD."
+        description="Manage F.I.E.L.D. engagement sessions / Gestiona sesiones de engagement F.I.E.L.D.."
     )
     commands = parser.add_subparsers(dest="command", required=True)
 
-    init = commands.add_parser("init", help="Create a FIELD workspace / Crear un workspace FIELD")
+    init = commands.add_parser("init", help="Create a F.I.E.L.D. workspace / Crear un workspace F.I.E.L.D.")
     init.add_argument("target", nargs="?", help="Destination directory")
 
     for name, help_text in (
@@ -234,15 +234,15 @@ def build_parser():
         ("resume", "Read the latest handoff / Leer el último handoff"),
     ):
         command = commands.add_parser(name, help=help_text)
-        command.add_argument("workspace", nargs="?", default=".", help="FIELD workspace directory")
+        command.add_argument("workspace", nargs="?", default=".", help="F.I.E.L.D. workspace directory")
 
     handoff = commands.add_parser(
         "handoff",
         help="Append a session handoff and update state / Agregar handoff y actualizar estado",
     )
-    handoff.add_argument("workspace", nargs="?", default=".", help="FIELD workspace directory")
+    handoff.add_argument("workspace", nargs="?", default=".", help="F.I.E.L.D. workspace directory")
     handoff.add_argument("--task", help="Bounded task; defaults to the active task")
-    handoff.add_argument("--stage", choices=STAGES, help="Current FIELD stage")
+    handoff.add_argument("--stage", choices=STAGES, help="Current F.I.E.L.D. stage")
     handoff.add_argument("--gate", help="Current gate identifier, if known")
     handoff.add_argument("--status", choices=STATUSES, default="handed_off")
     handoff.add_argument("--task-owner", help="Task owner, if known")
@@ -273,7 +273,7 @@ def main():
         elif args.command == "handoff":
             run_handoff(args)
     except (OSError, ValueError) as exc:
-        print(f"FIELD: {exc}", file=sys.stderr)
+        print(f"F.I.E.L.D.: {exc}", file=sys.stderr)
         raise SystemExit(2) from exc
 
 if __name__ == "__main__":

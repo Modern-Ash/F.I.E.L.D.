@@ -1,27 +1,27 @@
-# FIELD harness architecture
+# F.I.E.L.D. harness architecture
 
 **Status: Proposed.** This document defines the intended cross-runtime lifecycle. It does not claim that the CLI, session store, or adapters are implemented yet. Stage and artifact contracts remain proposed until reviewed.
 
 ## Design goals
 
 - Carry an engagement across fresh agent sessions using project files, not chat history.
-- Give one selected agent runtime a portable FIELD method and one bounded task at a time.
+- Give one selected agent runtime a portable F.I.E.L.D. method and one bounded task at a time.
 - Keep evidence, decisions, authority, and unresolved questions visible.
-- Make local operations useful without FIELD calling a model API or storing provider credentials.
+- Make local operations useful without F.I.E.L.D. calling a model API or storing provider credentials.
 - Stop at missing essential information or a decision that belongs to a named human owner.
 
 ## Component boundaries
 
 | Component | Owns | Does not own |
 |---|---|---|
-| FIELD core | Stage and artifact contracts, instructions, templates, lifecycle rules, and validation criteria | Business approval, provider credentials, or execution of a model |
+| F.I.E.L.D. core | Stage and artifact contracts, instructions, templates, lifecycle rules, and validation criteria | Business approval, provider credentials, or execution of a model |
 | Runtime adapter | Native skill, agent, command, or documented instruction-file fallback for the selected runtime | The canonical method or durable project record |
-| FIELD CLI and scripts | Initialize a workspace; inspect, validate, and update local engagement state; prepare handoffs | Model/provider selection, API calls, or approval decisions |
-| Model/provider | Capabilities and execution configured by the user inside the selected runtime | FIELD's source of truth or organizational decision rights |
+| F.I.E.L.D. CLI and scripts | Initialize a workspace; inspect, validate, and update local engagement state; prepare handoffs | Model/provider selection, API calls, or approval decisions |
+| Model/provider | Capabilities and execution configured by the user inside the selected runtime | F.I.E.L.D.'s source of truth or organizational decision rights |
 | Human owners | Supply context, validate work, accept operational responsibility, and make decisions within their authority | Automated completion inferred by the harness |
 | Optional planner/evaluator | Break down complex work or independently assess evidence against explicit criteria | Approval, owner acceptance, or a required multi-agent pattern |
 
-The workspace under `.field/` is the durable source of engagement state. The agent conversation is temporary working context. A runtime adapter points the agent to FIELD instructions and workspace records; it should remain thin and should not fork the method.
+The workspace under `.field/` is the durable source of engagement state. The agent conversation is temporary working context. A runtime adapter points the agent to F.I.E.L.D. instructions and workspace records; it should remain thin and should not fork the method.
 
 ## Lifecycle
 
@@ -39,10 +39,10 @@ flowchart TD
 
 | Step | Inputs | Action | Durable output | Boundary and recovery |
 |---|---|---|---|---|
-| Initialize | Target directory, locale, runtime, engagement name | Inspect conflicts, then create the selected FIELD workspace | FIELD instructions, localized templates, `.field/` records, manifest | Report conflicts before writing; do not silently overwrite |
+| Initialize | Target directory, locale, runtime, engagement name | Inspect conflicts, then create the selected F.I.E.L.D. workspace | F.I.E.L.D. instructions, localized templates, `.field/` records, manifest | Report conflicts before writing; do not silently overwrite |
 | Resume | `FIELD.md`, manifest, active task, evidence/decision records, last handoff | Reconstruct the current state and show it to the user | Resume summary; no new decision inferred | If state is missing or inconsistent, report the gap and stop before changing the record |
 | Orient | Resume summary and current request | Identify stage/gate, owners, evidence, blockers, and current decision | One proposed next task | Ask essential questions together and wait if answers are required |
-| Route | Request, state, contract IDs | Select the smallest relevant FIELD task; stages may be skipped with rationale | Task brief with expected artifact and checks | Do not force a waterfall or open multiple active tasks by default |
+| Route | Request, state, contract IDs | Select the smallest relevant F.I.E.L.D. task; stages may be skipped with rationale | Task brief with expected artifact and checks | Do not force a waterfall or open multiple active tasks by default |
 | Execute | Task brief, supplied evidence, authorized files | Work within the stated scope and authority | Draft artifact or code changes with traceable claims | Label facts, inference, assumption, proposal, and unresolved items |
 | Verify | Changed artifact, source references, explicit criteria | Check completeness and evidence limits; optional independent evaluation only when justified | Findings and any suggested revisions | Missing or contradictory evidence is a gap, never an automatic pass |
 | Persist and hand off | Current state, changes, findings, blockers | Save state outside chat and prepare one bounded next action | Updated records and session handoff | Interrupted work remains in progress or blocked |

@@ -1,6 +1,6 @@
-# FIELD starter
+# F.I.E.L.D. starter
 
-From a FIELD checkout, run:
+From a F.I.E.L.D. checkout, run:
 
     python3 starter/field.py init
 
@@ -16,6 +16,6 @@ Local session commands:
 
 Handoffs append to .field/session-handoff.md and update .field/session.json. Repeat --artifact, --check, --completed, --changed-file, --evidence, --decision, and --blocker for additional entries. These commands operate on local files only; they do not call model APIs or approve work.
 
-Choose the agent runtime here. Configure its model and provider in that runtime. FIELD never asks for or stores API keys.
+Choose the agent runtime here. Configure its model and provider in that runtime. F.I.E.L.D. never asks for or stores API keys.
 
 See [Spanish guide](README.es.md) and [agent registry](agents.json).

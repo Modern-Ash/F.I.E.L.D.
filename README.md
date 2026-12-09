@@ -1,8 +1,10 @@
-# FIELD
+# F.I.E.L.D.
 
 **Forward-deployed Implementation, Engineering, Learning & Delivery**
 
-FIELD is a modular delivery kit for forward-deployed teams working from a real operating problem to a measured, supported AI-enabled workflow.
+F.I.E.L.D. is the project's styled name. Use the dotted form in prose to distinguish it from the generic word “field.”
+
+F.I.E.L.D. is a modular delivery kit for forward-deployed teams working from a real operating problem to a measured, supported AI-enabled workflow.
 
 ## Documentation
 
@@ -14,13 +16,13 @@ English is canonical; Spanish is maintained in parallel.
 
 ## Starter
 
-The interactive starter asks for a documentation language and agent runtime, then creates a FIELD engagement workspace with runtime-specific instructions and shared .field records.
+The interactive starter asks for a documentation language and agent runtime, then creates a F.I.E.L.D. engagement workspace with runtime-specific instructions and shared .field records.
 
 See [Starter guide](starter/README.md).
 
 ## Inspiration and attribution
 
-FIELD is independent. It adapts ideas from published research and public examples:
+F.I.E.L.D. is independent. It adapts ideas from published research and public examples:
 
 - Anthropic, [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 - Anthropic, [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps)
@@ -28,7 +30,7 @@ FIELD is independent. It adapts ideas from published research and public example
 - [FDEOps](https://github.com/suboss87/FDEOps)
 - [Applied AI Operator OS](https://github.com/dlxeva/fde-operator-os)
 
-See [Design references](docs/en/references.md) for attribution and the specific concepts adapted. FIELD is not affiliated with or endorsed by those sources.
+See [Design references](docs/en/references.md) for attribution and the specific concepts adapted. F.I.E.L.D. is not affiliated with or endorsed by those sources.
 
 ## Status
 
