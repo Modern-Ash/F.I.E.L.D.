@@ -1,0 +1,34 @@
+# FIELD
+
+**Forward-deployed Implementation, Engineering, Learning & Delivery**
+
+FIELD es un kit modular de delivery para equipos forward-deployed que trabajan desde un problema operativo real hasta un flujo de trabajo con IA medido y sostenible.
+
+## Documentación
+
+El inglés es canónico; el español se mantiene en paralelo.
+
+- [Documentación en español](docs/es/README.md)
+- [English documentation](docs/en/README.md)
+- [Resumen del proyecto en inglés](README.md)
+
+## Starter
+
+El starter interactivo pregunta el idioma de documentación y el runtime del agente, y luego crea un espacio FIELD con instrucciones para ese runtime y registros compartidos en .field/.
+
+Ver [guía del starter](starter/README.es.md).
+
+## Inspiraciones y atribución
+
+FIELD es independiente. Adapta ideas de investigación publicada y ejemplos públicos:
+
+- Anthropic, [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
+- Anthropic, [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps)
+- [FDEOps](https://github.com/suboss87/FDEOps)
+- [Applied AI Operator OS](https://github.com/dlxeva/fde-operator-os)
+
+Ver [referencias de diseño](docs/es/references.md) para la atribución y los conceptos adaptados. FIELD no está afiliado ni cuenta con el respaldo de esas fuentes.
+
+## Estado
+
+Scaffold inicial. Los contratos de etapas y artefactos son propuestas y pueden cambiar mientras evoluciona el starter y su validación.

@@ -1,0 +1,242 @@
+{
+  "schema_version": "0.1",
+  "status": "proposed",
+  "required_metadata": [
+    "id",
+    "language",
+    "status",
+    "owner",
+    "created_at",
+    "sources",
+    "assumptions",
+    "open_questions",
+    "version"
+  ],
+  "claim_traceability_required": true,
+  "translation_policy": {
+    "canonical_language": "en",
+    "required_locales": [
+      "en",
+      "es"
+    ],
+    "stable_ids": true
+  },
+  "artifacts": [
+    {
+      "id": "mission-brief",
+      "stage": "F",
+      "labels": {
+        "en": "Mission, outcome, scope, owner, evidence question",
+        "es": "Misión, resultado, alcance, responsable y pregunta de evidencia"
+      }
+    },
+    {
+      "id": "stakeholder-decision-map",
+      "stage": "F",
+      "labels": {
+        "en": "People involved, decision rights, approvals and escalation",
+        "es": "Personas involucradas, autoridad de decisión, aprobaciones y escalamiento"
+      }
+    },
+    {
+      "id": "opportunity-portfolio",
+      "stage": "F",
+      "labels": {
+        "en": "Ranked opportunities with impact, effort, confidence and evidence",
+        "es": "Oportunidades priorizadas con impacto, esfuerzo, confianza y evidencia"
+      }
+    },
+    {
+      "id": "value-hypothesis",
+      "stage": "F",
+      "labels": {
+        "en": "Expected observable workflow or business outcome",
+        "es": "Resultado observable esperado en el flujo o negocio"
+      }
+    },
+    {
+      "id": "operational-reality-map",
+      "stage": "I",
+      "labels": {
+        "en": "Observed trigger, steps, handoffs, friction, exceptions and judgment",
+        "es": "Disparador, pasos, handoffs, fricción, excepciones y juicio observados"
+      }
+    },
+    {
+      "id": "workflow-baseline",
+      "stage": "I",
+      "labels": {
+        "en": "Current performance with source and method",
+        "es": "Desempeño actual con fuente y método"
+      }
+    },
+    {
+      "id": "evidence-ledger",
+      "stage": "I",
+      "labels": {
+        "en": "Evidence sources, claims, confidence and gaps",
+        "es": "Fuentes, afirmaciones, confianza y brechas de evidencia"
+      }
+    },
+    {
+      "id": "system-data-terrain",
+      "stage": "I",
+      "labels": {
+        "en": "Systems, data boundaries, dependencies and constraints",
+        "es": "Sistemas, límites de datos, dependencias y restricciones"
+      }
+    },
+    {
+      "id": "system-problem-frame",
+      "stage": "E",
+      "labels": {
+        "en": "Bounded problem statement grounded in the observed work",
+        "es": "Problema acotado basado en el trabajo observado"
+      }
+    },
+    {
+      "id": "ai-human-boundary",
+      "stage": "E",
+      "labels": {
+        "en": "Step-level AI and human responsibilities and review",
+        "es": "Responsabilidades de IA y personas por paso, con revisión"
+      }
+    },
+    {
+      "id": "state-action-evidence-model",
+      "stage": "E",
+      "labels": {
+        "en": "Relevant states, actions, permissions and proof",
+        "es": "Estados, acciones, permisos y evidencia relevante"
+      }
+    },
+    {
+      "id": "governance-risk-overlay",
+      "stage": "E",
+      "labels": {
+        "en": "Owners, safeguards, risks, approvals and escalation paths",
+        "es": "Responsables, salvaguardas, riesgos, aprobaciones y escalamiento"
+      }
+    },
+    {
+      "id": "architecture-decision-record",
+      "stage": "E",
+      "labels": {
+        "en": "Options, constraints, trade-offs and selected approach",
+        "es": "Opciones, restricciones, trade-offs y enfoque elegido"
+      }
+    },
+    {
+      "id": "eval-pack",
+      "stage": "E",
+      "labels": {
+        "en": "Representative cases, expected outcomes and scoring rules",
+        "es": "Casos representativos, resultados esperados y reglas de evaluación"
+      }
+    },
+    {
+      "id": "poc-acceptance-contract",
+      "stage": "E",
+      "labels": {
+        "en": "Pilot scope, acceptance criteria, owner and stop conditions",
+        "es": "Alcance del piloto, aceptación, responsable y condiciones de pausa"
+      }
+    },
+    {
+      "id": "minimum-viable-loop",
+      "stage": "L",
+      "labels": {
+        "en": "Smallest end-to-end workflow to test the hypothesis",
+        "es": "Flujo mínimo de punta a punta para probar la hipótesis"
+      }
+    },
+    {
+      "id": "case-replay-pack",
+      "stage": "L",
+      "labels": {
+        "en": "Reproducible cases and expected results",
+        "es": "Casos reproducibles y resultados esperados"
+      }
+    },
+    {
+      "id": "evaluation-results",
+      "stage": "L",
+      "labels": {
+        "en": "Observed results, failures, limits and evidence level",
+        "es": "Resultados, fallas, límites y nivel de evidencia"
+      }
+    },
+    {
+      "id": "field-signal-log",
+      "stage": "L",
+      "labels": {
+        "en": "Operator feedback, incidents, friction and follow-up owners",
+        "es": "Feedback, incidentes, fricción y responsables de seguimiento"
+      }
+    },
+    {
+      "id": "adoption-plan",
+      "stage": "L",
+      "labels": {
+        "en": "Audience, barrier, support, measures and operating rhythm",
+        "es": "Audiencia, barrera, soporte, medidas y ritmo operativo"
+      }
+    },
+    {
+      "id": "pilot-decision",
+      "stage": "L",
+      "labels": {
+        "en": "Revise/Pause/Stop/Continue/Expand recommendation and evidence",
+        "es": "Recomendación Revise/Pause/Stop/Continue/Expand y evidencia"
+      }
+    },
+    {
+      "id": "production-readiness-review",
+      "stage": "D",
+      "labels": {
+        "en": "Technical, operational, risk and ownership readiness",
+        "es": "Preparación técnica, operativa, de riesgos y responsabilidades"
+      }
+    },
+    {
+      "id": "day-2-operations-plan",
+      "stage": "D",
+      "labels": {
+        "en": "Ongoing support, monitoring, maintenance and incident response",
+        "es": "Soporte continuo, monitoreo, mantenimiento y respuesta a incidentes"
+      }
+    },
+    {
+      "id": "runbook",
+      "stage": "D",
+      "labels": {
+        "en": "Operator actions for normal work, exceptions and recovery",
+        "es": "Acciones operativas para trabajo normal, excepciones y recuperación"
+      }
+    },
+    {
+      "id": "handoff-record",
+      "stage": "D",
+      "labels": {
+        "en": "Transfer package and receiving-owner acceptance",
+        "es": "Paquete de transferencia y aceptación del responsable receptor"
+      }
+    },
+    {
+      "id": "expansion-roadmap",
+      "stage": "D",
+      "labels": {
+        "en": "Evidence-gated next scope and rollout decisions",
+        "es": "Próximo alcance y expansión condicionados por evidencia"
+      }
+    },
+    {
+      "id": "asset-distillation-log",
+      "stage": "D",
+      "labels": {
+        "en": "Reusable patterns, evals, controls and lessons with provenance",
+        "es": "Patrones, evaluaciones, controles y aprendizajes reutilizables con procedencia"
+      }
+    }
+  ]
+}
