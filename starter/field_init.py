@@ -71,7 +71,12 @@ def instruction_text(language):
 def agent_instruction(language, agent):
     content = instruction_text(language)
     if agent["id"] == "cursor":
-        frontmatter = "---\ndescription: F.I.E.L.D. engagement workflow\nalwaysApply: true\n---\n\n"
+        description = (
+            "F.I.E.L.D. engagement workflow"
+            if language == "en"
+            else "Workflow de engagement F.I.E.L.D."
+        )
+        frontmatter = f"---\ndescription: {description}\nalwaysApply: true\n---\n\n"
         return frontmatter + content
     return content
 

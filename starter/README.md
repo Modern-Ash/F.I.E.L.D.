@@ -6,7 +6,15 @@ From a F.I.E.L.D. checkout, run:
 
 The wizard asks for language (English default, Spanish available), agent runtime, engagement name, and destination. It creates one native instruction file, FIELD.md, .field/ records, a proposed session state, a manifest, and all localized artifact and ceremony templates under .field/templates/. It checks all output paths before writing and rolls back files created by a failed write.
 
-Supported initial instruction targets: Codex and OpenCode (AGENTS.md); Claude Code (CLAUDE.md); Cursor (.cursor/rules/field.mdc); GitHub Copilot (.github/copilot-instructions.md); Gemini CLI (GEMINI.md); generic/manual (FIELD-AGENT-INSTRUCTIONS.md). Runtime compatibility still needs a manual smoke check before it is claimed.
+Initial instruction targets are listed in the [agent registry](agents.json). Runtime compatibility still needs a manual smoke check before it is claimed.
+
+## Manual runtime smoke procedure
+
+1. Initialize a synthetic engagement in the selected language and runtime.
+2. Confirm the workspace contains the selected native instruction entrypoint, localized templates, session record, manifest, and no conflicting or overwritten files.
+3. Open the workspace with that runtime and ask the agent to summarize FIELD.md and .field/session.json without editing them. Confirm it reports the recorded stage and status and does not invent owners or approvals.
+4. Start a fresh agent session and ask it to resume. Confirm it reads the durable project records and identifies the latest handoff.
+5. Record the runtime and version tested. Claim compatibility only for the tested runtime and observed behaviors.
 
 Local session commands:
 
