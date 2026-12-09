@@ -5,6 +5,7 @@ FIELD means Forward-deployed Implementation, Engineering, Learning & Delivery.
 English is canonical. Spanish is maintained in parallel under docs/es/. Human-facing documentation must be available in both languages; machine identifiers remain stable.
 
 - [Method and stages](method.md)
+- [Ceremonies](ceremonies.md)
 - [Starter and agent selection](../../starter/README.md)
 - [Localization policy](localization.md)
 - [Design references and attribution](references.md)
