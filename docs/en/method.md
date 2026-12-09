@@ -1,5 +1,9 @@
 # F.I.E.L.D. method
 
+<!-- language-link -->
+[Español](../es/method.md)
+
+
 F.I.E.L.D. is modular, not a mandatory waterfall. Use the smallest useful process. A skipped stage needs evidence that its exit conditions are already met and a recorded rationale.
 
 ## F — Frame the mission

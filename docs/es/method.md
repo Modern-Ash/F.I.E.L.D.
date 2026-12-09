@@ -1,5 +1,9 @@
 # Método F.I.E.L.D.
 
+<!-- language-link -->
+[English](../en/method.md)
+
+
 F.I.E.L.D. es modular, no una cascada obligatoria. Usa el proceso útil más pequeño. Para saltar una etapa, debe haber evidencia de que ya se cumplen sus condiciones de salida y registrarse el motivo.
 
 ## F — Frame the mission / Enmarcar la misión

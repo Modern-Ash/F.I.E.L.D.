@@ -29,3 +29,6 @@ Acá elegís el runtime del agente. Configurá modelo y proveedor dentro de ese 
 Catálogos de plantillas: [English](../templates/en/index.md) · [Español](../templates/es/index.md).
 
 Protocolo coordinador canónico: [English](../agent/coordinator.en.md) · [Español](../agent/coordinator.es.md).\n\nVer [guía en inglés](README.md) y [registro de agentes](agents.json).
+
+
+Validación: [Validación del repositorio](../docs/es/validacion.md).

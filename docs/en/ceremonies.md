@@ -1,5 +1,9 @@
 # F.I.E.L.D. ceremonies
 
+<!-- language-link -->
+[Español](../es/ceremonies.md)
+
+
 Ceremonies are decision and learning moments, not mandatory meetings on a fixed calendar. Combine them for small engagements. Keep a record of decisions, evidence, owners, and handoffs.
 
 1. **Mission framing** — align on the operator problem, intended outcome, sponsor, workflow owner, and decision to be made.

@@ -1,5 +1,9 @@
 # Ceremonias F.I.E.L.D.
 
+<!-- language-link -->
+[English](../en/ceremonies.md)
+
+
 Las ceremonias son momentos de decisión y aprendizaje, no reuniones obligatorias con calendario fijo. Se pueden combinar en engagements pequeños. Registrar decisiones, evidencia, responsables y handoffs.
 
 1. **Enmarcar la misión** — alinear problema del operador, resultado, sponsor, responsable del flujo y decisión pendiente.
