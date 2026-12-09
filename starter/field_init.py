@@ -3,12 +3,19 @@
 
 import argparse
 import json
+import os
 import re
+import shutil
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+TEMPLATE_ROOT = HERE.parent / "templates"
 AGENTS = json.loads((HERE / "agents.json").read_text(encoding="utf-8"))["agents"]
+
+def now_utc():
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 def ask_language():
     while True:
@@ -43,33 +50,30 @@ def instruction_text(language):
     if language == "es":
         return (
             "# Instrucciones de F.I.E.L.D.\n\n"
-            "Lee FIELD.md y los registros de .field/ antes de continuar. Usa solo información "
-            "aportada o aprobada para este engagement. Distingue hechos, inferencias, supuestos, "
-            "propuestas y preguntas abiertas. No inventes evidencia, políticas, aprobaciones, "
-            "responsables, fechas ni resultados. No marques artefactos como validados o aprobados "
-            "sin confirmación explícita de la persona responsable. Consulta .field/session.json "
-            "para conocer el estado durable; al cerrar una sesión, registra evidencia, decisiones, "
-            "bloqueos y una siguiente acción acotada en el handoff.\n"
+            "Lee .field/coordinator.md, FIELD.md y los registros de .field/ antes de continuar. "
+            "Sigue el protocolo coordinador para derivar una tarea acotada, conservar evidencia "
+            "y preparar el handoff. No inventes hechos, responsables ni aprobaciones.\n"
         )
     return (
         "# F.I.E.L.D. instructions\n\n"
-        "Read FIELD.md and the .field/ records before continuing. Use only information supplied or "
-        "approved for this engagement. Distinguish facts, inferences, assumptions, proposals, and "
-        "open questions. Never invent evidence, policies, approvals, owners, dates, or results. Do "
-        "not mark artifacts validated or approved without explicit confirmation from the accountable "
-        "person. Read .field/session.json for durable state; at session end, record evidence, "
-        "decisions, blockers, and one bounded next action in the handoff.\n"
+        "Read .field/coordinator.md, FIELD.md, and the .field/ records before continuing. Follow "
+        "the coordinator protocol to route one bounded task, preserve evidence, and prepare the "
+        "handoff. Never invent facts, owners, or approvals.\n"
     )
 
 def agent_instruction(language, agent):
     content = instruction_text(language)
     if agent["id"] == "cursor":
-        frontmatter = "---\ndescription: F.I.E.L.D. engagement workflow\nalwaysApply: true\n---\n\n"
+        description = (
+            "F.I.E.L.D. engagement workflow"
+            if language == "en"
+            else "Workflow de engagement F.I.E.L.D."
+        )
+        frontmatter = f"---\ndescription: {description}\nalwaysApply: true\n---\n\n"
         return frontmatter + content
     return content
 
-def initial_session(name, language, agent):
-    now = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+def initial_session(name, language, agent, created_at):
     return {
         "schema_version": "0.1",
         "status": "not_started",
@@ -89,13 +93,170 @@ def initial_session(name, language, agent):
         "decisions": [],
         "blockers": [],
         "next_action": None,
-        "updated_at": now,
+        "created_at": created_at,
+        "updated_at": created_at,
         "handoff_history": [],
     }
 
+def localized_readme(language):
+    if language == "es":
+        return (
+            "# Workspace F.I.E.L.D.\n\n"
+            "Este workspace contiene FIELD.md, .field/coordinator.md, los registros de .field/, "
+            "las plantillas localizadas en .field/templates/ y el manifiesto de archivos gestionados. "
+            "Los IDs de artefactos "
+            "son estables. Completa las plantillas con información respaldada por fuentes; no son "
+            "aprobaciones ni evidencia.\n\n"
+            "- session.json: estado durable propuesto de la sesión.\n"
+            "- session-handoff.md: historial legible de handoffs.\n"
+            "- manifest.json: idioma, runtime y archivos generados por el inicializador.\n\n"
+            "Configura modelo y proveedor dentro del runtime seleccionado. F.I.E.L.D. no llama APIs "
+            "de modelos ni almacena credenciales.\n"
+        )
+    return (
+        "# F.I.E.L.D. workspace\n\n"
+        "This workspace contains FIELD.md, .field/coordinator.md, .field/ records, localized "
+        "templates in .field/templates/, and a manifest of managed files. Artifact IDs are stable. Complete "
+        "templates with sourced information; they are not approvals or evidence.\n\n"
+        "- session.json: proposed durable session state.\n"
+        "- session-handoff.md: readable handoff history.\n"
+        "- manifest.json: locale, runtime, and files generated by the initializer.\n\n"
+        "Configure the model and provider inside the selected runtime. F.I.E.L.D. does not call "
+        "model APIs or store credentials.\n"
+    )
+
+def localized_field_doc(name, language, agent):
+    if language == "es":
+        return (
+            f"# Engagement F.I.E.L.D.: {name}\n\n"
+            "- Idioma: Español\n"
+            f"- Runtime del agente: {agent['label']}\n"
+            "- Modelo/proveedor: se configura en el agente; F.I.E.L.D. no lo gestiona\n"
+            "- Etapa inicial: F — Enmarcar la misión\n"
+            "- Estado: Draft\n\n"
+            "Completa .field/mission.md. Lee .field/coordinator.md y .field/README.md; usa las plantillas en "
+            ".field/templates/. Conserva evidencia, decisiones y handoffs en sus registros.\n"
+        )
+    return (
+        f"# F.I.E.L.D. engagement: {name}\n\n"
+        "- Language: English\n"
+        f"- Agent runtime: {agent['label']}\n"
+        "- Model/provider: configured in the selected agent; not managed by F.I.E.L.D.\n"
+        "- Initial stage: F — Frame the mission\n"
+        "- Status: Draft\n\n"
+        "Complete .field/mission.md. Read .field/coordinator.md and .field/README.md; use the templates in "
+        ".field/templates/. Keep evidence, decisions, and handoffs in their records.\n"
+    )
+
+def initial_records(language):
+    if language == "es":
+        return {
+            ".field/mission.md": "# Misión\n\nEstado: Draft\n\n",
+            ".field/evidence.md": "# Evidencia\n\nEstado: Draft\n\n",
+            ".field/decisions.md": "# Decisiones\n\nEstado: Draft\n\n",
+            ".field/handoffs.md": "# Handoffs\n\nEstado: Draft\n\n",
+            ".field/session-handoff.md": "# Handoff de sesión\n\nSin sesiones registradas.\n",
+        }
+    return {
+        ".field/mission.md": "# Mission\n\nStatus: Draft\n\n",
+        ".field/evidence.md": "# Evidence\n\nStatus: Draft\n\n",
+        ".field/decisions.md": "# Decisions\n\nStatus: Draft\n\n",
+        ".field/handoffs.md": "# Handoffs\n\nStatus: Draft\n\n",
+        ".field/session-handoff.md": "# Session handoff\n\nNo sessions recorded.\n",
+    }
+
+def localized_templates(language):
+    source = TEMPLATE_ROOT / language
+    if not source.is_dir():
+        raise SystemExit(f"Template locale unavailable / Idioma de plantillas no disponible: {language}")
+    files = sorted(source.glob("*.md"))
+    if not files:
+        raise SystemExit(f"No templates found / No se encontraron plantillas: {source}")
+    return {f".field/templates/{item.name}": item.read_text(encoding="utf-8") for item in files}
+
+def build_outputs(name, language, agent):
+    created_at = now_utc()
+    outputs = {
+        agent["instruction_file"]: agent_instruction(language, agent),
+        "FIELD.md": localized_field_doc(name, language, agent),
+        ".field/README.md": localized_readme(language),
+        ".field/coordinator.md": (HERE.parent / "agent" / (
+            "coordinator.es.md" if language == "es" else "coordinator.en.md"
+        )).read_text(encoding="utf-8"),
+        **initial_records(language),
+        **localized_templates(language),
+    }
+    session = initial_session(name, language, agent, created_at)
+    outputs[".field/session.json"] = json.dumps(session, ensure_ascii=False, indent=2) + "\n"
+    managed_files = sorted([*outputs.keys(), ".field/manifest.json"])
+    manifest = {
+        "schema_version": "0.1",
+        "project_name": "F.I.E.L.D.",
+        "engagement_name": name,
+        "created_at": created_at,
+        "locale": language,
+        "runtime_id": agent["id"],
+        "runtime_label": agent["label"],
+        "managed_files": managed_files,
+    }
+    outputs[".field/manifest.json"] = json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
+    return outputs
+
+def ensure_directory(path, created_dirs):
+    missing = []
+    current = path
+    while not current.exists():
+        missing.append(current)
+        current = current.parent
+    if not current.is_dir():
+        raise OSError(f"Not a directory / No es un directorio: {current}")
+    for directory in reversed(missing):
+        directory.mkdir()
+        created_dirs.append(directory)
+
+def write_workspace(target, outputs):
+    if target.exists() and not target.is_dir():
+        raise OSError(f"Destination is not a directory / El destino no es un directorio: {target}")
+    conflicts = [relative for relative in outputs if (target / relative).exists()]
+    if conflicts:
+        message = "Refusing to overwrite / No se sobrescriben archivos:"
+        raise FileExistsError(message + "\n" + "\n".join(f"- {item}" for item in conflicts))
+
+    ensure_directory(target.parent, [])
+    stage = Path(tempfile.mkdtemp(prefix=".f-i-e-l-d-init-", dir=target.parent))
+    created_dirs = []
+    installed_files = []
+    try:
+        for relative, content in outputs.items():
+            staged_file = stage / relative
+            staged_file.parent.mkdir(parents=True, exist_ok=True)
+            staged_file.write_text(content, encoding="utf-8")
+
+        ensure_directory(target, created_dirs)
+        for relative in sorted(outputs):
+            destination = target / relative
+            if destination.exists():
+                raise FileExistsError(
+                    f"Conflict appeared before write / Apareció un conflicto antes de escribir: {relative}"
+                )
+            ensure_directory(destination.parent, created_dirs)
+            os.replace(stage / relative, destination)
+            installed_files.append(destination)
+    except Exception:
+        for path in reversed(installed_files):
+            path.unlink(missing_ok=True)
+        for directory in reversed(created_dirs):
+            try:
+                directory.rmdir()
+            except OSError:
+                pass
+        raise
+    finally:
+        shutil.rmtree(stage, ignore_errors=True)
+
 def main():
     parser = argparse.ArgumentParser(description="Create a F.I.E.L.D. engagement workspace.")
-    parser.add_argument("target", nargs="?", help="Destination directory")
+    parser.add_argument("target", nargs="?", help="Destination directory / Directorio de destino")
     args = parser.parse_args()
 
     language = ask_language()
@@ -110,55 +271,14 @@ def main():
             f"Destination / Destino (default: {default_target}): "
         ).strip() or default_target
     target = Path(target_input).expanduser().resolve()
-
-    if language == "es":
-        field_doc = (
-            f"# Engagement F.I.E.L.D.: {name}\n\n"
-            f"- Idioma / Language: Español\n- Runtime del agente / Agent runtime: {agent['label']}\n"
-            "- Modelo/proveedor: se configura en el agente; F.I.E.L.D. no lo gestiona\n"
-            "- Etapa actual: F — Enmarcar la misión\n- Estado: Draft\n\n"
-            "Completa .field/mission.md. Conserva evidencia y decisiones en sus registros.\n"
-        )
-        records = {
-            ".field/mission.md": "# Misión\n\nEstado: Draft\n\n",
-            ".field/evidence.md": "# Evidencia\n\nEstado: Draft\n\n",
-            ".field/decisions.md": "# Decisiones\n\nEstado: Draft\n\n",
-            ".field/handoffs.md": "# Handoffs\n\nEstado: Draft\n\n",
-            ".field/session-handoff.md": "# Handoff de sesión\n\nSin sesiones registradas.\n",
-        }
-        created = "Espacio F.I.E.L.D. creado"
-    else:
-        field_doc = (
-            f"# F.I.E.L.D. engagement: {name}\n\n"
-            f"- Language: English\n- Agent runtime: {agent['label']}\n"
-            "- Model/provider: configured in the selected agent; not managed by F.I.E.L.D.\n"
-            "- Current stage: F — Frame the mission\n- Status: Draft\n\n"
-            "Complete .field/mission.md. Keep evidence and decisions in their records.\n"
-        )
-        records = {
-            ".field/mission.md": "# Mission\n\nStatus: Draft\n\n",
-            ".field/evidence.md": "# Evidence\n\nStatus: Draft\n\n",
-            ".field/decisions.md": "# Decisions\n\nStatus: Draft\n\n",
-            ".field/handoffs.md": "# Handoffs\n\nStatus: Draft\n\n",
-            ".field/session-handoff.md": "# Session handoff\n\nNo sessions recorded.\n",
-        }
-
-    records[".field/session.json"] = json.dumps(
-        initial_session(name, language, agent), ensure_ascii=False, indent=2
-    ) + "\n"
-    outputs = {agent["instruction_file"]: agent_instruction(language, agent), "FIELD.md": field_doc, **records}
-    conflicts = [str(Path(item)) for item in outputs if (target / item).exists()]
-    if conflicts:
-        print("Refusing to overwrite / No se sobrescriben archivos:")
-        print("\n".join(f"- {item}" for item in conflicts))
-        raise SystemExit(2)
-
-    target.mkdir(parents=True, exist_ok=True)
-    for relative, content in outputs.items():
-        path = target / relative
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(content, encoding="utf-8")
-    print(f"{created if language == 'es' else 'F.I.E.L.D. workspace created'} / Workspace: {target}")
+    outputs = build_outputs(name, language, agent)
+    try:
+        write_workspace(target, outputs)
+    except (OSError, FileExistsError) as exc:
+        print(f"F.I.E.L.D.: {exc}")
+        raise SystemExit(2) from exc
+    created = "Espacio F.I.E.L.D. creado" if language == "es" else "F.I.E.L.D. workspace created"
+    print(f"{created} / Workspace: {target}")
     print(f"Agent: {agent['label']} | Language / Idioma: {language}")
     print("Review generated instructions before use / Revisá las instrucciones antes de usarlas.")
 

@@ -5,8 +5,10 @@ F.I.E.L.D. stands for Forward-deployed Implementation, Engineering, Learning & D
 English is canonical. Spanish is maintained in parallel under docs/es/. Human-facing documentation must be available in both languages; machine identifiers remain stable.
 
 - [Method and stages](method.md)
+- [Operating guides](guides/index.md)
 - [Harness architecture and lifecycle](harness.md)
 - [Architecture decision records](decisions/)
+- [Artifact template catalog](../../templates/en/index.md)
 - [Ceremonies](ceremonies.md)
 - [Starter and agent selection](../../starter/README.md)
 - [Localization policy](localization.md)
