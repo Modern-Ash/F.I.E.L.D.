@@ -1,0 +1,12 @@
+# FIELD documentation
+
+FIELD means Forward-deployed Implementation, Engineering, Learning & Delivery.
+
+English is canonical. Spanish is maintained in parallel under docs/es/. Human-facing documentation must be available in both languages; machine identifiers remain stable.
+
+- [Method and stages](method.md)
+- [Starter and agent selection](../../starter/README.md)
+- [Localization policy](localization.md)
+- [Design references and attribution](references.md)
+
+Artifact statuses: Draft, Evidence-backed, Proposed, Unresolved, Owner-validated, Approved. Never mark an artifact validated or approved without explicit confirmation from the accountable person.

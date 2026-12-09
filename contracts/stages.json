@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.1",
+  "status": "proposed",
+  "stages": [
+    {"id":"F","name":"Frame the mission","gate":"G0 Mission fit","artifacts":["mission-brief","stakeholder-decision-map","opportunity-portfolio","value-hypothesis"]},
+    {"id":"I","name":"Investigate the work","gate":"G1 Reality sufficiency","artifacts":["operational-reality-map","workflow-baseline","evidence-ledger","system-data-terrain"]},
+    {"id":"E","name":"Engineer the intervention","gate":"G2 Build-ready","artifacts":["system-problem-frame","ai-human-boundary","state-action-evidence-model","governance-risk-overlay","architecture-decision-record","eval-pack","poc-acceptance-contract"]},
+    {"id":"L","name":"Launch a bounded loop","gate":"G3 Pilot decision","artifacts":["minimum-viable-loop","case-replay-pack","evaluation-results","field-signal-log","adoption-plan","pilot-decision"]},
+    {"id":"D","name":"Deliver, operate and learn","gate":"G4 Operational acceptance","artifacts":["production-readiness-review","day-2-operations-plan","runbook","handoff-record","expansion-roadmap","asset-distillation-log"]}
+  ],
+  "rules":{"non_linear":true,"skipped_stage_requires_rationale":true,"artifact_statuses":["draft","evidence-backed","proposed","unresolved","owner-validated","approved"],"approval_requires_named_decision_maker":true}
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1",
+  "status": "proposed",
+  "required_metadata": ["id","language","status","owner","created_at","sources","assumptions","open_questions","version"],
+  "claim_traceability_required": true,
+  "translation_policy": {"canonical_language":"en","required_locales":["en","es"],"stable_ids":true},
+  "artifacts": [
+    {"id":"mission-brief","stage":"F","source_of_truth":"supplied evidence and named stakeholder input"},
+    {"id":"operational-reality-map","stage":"I","source_of_truth":"workflow-owner and operator observations"},
+    {"id":"workflow-baseline","stage":"I","source_of_truth":"measured data or clearly labeled estimate"},
+    {"id":"evidence-ledger","stage":"I","source_of_truth":"cited source records"},
+    {"id":"ai-human-boundary","stage":"E","source_of_truth":"workflow decisions and confirmed authority"},
+    {"id":"governance-risk-overlay","stage":"E","source_of_truth":"named owners, approved policy, unresolved risks"},
+    {"id":"eval-pack","stage":"E","source_of_truth":"representative cases and acceptance criteria"},
+    {"id":"poc-acceptance-contract","stage":"E","source_of_truth":"approved scope and acceptance owner"},
+    {"id":"pilot-decision","stage":"L","source_of_truth":"pilot evidence and workflow-owner recommendation"},
+    {"id":"production-readiness-review","stage":"D","source_of_truth":"technical and operational evidence"},
+    {"id":"handoff-record","stage":"D","source_of_truth":"explicit receiving-owner acceptance"}
+  ]
+}
