@@ -222,7 +222,7 @@ def run_handoff(args):
 
 def build_parser():
     parser = argparse.ArgumentParser(
-        description="Manage F.I.E.L.D. engagement sessions / Gestiona sesiones de engagement F.I.E.L.D.."
+        description="Manage F.I.E.L.D. engagement sessions / Gestiona sesiones de engagement F.I.E.L.D."
     )
     commands = parser.add_subparsers(dest="command", required=True)
 

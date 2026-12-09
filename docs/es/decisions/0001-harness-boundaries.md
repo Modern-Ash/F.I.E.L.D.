@@ -32,7 +32,7 @@ El diseño debe evitar acoplar F.I.E.L.D. a un proveedor de modelos, al historia
 
 - El formato y esquema del registro de sesión deben especificarse antes de implementar el issue #9.
 - El instalador debe mantener un manifiesto de archivos y distinguir los archivos creados por F.I.E.L.D. de los archivos preexistentes antes de ofrecer actualización o eliminación.
-- Se pueden agregar adaptadores nativos por separado, siempre que apunten al mismo método y estado F.I.E.L.D..
+- Se pueden agregar adaptadores nativos por separado, siempre que apunten al mismo método y estado F.I.E.L.D.
 - Validación y evaluación permanecen separadas: los chequeos determinísticos detectan brechas estructurales; la evaluación opcional ofrece sugerencias con evidencia; las personas deciden.
 - La CLI debería comenzar con operaciones locales y mantener pocas dependencias cuando sea posible.
 
