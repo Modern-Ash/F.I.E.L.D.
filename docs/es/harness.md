@@ -78,9 +78,11 @@ Un handoff describe progreso; no aprueba el trabajo. La reanudación lee el regi
 
 ## Comandos y etapas de entrega
 
-La superficie prevista de la CLI es `field init`, `field status`, `field resume`, `field handoff` y `field validate`. Estos nombres describen la interfaz planificada, no una disponibilidad actual.
+El script del starter sin dependencias externas, `python3 starter/field.py`, ya ofrece `init`, `status`, `resume` y `handoff`. El comando empaquetado `field` y la operación `validate` siguen planificados para los issues #11 y #5.
 
-Implementar primero el recorrido mínimo: inicializar sin sobrescribir, consultar estado, guardar un handoff y reanudar desde archivos locales. Mantener los adaptadores y comandos independientes del proveedor. Agregar actualización/desinstalación y soporte opcional de planificador/evaluador cuando estén definidos el ciclo central y la propiedad de los archivos.
+El registro actual de sesión es `.field/session.json`, con esquema propuesto versión `0.1`; `.field/session-handoff.md` agrega entradas de handoff legibles por personas. La CLI inicializa sin sobrescribir, muestra el estado, resume el último estado y registra un handoff. Estas operaciones locales no llaman a APIs de modelos ni aprueban trabajo. El esquema puede cambiar antes de su revisión.
+
+Mantener los adaptadores y comandos independientes del proveedor. Agregar actualización/desinstalación y soporte opcional de planificador/evaluador cuando estén definidos el ciclo central y la propiedad de los archivos.
 
 ## Contratos e issues relacionados
 

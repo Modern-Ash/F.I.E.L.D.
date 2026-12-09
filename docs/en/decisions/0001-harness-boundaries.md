@@ -15,7 +15,7 @@ The design must avoid coupling FIELD to a model provider, chat history, or impli
 
 1. Treat engagement files under `.field/` plus the root `FIELD.md` as the durable project source of truth. Chat history is not required for resume.
 2. Keep FIELD method content and contracts provider-independent. A runtime adapter only points the selected agent to the canonical instructions and project records.
-3. Let the local FIELD CLI/scripts own file-oriented lifecycle operations: initialize, inspect status, validate, resume, and write a session handoff. The planned command names are not a claim that these commands exist today.
+3. Let local FIELD scripts own file-oriented lifecycle operations. The starter currently implements init, status, resume, and handoff in starter/field.py; packaged installation and validation remain planned.
 4. Keep model and provider configuration inside the selected runtime. FIELD makes no model API calls by default and stores no provider credentials.
 5. Allow one active bounded task by default. Optional planner/evaluator roles require a recorded reason such as task risk, complexity, or demonstrated quality benefit.
 6. Keep machine session state distinct from artifact review/approval statuses. Only a named human owner can confirm an approval or operational acceptance.

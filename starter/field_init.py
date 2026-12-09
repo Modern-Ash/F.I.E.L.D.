@@ -4,6 +4,7 @@
 import argparse
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -46,9 +47,9 @@ def instruction_text(language):
             "aportada o aprobada para este engagement. Distingue hechos, inferencias, supuestos, "
             "propuestas y preguntas abiertas. No inventes evidencia, políticas, aprobaciones, "
             "responsables, fechas ni resultados. No marques artefactos como validados o aprobados "
-            "sin confirmación explícita de la persona responsable. Al terminar una sesión, actualiza "
-            ".field/session-handoff.md con el estado, evidencia, decisiones, bloqueos y una siguiente "
-            "acción acotada.\n"
+            "sin confirmación explícita de la persona responsable. Consulta .field/session.json "
+            "para conocer el estado durable; al cerrar una sesión, registra evidencia, decisiones, "
+            "bloqueos y una siguiente acción acotada en el handoff.\n"
         )
     return (
         "# FIELD instructions\n\n"
@@ -56,8 +57,8 @@ def instruction_text(language):
         "approved for this engagement. Distinguish facts, inferences, assumptions, proposals, and "
         "open questions. Never invent evidence, policies, approvals, owners, dates, or results. Do "
         "not mark artifacts validated or approved without explicit confirmation from the accountable "
-        "person. At session end, update .field/session-handoff.md with state, evidence, decisions, "
-        "blockers, and one bounded next action.\n"
+        "person. Read .field/session.json for durable state; at session end, record evidence, "
+        "decisions, blockers, and one bounded next action in the handoff.\n"
     )
 
 def agent_instruction(language, agent):
@@ -66,6 +67,31 @@ def agent_instruction(language, agent):
         frontmatter = "---\ndescription: FIELD engagement workflow\nalwaysApply: true\n---\n\n"
         return frontmatter + content
     return content
+
+def initial_session(name, language, agent):
+    now = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    return {
+        "schema_version": "0.1",
+        "status": "not_started",
+        "engagement_name": name,
+        "locale": language,
+        "runtime_id": agent["id"],
+        "stage": "F",
+        "gate": "G0",
+        "active_task": None,
+        "expected_artifacts": [],
+        "task_owner": None,
+        "decision_owner": None,
+        "verification_criteria": [],
+        "work_completed": [],
+        "changed_files": [],
+        "evidence_refs": [],
+        "decisions": [],
+        "blockers": [],
+        "next_action": None,
+        "updated_at": now,
+        "handoff_history": [],
+    }
 
 def main():
     parser = argparse.ArgumentParser(description="Create a FIELD engagement workspace.")
@@ -98,7 +124,7 @@ def main():
             ".field/evidence.md": "# Evidencia\n\nEstado: Draft\n\n",
             ".field/decisions.md": "# Decisiones\n\nEstado: Draft\n\n",
             ".field/handoffs.md": "# Handoffs\n\nEstado: Draft\n\n",
-            ".field/session-handoff.md": "# Handoff de sesión\n\nEstado: Draft\n\n",
+            ".field/session-handoff.md": "# Handoff de sesión\n\nSin sesiones registradas.\n",
         }
         created = "Espacio FIELD creado"
     else:
@@ -114,10 +140,12 @@ def main():
             ".field/evidence.md": "# Evidence\n\nStatus: Draft\n\n",
             ".field/decisions.md": "# Decisions\n\nStatus: Draft\n\n",
             ".field/handoffs.md": "# Handoffs\n\nStatus: Draft\n\n",
-            ".field/session-handoff.md": "# Session handoff\n\nStatus: Draft\n\n",
+            ".field/session-handoff.md": "# Session handoff\n\nNo sessions recorded.\n",
         }
-        created = "FIELD workspace created"
 
+    records[".field/session.json"] = json.dumps(
+        initial_session(name, language, agent), ensure_ascii=False, indent=2
+    ) + "\n"
     outputs = {agent["instruction_file"]: agent_instruction(language, agent), "FIELD.md": field_doc, **records}
     conflicts = [str(Path(item)) for item in outputs if (target / item).exists()]
     if conflicts:
@@ -130,7 +158,7 @@ def main():
         path = target / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
-    print(f"{created} / Workspace: {target}")
+    print(f"{created if language == 'es' else 'FIELD workspace created'} / Workspace: {target}")
     print(f"Agent: {agent['label']} | Language / Idioma: {language}")
     print("Review generated instructions before use / Revisá las instrucciones antes de usarlas.")
 
