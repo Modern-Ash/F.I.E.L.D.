@@ -2,6 +2,20 @@
 
 FIELD is an independent project, not affiliated with or endorsed by the sources below. It adapts concepts and public examples; it does not claim their code, names, or methods.
 
+## Spec Kit as an installer and workflow reference
+
+[GitHub Spec Kit](https://github.com/github/spec-kit) is a reference for the product shape of FIELD: a CLI initializes a project, lets the user choose an agent integration, and installs project structure, templates, scripts, and agent-facing files. Its documentation also separates terminal installation from agent-side skills and workflows.
+
+Useful upstream references:
+
+- [Installation and agent integration selection](https://github.com/github/spec-kit/blob/main/docs/installation.md)
+- [Quickstart and recommended process](https://github.com/github/spec-kit/blob/main/docs/quickstart.md)
+- [Core project structure](https://github.com/github/spec-kit/blob/main/docs/overview/core.md)
+- [Customization with extensions, presets, and workflows](https://github.github.io/spec-kit/how-to/customization.html)
+- [Workflow overview](https://github.github.io/spec-kit/workflows/overview.html)
+
+FIELD adapts the installer flow, agent selection, project-local assets, reusable scripts, and explicit review points. FIELD's stages and artifacts are designed for forward-deployed AI work: mission framing, operational discovery, intervention design, bounded launch, and delivery/operations. They are not a copy of Spec Kit's software feature specification lifecycle.
+
 ## Anthropic research articles
 
 - Justin Young, Anthropic, [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents). Relevant concepts: initializer, prioritized work list, incremental sessions, persistent progress notes, clean handoff, and verification. FIELD maps these to engagement initialization, .field records, bounded next actions, and evidence-based completion.
@@ -14,7 +28,7 @@ These are Anthropic research articles, not peer-reviewed academic papers.
 - [FDEOps](https://github.com/suboss87/FDEOps): modular task skills, a coordinator, persistent customer memory, traceable client-facing artifacts, and using only the process the engagement needs.
 - [Applied AI Operator OS](https://github.com/dlxeva/fde-operator-os): stage/artifact contracts, gates, representative evaluations, production readiness, control loops, and asset distillation.
 
-FIELD adapts these ideas to its own bilingual method and starter. It is not a reimplementation of either repository.
+FIELD adapts ideas from these projects to its own bilingual method and starter. It is not a reimplementation of those repositories.
 
 ## Agent configuration references
 

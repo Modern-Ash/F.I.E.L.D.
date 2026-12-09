@@ -24,6 +24,7 @@ FIELD es independiente. Adapta ideas de investigación publicada y ejemplos púb
 
 - Anthropic, [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 - Anthropic, [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps)
+- [GitHub Spec Kit](https://github.com/github/spec-kit) por su inicialización de proyectos con CLI, elección de integración de agente y modelo de instalación/workflows reutilizables
 - [FDEOps](https://github.com/suboss87/FDEOps)
 - [Applied AI Operator OS](https://github.com/dlxeva/fde-operator-os)
 
