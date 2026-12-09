@@ -29,6 +29,7 @@ PAIRED_DOCS = (
     ("docs/en/localization.md", "docs/es/localization.md"),
     ("docs/en/method.md", "docs/es/method.md"),
     ("docs/en/references.md", "docs/es/references.md"),
+    ("docs/en/installation.md", "docs/es/instalacion.md"),
     ("docs/en/guides/index.md", "docs/es/guides/index.md"),
     ("docs/en/guides/opportunity-value.md", "docs/es/guides/oportunidad-valor.md"),
     ("docs/en/guides/governance.md", "docs/es/guides/gobernanza.md"),

@@ -104,6 +104,64 @@ def run_init(target):
     sys.argv = [str(script_dir / "field_init.py")] + ([str(target)] if target else [])
     init_main()
 
+def run_doctor(workspace):
+    root = Path(workspace).expanduser().resolve()
+    manifest_path = root / ".field" / "manifest.json"
+    if not manifest_path.is_file():
+        raise ValueError(
+            f"F.I.E.L.D. manifest not found / No se encontró el manifiesto F.I.E.L.D.: {manifest_path}"
+        )
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Invalid manifest JSON / JSON de manifiesto inválido: {manifest_path}") from exc
+
+    locale = manifest.get("locale", "en")
+    es = locale == "es"
+    labels = {
+        "version": "Versión F.I.E.L.D." if es else "F.I.E.L.D. version",
+        "runtime": "Runtime seleccionado" if es else "Selected runtime",
+        "locale": "Idioma" if es else "Locale",
+        "integration": "Tipo de integración" if es else "Integration type",
+        "compatibility": "Compatibilidad" if es else "Compatibility",
+        "adapter": "Entrada del runtime" if es else "Runtime entrypoint",
+        "missing": "Archivos faltantes" if es else "Missing files",
+        "ok": "Completo" if es else "Complete",
+        "problem": "Revisar" if es else "Needs attention",
+    }
+    print(f"{labels['version']}: {display(manifest.get('field_version'))}")
+    print(f"{labels['runtime']}: {display(manifest.get('runtime_label') or manifest.get('runtime_id'))}")
+    print(f"{labels['locale']}: {display(locale)}")
+    print(f"{labels['integration']}: {display(manifest.get('integration_type'))}")
+    print(f"{labels['compatibility']}: {display(manifest.get('compatibility_status'))}")
+
+    instruction = manifest.get("instruction_file")
+    if not isinstance(instruction, str) or not instruction or Path(instruction).is_absolute() or ".." in Path(instruction).parts:
+        adapter_state = labels["problem"]
+        instruction_path = None
+    else:
+        instruction_path = root / instruction
+        adapter_state = labels["ok"] if instruction_path.is_file() else labels["problem"]
+    print(f"{labels['adapter']}: {instruction or 'Unresolved / Sin resolver'} — {adapter_state}")
+
+    managed = manifest.get("managed_files", [])
+    missing = []
+    if isinstance(managed, list):
+        for relative in managed:
+            if not isinstance(relative, str) or Path(relative).is_absolute() or ".." in Path(relative).parts:
+                missing.append(str(relative))
+            elif not (root / relative).exists():
+                missing.append(relative)
+    if missing:
+        print(f"{labels['missing']}:")
+        for relative in missing:
+            print(f"- {relative}")
+    elif instruction_path is None or not instruction_path.is_file():
+        print(f"{labels['missing']}: {instruction or 'instruction_file'}")
+    else:
+        print(f"{labels['missing']}: 0")
+    return 1 if missing or instruction_path is None or not instruction_path.is_file() else 0
+
 def run_resume(data):
     print_status(data)
     es = data.get("locale") == "es"
@@ -235,6 +293,12 @@ def build_parser():
     )
     validate.add_argument("root", nargs="?", help="Repository root / Raíz del repositorio")
 
+    doctor = commands.add_parser(
+        "doctor",
+        help="Check version, runtime, adapter, and managed files / Revisar versión, runtime, adaptador y archivos",
+    )
+    doctor.add_argument("workspace", nargs="?", default=".", help="F.I.E.L.D. workspace directory")
+
     for name, help_text in (
         ("status", "Show durable engagement and session state / Mostrar el estado durable"),
         ("resume", "Read the latest handoff / Leer el último handoff"),
@@ -273,6 +337,8 @@ def main():
         elif args.command == "status":
             _, data = load_session(args.workspace)
             print_status(data)
+        elif args.command == "doctor":
+            raise SystemExit(run_doctor(args.workspace))
         elif args.command == "resume":
             _, data = load_session(args.workspace)
             run_resume(data)

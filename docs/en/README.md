@@ -10,6 +10,7 @@ English is canonical. Spanish is maintained in parallel under docs/es/. Human-fa
 - [Architecture decision records](decisions/)
 - [Artifact template catalog](../../templates/en/index.md)
 - [Ceremonies](ceremonies.md)
+- [Install the command](installation.md)
 - [Starter and agent selection](../../starter/README.md)
 - [Localization policy](localization.md)
 - [Design references and attribution](references.md)
