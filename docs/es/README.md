@@ -5,6 +5,7 @@ FIELD significa Forward-deployed Implementation, Engineering, Learning & Deliver
 El inglés es canónico. El español se mantiene en paralelo en docs/es/. La documentación destinada a personas debe estar disponible en ambos idiomas; los identificadores de máquina se mantienen estables.
 
 - [Método y etapas](method.md)
+- [Ceremonias](ceremonies.md)
 - [Starter y selección de agente](../../starter/README.es.md)
 - [Política de localización](localization.md)
 - [Referencias de diseño y atribución](references.md)
