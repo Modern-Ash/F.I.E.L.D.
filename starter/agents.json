@@ -1,12 +1,61 @@
 {
   "schema_version": "0.1",
   "agents": [
-    {"id":"codex","label":"Codex","instruction_file":"AGENTS.md","reference":"https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide"},
-    {"id":"claude-code","label":"Claude Code","instruction_file":"CLAUDE.md","reference":"https://docs.anthropic.com/en/docs/claude-code/memory"},
-    {"id":"opencode","label":"OpenCode","instruction_file":"AGENTS.md","reference":"https://opencode.ai/docs/instructions"},
-    {"id":"cursor","label":"Cursor","instruction_file":".cursor/rules/field.mdc","reference":"https://cursor.com/blog/agent-best-practices"},
-    {"id":"copilot","label":"GitHub Copilot","instruction_file":".github/copilot-instructions.md","reference":"https://docs.github.com/en/copilot/reference/custom-instructions-support"},
-    {"id":"gemini-cli","label":"Gemini CLI","instruction_file":"GEMINI.md","reference":"https://geminicli.com/docs/cli/gemini-md/"},
-    {"id":"generic","label":"Generic / manual","instruction_file":"FIELD-AGENT-INSTRUCTIONS.md","reference":null}
+    {
+      "id": "codex",
+      "label": "Codex",
+      "instruction_file": "AGENTS.md",
+      "reference": "https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide",
+      "integration_type": "instruction_file",
+      "compatibility_status": "manual_smoke_required"
+    },
+    {
+      "id": "claude-code",
+      "label": "Claude Code",
+      "instruction_file": "CLAUDE.md",
+      "reference": "https://docs.anthropic.com/en/docs/claude-code/memory",
+      "integration_type": "instruction_file",
+      "compatibility_status": "manual_smoke_required"
+    },
+    {
+      "id": "opencode",
+      "label": "OpenCode",
+      "instruction_file": "AGENTS.md",
+      "reference": "https://opencode.ai/docs/instructions",
+      "integration_type": "instruction_file",
+      "compatibility_status": "manual_smoke_required"
+    },
+    {
+      "id": "cursor",
+      "label": "Cursor",
+      "instruction_file": ".cursor/rules/field.mdc",
+      "reference": "https://cursor.com/blog/agent-best-practices",
+      "integration_type": "cursor_project_rule",
+      "compatibility_status": "manual_smoke_required"
+    },
+    {
+      "id": "copilot",
+      "label": "GitHub Copilot",
+      "instruction_file": ".github/copilot-instructions.md",
+      "reference": "https://docs.github.com/en/copilot/reference/custom-instructions-support",
+      "integration_type": "repository_instructions",
+      "compatibility_status": "manual_smoke_required"
+    },
+    {
+      "id": "gemini-cli",
+      "label": "Gemini CLI",
+      "instruction_file": "GEMINI.md",
+      "reference": "https://geminicli.com/docs/cli/gemini-md/",
+      "integration_type": "instruction_file",
+      "compatibility_status": "manual_smoke_required"
+    },
+    {
+      "id": "generic",
+      "label": "Generic / manual",
+      "instruction_file": "FIELD-AGENT-INSTRUCTIONS.md",
+      "reference": null,
+      "integration_type": "manual_fallback",
+      "compatibility_status": "manual_smoke_required"
+    }
   ]
 }

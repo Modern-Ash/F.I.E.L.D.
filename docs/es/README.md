@@ -10,6 +10,7 @@ El inglés es canónico y el español se mantiene en paralelo en docs/es/. La do
 - [Registros de decisiones de arquitectura](decisions/)
 - [Catálogo de plantillas de artefactos](../../templates/es/index.md)
 - [Ceremonias](ceremonies.md)
+- [Instalar el comando](instalacion.md)
 - [Starter y selección de agente](../../starter/README.es.md)
 - [Política de localización](localization.md)
 - [Referencias y atribuciones](references.md)
