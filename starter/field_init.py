@@ -50,22 +50,15 @@ def instruction_text(language):
     if language == "es":
         return (
             "# Instrucciones de F.I.E.L.D.\n\n"
-            "Lee FIELD.md y los registros de .field/ antes de continuar. Usa solo información "
-            "aportada o aprobada para este engagement. Distingue hechos, inferencias, supuestos, "
-            "propuestas y preguntas abiertas. No inventes evidencia, políticas, aprobaciones, "
-            "responsables, fechas ni resultados. No marques artefactos como validados o aprobados "
-            "sin confirmación explícita de la persona responsable. Consulta .field/session.json "
-            "para conocer el estado durable; al cerrar una sesión, registra evidencia, decisiones, "
-            "bloqueos y una siguiente acción acotada en el handoff.\n"
+            "Lee .field/coordinator.md, FIELD.md y los registros de .field/ antes de continuar. "
+            "Sigue el protocolo coordinador para derivar una tarea acotada, conservar evidencia "
+            "y preparar el handoff. No inventes hechos, responsables ni aprobaciones.\n"
         )
     return (
         "# F.I.E.L.D. instructions\n\n"
-        "Read FIELD.md and the .field/ records before continuing. Use only information supplied or "
-        "approved for this engagement. Distinguish facts, inferences, assumptions, proposals, and "
-        "open questions. Never invent evidence, policies, approvals, owners, dates, or results. Do "
-        "not mark artifacts validated or approved without explicit confirmation from the accountable "
-        "person. Read .field/session.json for durable state; at session end, record evidence, "
-        "decisions, blockers, and one bounded next action in the handoff.\n"
+        "Read .field/coordinator.md, FIELD.md, and the .field/ records before continuing. Follow "
+        "the coordinator protocol to route one bounded task, preserve evidence, and prepare the "
+        "handoff. Never invent facts, owners, or approvals.\n"
     )
 
 def agent_instruction(language, agent):
@@ -109,8 +102,9 @@ def localized_readme(language):
     if language == "es":
         return (
             "# Workspace F.I.E.L.D.\n\n"
-            "Este workspace contiene FIELD.md, los registros de .field/, las plantillas localizadas "
-            "en .field/templates/ y el manifiesto de archivos gestionados. Los IDs de artefactos "
+            "Este workspace contiene FIELD.md, .field/coordinator.md, los registros de .field/, "
+            "las plantillas localizadas en .field/templates/ y el manifiesto de archivos gestionados. "
+            "Los IDs de artefactos "
             "son estables. Completa las plantillas con información respaldada por fuentes; no son "
             "aprobaciones ni evidencia.\n\n"
             "- session.json: estado durable propuesto de la sesión.\n"
@@ -121,8 +115,8 @@ def localized_readme(language):
         )
     return (
         "# F.I.E.L.D. workspace\n\n"
-        "This workspace contains FIELD.md, .field/ records, localized templates in "
-        ".field/templates/, and a manifest of managed files. Artifact IDs are stable. Complete "
+        "This workspace contains FIELD.md, .field/coordinator.md, .field/ records, localized "
+        "templates in .field/templates/, and a manifest of managed files. Artifact IDs are stable. Complete "
         "templates with sourced information; they are not approvals or evidence.\n\n"
         "- session.json: proposed durable session state.\n"
         "- session-handoff.md: readable handoff history.\n"
@@ -140,7 +134,7 @@ def localized_field_doc(name, language, agent):
             "- Modelo/proveedor: se configura en el agente; F.I.E.L.D. no lo gestiona\n"
             "- Etapa inicial: F — Enmarcar la misión\n"
             "- Estado: Draft\n\n"
-            "Completa .field/mission.md. Consulta .field/README.md y las plantillas en "
+            "Completa .field/mission.md. Lee .field/coordinator.md y .field/README.md; usa las plantillas en "
             ".field/templates/. Conserva evidencia, decisiones y handoffs en sus registros.\n"
         )
     return (
@@ -150,7 +144,7 @@ def localized_field_doc(name, language, agent):
         "- Model/provider: configured in the selected agent; not managed by F.I.E.L.D.\n"
         "- Initial stage: F — Frame the mission\n"
         "- Status: Draft\n\n"
-        "Complete .field/mission.md. Read .field/README.md and use the templates in "
+        "Complete .field/mission.md. Read .field/coordinator.md and .field/README.md; use the templates in "
         ".field/templates/. Keep evidence, decisions, and handoffs in their records.\n"
     )
 
@@ -186,6 +180,9 @@ def build_outputs(name, language, agent):
         agent["instruction_file"]: agent_instruction(language, agent),
         "FIELD.md": localized_field_doc(name, language, agent),
         ".field/README.md": localized_readme(language),
+        ".field/coordinator.md": (HERE.parent / "agent" / (
+            "coordinator.es.md" if language == "es" else "coordinator.en.md"
+        )).read_text(encoding="utf-8"),
         **initial_records(language),
         **localized_templates(language),
     }
@@ -223,7 +220,7 @@ def write_workspace(target, outputs):
     conflicts = [relative for relative in outputs if (target / relative).exists()]
     if conflicts:
         message = "Refusing to overwrite / No se sobrescriben archivos:"
-        raise FileExistsError(message + "\\n" + "\\n".join(f"- {item}" for item in conflicts))
+        raise FileExistsError(message + "\n" + "\n".join(f"- {item}" for item in conflicts))
 
     ensure_directory(target.parent, [])
     stage = Path(tempfile.mkdtemp(prefix=".f-i-e-l-d-init-", dir=target.parent))

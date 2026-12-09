@@ -4,7 +4,7 @@ From a F.I.E.L.D. checkout, run:
 
     python3 starter/field.py init
 
-The wizard asks for language (English default, Spanish available), agent runtime, engagement name, and destination. It creates one native instruction file, FIELD.md, .field/ records, a proposed session state, a manifest, and all localized artifact and ceremony templates under .field/templates/. It checks all output paths before writing and rolls back files created by a failed write.
+The wizard asks for language (English default, Spanish available), agent runtime, engagement name, and destination. It creates one native instruction file, FIELD.md, .field/ records, a proposed session state, a manifest, a localized coordinator protocol, and all artifact and ceremony templates under .field/templates/. It checks all output paths before writing and rolls back files created by a failed write.
 
 Initial instruction targets are listed in the [agent registry](agents.json). Runtime compatibility still needs a manual smoke check before it is claimed.
 
@@ -12,7 +12,7 @@ Initial instruction targets are listed in the [agent registry](agents.json). Run
 
 1. Initialize a synthetic engagement in the selected language and runtime.
 2. Confirm the workspace contains the selected native instruction entrypoint, localized templates, session record, manifest, and no conflicting or overwritten files.
-3. Open the workspace with that runtime and ask the agent to summarize FIELD.md and .field/session.json without editing them. Confirm it reports the recorded stage and status and does not invent owners or approvals.
+3. Open the workspace with that runtime and ask the agent to read .field/coordinator.md, FIELD.md, and .field/session.json, then summarize their instructions and recorded state without editing them. Confirm it reports the recorded stage and status and does not invent owners or approvals.
 4. Start a fresh agent session and ask it to resume. Confirm it reads the durable project records and identifies the latest handoff.
 5. Record the runtime and version tested. Claim compatibility only for the tested runtime and observed behaviors.
 
@@ -28,4 +28,4 @@ Choose the agent runtime here. Configure its model and provider in that runtime.
 
 Template catalogs: [English](../templates/en/index.md) · [Español](../templates/es/index.md).
 
-See [Spanish guide](README.es.md) and [agent registry](agents.json).
+Canonical coordinator: [English](../agent/coordinator.en.md) · [Español](../agent/coordinator.es.md).\n\nSee [Spanish guide](README.es.md) and [agent registry](agents.json).

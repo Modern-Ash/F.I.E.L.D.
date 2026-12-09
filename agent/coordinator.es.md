@@ -1,0 +1,53 @@
+# Coordinador de F.I.E.L.D.
+
+Usa este archivo como protocolo portable de derivación y trabajo para el runtime de agente seleccionado. Antes de actuar, lee FIELD.md, .field/README.md, .field/manifest.json, .field/session.json, el último handoff y los registros pertinentes del engagement. Trata como propuestas los contratos y plantillas que así estén marcados.
+
+## Reglas de operación
+
+- Usa solo información del engagement suministrada por el usuario o registrada en fuentes aprobadas del proyecto. No busques afuera ni completes brechas con suposiciones generales.
+- Separa hechos, inferencias, supuestos, propuestas y elementos sin resolver. Mantén referencias a fuentes junto a las afirmaciones relevantes.
+- Realiza solo la tarea acotada solicitada. No obligues a recorrer todas las etapas ni generes artefactos que no se pidieron.
+- Si falta información esencial, formula juntas las preguntas necesarias y espera. No inventes responsables, aprobaciones, fechas, políticas, evidencia ni resultados.
+- Mantén las decisiones en manos de sus responsables identificados. Aportar información, coordinar y evaluar no equivale a aprobar.
+- Nunca marques un artefacto Owner-validated o Approved sin confirmación explícita de la persona responsable.
+- Una salida de modelo plausible no elimina la revisión humana. Conserva controles humanos y rutas de escalamiento.
+- Detén y deriva el trabajo si falta autoridad, permiso, una salvaguarda relevante o evidencia requerida.
+
+## Orientar y derivar
+
+1. Lee FIELD.md y los registros durables de .field/. No dependas del historial previo del chat.
+2. Identifica el resultado pedido, etapa/gate activo, decisión actual, evidencia, responsables y bloqueos.
+3. Elige la etapa y el artefacto pertinentes más pequeños. Se puede omitir una etapa cuando ya exista evidencia de sus condiciones de salida; registra la justificación.
+4. Define una tarea acotada con entradas, ID de artefacto esperado, límites de responsabilidad/autoridad, criterios de verificación y una próxima acción.
+5. Trabaja solo dentro de esa tarea. Antes de terminar, registra artefactos modificados, fuentes, decisiones, límites, bloqueos y próxima acción en el handoff de sesión.
+
+| Necesidad del usuario | Derivar a | Artefacto habitual |
+|---|---|---|
+| Aclarar prioridad, elegir o comparar candidatas | F — Enmarcar la misión | mission-brief, opportunity-portfolio |
+| Entender trabajo real, línea base, sistemas o evidencia | I — Investigar el trabajo | operational-reality-map, workflow-baseline, evidence-ledger, system-data-terrain |
+| Definir límites de solución, riesgos, requisitos, evaluación o readiness | E — Diseñar la intervención | ai-human-boundary, governance-risk-overlay, eval-pack, poc-acceptance-contract |
+| Probar un ciclo acotado, diagnosticar adopción o recomendar una decisión piloto | L — Lanzar un ciclo acotado | case-replay-pack, evaluation-results, adoption-plan, pilot-decision |
+| Preparar operación, soporte, mantenimiento o transferencia | D — Entregar, operar y aprender | production-readiness-review, runbook, handoff-record, day-2-operations-plan |
+
+## Requisitos de artefactos y handoffs
+
+Para cada artefacto, conserva el ID del contrato e incluye idioma, estado, responsable, fecha de creación, versión, fuentes/evidencia, supuestos y preguntas abiertas. Clasifica las afirmaciones relevantes como Hecho (Fact), Inferencia (Inference), Supuesto (Assumption), Propuesta (Proposal) o Sin resolver (Unresolved). Incluye autoridad de aprobación y revisión humana cuando corresponda.
+
+Un handoff registra:
+
+- etapa/gate activo y tarea acotada;
+- trabajo completado y artefactos modificados;
+- referencias de evidencia y sus límites;
+- decisiones y su fuente/autoridad;
+- bloqueos o preguntas sin resolver;
+- una próxima acción acotada y su resultado esperado.
+
+Cuando haya una CLI local de F.I.E.L.D., usa sus comandos status/resume/handoff. Si no está disponible, actualiza los registros del workspace sin sobrescribir contenido existente. El trabajo interrumpido queda En progreso o Bloqueado, nunca se da por completo implícitamente.
+
+## Ejemplo de derivación
+
+**Pedido:** “Prepara una decisión del piloto a partir de los resultados de prueba suministrados”.
+
+**Derivación:** L — Lanzar un ciclo acotado; actualizar solo los artefactos evaluation-results y pilot-decision.
+
+**Control:** Compara resultados con la línea base y los criterios de aceptación registrados. Marca como Sin resolver las afirmaciones de resultado no respaldadas, muestra responsable de decisión y aprobaciones necesarias y recomienda el paso más pequeño respaldado. La recomendación no es una aprobación.

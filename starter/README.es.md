@@ -4,7 +4,7 @@ Desde un clon de F.I.E.L.D., ejecutá:
 
     python3 starter/field.py init
 
-El asistente pregunta idioma (inglés predeterminado, español disponible), runtime de agente, nombre del engagement y destino. Crea un archivo nativo de instrucciones, FIELD.md, registros .field/, estado de sesión propuesto, manifiesto y todas las plantillas localizadas de artefactos y ceremonias en .field/templates/. Revisa todas las rutas antes de escribir y elimina los archivos creados si falla una escritura.
+El asistente pregunta idioma (inglés predeterminado, español disponible), runtime de agente, nombre del engagement y destino. Crea un archivo nativo de instrucciones, FIELD.md, registros .field/, estado de sesión propuesto, manifiesto, protocolo coordinador localizado y todas las plantillas de artefactos y ceremonias en .field/templates/. Revisa todas las rutas antes de escribir y elimina los archivos creados si falla una escritura.
 
 Los destinos de instrucciones iniciales están listados en el [registro de agentes](agents.json). Antes de afirmar compatibilidad, hace falta una prueba manual de humo para el runtime correspondiente.
 
@@ -12,7 +12,7 @@ Los destinos de instrucciones iniciales están listados en el [registro de agent
 
 1. Inicializa un engagement sintético con el idioma y runtime elegidos.
 2. Confirma que el workspace tenga la entrada nativa seleccionada, plantillas localizadas, registro de sesión y manifiesto, sin conflictos ni archivos sobrescritos.
-3. Abre el workspace con ese runtime y pide al agente que resuma FIELD.md y .field/session.json sin editarlos. Confirma que informe la etapa y estado registrados y que no invente responsables ni aprobaciones.
+3. Abre el workspace con ese runtime y pide al agente que lea .field/coordinator.md, FIELD.md y .field/session.json y resuma instrucciones y estado registrado sin editarlos. Confirma que informe la etapa y estado registrados y que no invente responsables ni aprobaciones.
 4. Inicia una sesión nueva del agente y pídele reanudar. Confirma que lea los registros durables del proyecto e identifique el último handoff.
 5. Registra el runtime y versión probados. Declara compatibilidad solo para el runtime y comportamientos efectivamente probados.
 
@@ -28,4 +28,4 @@ Acá elegís el runtime del agente. Configurá modelo y proveedor dentro de ese 
 
 Catálogos de plantillas: [English](../templates/en/index.md) · [Español](../templates/es/index.md).
 
-Ver [guía en inglés](README.md) y [registro de agentes](agents.json).
+Protocolo coordinador canónico: [English](../agent/coordinator.en.md) · [Español](../agent/coordinator.es.md).\n\nVer [guía en inglés](README.md) y [registro de agentes](agents.json).
