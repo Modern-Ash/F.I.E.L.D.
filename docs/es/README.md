@@ -7,6 +7,7 @@ El inglés es canónico y el español se mantiene en paralelo en docs/es/. La do
 - [Método y etapas](method.md)
 - [Arquitectura y ciclo del harness](harness.md)
 - [Registros de decisiones de arquitectura](decisions/)
+- [Catálogo de plantillas de artefactos](../../templates/es/index.md)
 - [Ceremonias](ceremonies.md)
 - [Starter y selección de agente](../../starter/README.es.md)
 - [Política de localización](localization.md)

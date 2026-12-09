@@ -7,6 +7,7 @@ English is canonical. Spanish is maintained in parallel under docs/es/. Human-fa
 - [Method and stages](method.md)
 - [Harness architecture and lifecycle](harness.md)
 - [Architecture decision records](decisions/)
+- [Artifact template catalog](../../templates/en/index.md)
 - [Ceremonies](ceremonies.md)
 - [Starter and agent selection](../../starter/README.md)
 - [Localization policy](localization.md)

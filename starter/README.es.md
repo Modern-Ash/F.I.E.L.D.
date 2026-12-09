@@ -18,4 +18,6 @@ Los handoffs se agregan a .field/session-handoff.md y actualizan .field/session.
 
 Acá elegís el runtime del agente. Configurá modelo y proveedor dentro de ese runtime. F.I.E.L.D. nunca solicita ni almacena claves de API.
 
+Catálogos de plantillas: [English](../templates/en/index.md) · [Español](../templates/es/index.md).
+
 Ver [guía en inglés](README.md) y [registro de agentes](agents.json).

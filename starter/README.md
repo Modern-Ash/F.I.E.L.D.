@@ -18,4 +18,6 @@ Handoffs append to .field/session-handoff.md and update .field/session.json. Rep
 
 Choose the agent runtime here. Configure its model and provider in that runtime. F.I.E.L.D. never asks for or stores API keys.
 
+Template catalogs: [English](../templates/en/index.md) · [Español](../templates/es/index.md).
+
 See [Spanish guide](README.es.md) and [agent registry](agents.json).
