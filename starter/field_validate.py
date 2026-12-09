@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
-ID_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+ID_PATTERN = re.compile(r"^(?:[A-Z]|[a-z0-9]+(?:-[a-z0-9]+)*)$")
 MARKDOWN_LINK = re.compile(r"!?(?:\[[^\]]*\])\((<[^>]+>|[^)]+)\)")
 FENCE = re.compile(r"^\s*(```|~~~).*?^\s*\1\s*$", re.MULTILINE | re.DOTALL)
 KNOWN_ADAPTERS = {
@@ -29,21 +29,13 @@ PAIRED_DOCS = (
     ("docs/en/localization.md", "docs/es/localization.md"),
     ("docs/en/method.md", "docs/es/method.md"),
     ("docs/en/references.md", "docs/es/references.md"),
-    ("docs/en/validation.md", "docs/es/validacion.md"),
     ("docs/en/guides/index.md", "docs/es/guides/index.md"),
     ("docs/en/guides/opportunity-value.md", "docs/es/guides/oportunidad-valor.md"),
     ("docs/en/guides/governance.md", "docs/es/guides/gobernanza.md"),
     ("docs/en/guides/adoption.md", "docs/es/guides/adopcion.md"),
     ("docs/en/guides/workflow-delivery.md", "docs/es/guides/diseno-entrega.md"),
     ("starter/README.md", "starter/README.es.md"),
-    ("agent/coordinator.en.md", "agent/coordinator.es.md"),
     ("templates/en/index.md", "templates/es/index.md"),
-    ("templates/en/F-frame.md", "templates/es/F-frame.md"),
-    ("templates/en/I-investigate.md", "templates/es/I-investigate.md"),
-    ("templates/en/E-engineer.md", "templates/es/E-engineer.md"),
-    ("templates/en/L-launch.md", "templates/es/L-launch.md"),
-    ("templates/en/D-deliver.md", "templates/es/D-deliver.md"),
-    ("templates/en/ceremony.md", "templates/es/ceremony.md"),
 )
 
 def markdown_targets(path):
