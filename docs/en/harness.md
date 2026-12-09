@@ -78,9 +78,11 @@ A handoff describes progress; it does not approve the work. Resume reads the rec
 
 ## Commands and rollout
 
-The intended CLI surface is `field init`, `field status`, `field resume`, `field handoff`, and `field validate`. These names describe the planned interface, not current availability.
+The dependency-free starter script `python3 starter/field.py` currently provides `init`, `status`, `resume`, and `handoff`. The packaged `field` command and `validate` operation remain planned for issue #11 and issue #5.
 
-Implement the minimum path first: initialize without overwriting, inspect status, persist a handoff, and resume from local files. Keep runtime adapters and command operations provider-independent. Add update/remove and optional planner/evaluator support only after the core lifecycle and file ownership are defined.
+The current session record is `.field/session.json` with proposed schema version `0.1`; `.field/session-handoff.md` appends human-readable handoff entries. The CLI initializes without overwriting, reports status, summarizes the latest state, and records a handoff. These local operations do not call a model API or approve work. The schema may change before review.
+
+Keep runtime adapters and command operations provider-independent. Add update/remove and optional planner/evaluator support only after the core lifecycle and file ownership are defined.
 
 ## Related contracts and implementation issues
 

@@ -1,0 +1,280 @@
+#!/usr/bin/env python3
+"""Manage FIELD session state using local project files only."""
+
+import argparse
+import json
+import os
+import sys
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+STATUSES = (
+    "not_started",
+    "in_progress",
+    "blocked",
+    "waiting_for_human",
+    "handed_off",
+    "done",
+)
+STAGES = ("F", "I", "E", "L", "D")
+
+def now_utc():
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+def session_path(workspace):
+    return Path(workspace).expanduser().resolve() / ".field" / "session.json"
+
+def load_session(workspace):
+    path = session_path(workspace)
+    if not path.is_file():
+        raise ValueError(
+            f"Session record not found / No se encontró el registro de sesión: {path}. "
+            "Initialize the workspace first / Inicializá primero el workspace."
+        )
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Invalid session JSON / JSON de sesión inválido en {path}: {exc}") from exc
+    if data.get("schema_version") != "0.1":
+        raise ValueError(
+            f"Unsupported session schema version / Versión de esquema de sesión no compatible: "
+            f"{data.get('schema_version')!r}"
+        )
+    if data.get("status") not in STATUSES:
+        raise ValueError(f"Unsupported session status / Estado de sesión no compatible: {data.get('status')!r}")
+    return path, data
+
+def write_session(path, data):
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            "w", encoding="utf-8", dir=path.parent, prefix=".session-", suffix=".tmp", delete=False
+        ) as stream:
+            temporary = Path(stream.name)
+            json.dump(data, stream, ensure_ascii=False, indent=2)
+            stream.write("\n")
+        os.replace(temporary, path)
+    finally:
+        if temporary is not None and temporary.exists():
+            temporary.unlink()
+
+def display(value):
+    return value if value else "Unresolved / Sin resolver"
+
+def print_status(data):
+    es = data.get("locale") == "es"
+    labels = {
+        "engagement": "Engagement" if not es else "Engagement",
+        "runtime": "Runtime" if not es else "Runtime",
+        "locale": "Locale" if not es else "Idioma",
+        "status": "Status" if not es else "Estado",
+        "stage": "Stage / gate" if not es else "Etapa / gate",
+        "task": "Active task" if not es else "Tarea activa",
+        "task_owner": "Task owner" if not es else "Responsable de la tarea",
+        "decision_owner": "Decision owner" if not es else "Responsable de decisión",
+        "next": "Next action" if not es else "Próxima acción",
+        "updated": "Updated" if not es else "Actualizado",
+        "blockers": "Blockers" if not es else "Bloqueos",
+    }
+    fields = (
+        ("engagement", data.get("engagement_name")),
+        ("runtime", data.get("runtime_id")),
+        ("locale", data.get("locale")),
+        ("status", data.get("status")),
+        ("stage", f"{display(data.get('stage'))} / {display(data.get('gate'))}"),
+        ("task", data.get("active_task")),
+        ("task_owner", data.get("task_owner")),
+        ("decision_owner", data.get("decision_owner")),
+        ("next", data.get("next_action")),
+        ("updated", data.get("updated_at")),
+    )
+    for key, value in fields:
+        print(f"{labels[key]}: {display(value)}")
+    blockers = data.get("blockers") or []
+    if blockers:
+        print(f"{labels['blockers']}:")
+        for item in blockers:
+            print(f"- {item}")
+
+def run_init(target):
+    script_dir = Path(__file__).resolve().parent
+    sys.path.insert(0, str(script_dir))
+    from field_init import main as init_main
+    sys.argv = [str(script_dir / "field_init.py")] + ([str(target)] if target else [])
+    init_main()
+
+def run_resume(data):
+    print_status(data)
+    es = data.get("locale") == "es"
+    if data["status"] == "waiting_for_human":
+        print("Esperando la decisión de la persona responsable." if es else
+              "Waiting for the named human decision owner.")
+        return
+    if data["status"] == "blocked":
+        print("Resolver o registrar el bloqueo antes de continuar." if es else
+              "Resolve or record the blocker before continuing.")
+        return
+    if data["status"] == "done":
+        print("Esta tarea acotada está completa; no implica aprobación del engagement." if es else
+              "This bounded task is done; this does not approve the engagement.")
+        return
+    print("Lee el último handoff y continúa dentro del alcance y autoridad registrados." if es else
+          "Read the latest handoff and continue only within its recorded scope and authority.")
+
+def append_handoff(path, entry, locale):
+    handoff_file = path.parent / "session-handoff.md"
+    if locale == "es":
+        labels = {
+            "title": "Handoff de sesión",
+            "stage": "Etapa/gate",
+            "task": "Tarea",
+            "status": "Estado",
+            "task_owner": "Responsable de la tarea",
+            "decision_owner": "Responsable de decisión",
+            "completed": "Trabajo completado",
+            "artifacts": "Artefactos/archivos modificados",
+            "evidence": "Referencias de evidencia",
+            "decisions": "Decisiones registradas",
+            "blockers": "Bloqueos",
+            "checks": "Criterios de verificación",
+            "next": "Próxima acción",
+        }
+    else:
+        labels = {
+            "title": "Session handoff",
+            "stage": "Stage/gate",
+            "task": "Task",
+            "status": "Status",
+            "task_owner": "Task owner",
+            "decision_owner": "Decision owner",
+            "completed": "Work completed",
+            "artifacts": "Changed artifacts/files",
+            "evidence": "Evidence references",
+            "decisions": "Recorded decisions",
+            "blockers": "Blockers",
+            "checks": "Verification criteria",
+            "next": "Next action",
+        }
+
+    def bullets(items):
+        return "\n".join(f"- {item}" for item in items) if items else "- None recorded / Sin registros"
+
+    lines = [
+        f"\n## {labels['title']} — {entry['occurred_at']}",
+        "",
+        f"- **{labels['stage']}:** {entry['stage']} / {entry['gate'] or 'Unresolved / Sin resolver'}",
+        f"- **{labels['task']}:** {entry['task']}",
+        f"- **{labels['status']}:** {entry['status']}",
+        f"- **{labels['task_owner']}:** {display(entry['task_owner'])}",
+        f"- **{labels['decision_owner']}:** {display(entry['decision_owner'])}",
+        f"- **{labels['completed']}:**",
+        bullets(entry['work_completed']),
+        f"- **{labels['artifacts']}:**",
+        bullets(entry['changed_files'] + entry['expected_artifacts']),
+        f"- **{labels['evidence']}:**",
+        bullets(entry['evidence_refs']),
+        f"- **{labels['decisions']}:**",
+        bullets(entry['decisions']),
+        f"- **{labels['blockers']}:**",
+        bullets(entry['blockers']),
+        f"- **{labels['checks']}:**",
+        bullets(entry['verification_criteria']),
+        f"- **{labels['next']}:** {entry['next_action']}",
+        "",
+    ]
+    with handoff_file.open("a", encoding="utf-8") as stream:
+        stream.write("\n".join(lines) + "\n")
+
+def run_handoff(args):
+    path, data = load_session(args.workspace)
+    task = args.task or data.get("active_task")
+    if not task:
+        raise ValueError("Provide --task to record the first bounded task / Indicá --task para registrar la primera tarea acotada.")
+    entry = {
+        "occurred_at": now_utc(),
+        "status": args.status,
+        "stage": args.stage or data.get("stage") or "F",
+        "gate": args.gate if args.gate is not None else data.get("gate"),
+        "task": task,
+        "task_owner": args.task_owner if args.task_owner is not None else data.get("task_owner"),
+        "decision_owner": args.decision_owner if args.decision_owner is not None else data.get("decision_owner"),
+        "expected_artifacts": args.artifact,
+        "verification_criteria": args.check,
+        "work_completed": args.completed,
+        "changed_files": args.changed_file,
+        "evidence_refs": args.evidence,
+        "decisions": args.decision,
+        "blockers": args.blocker,
+        "next_action": args.next_action,
+    }
+    data.update(entry)
+    data["updated_at"] = entry["occurred_at"]
+    data.setdefault("handoff_history", []).append(entry)
+    write_session(path, data)
+    append_handoff(path, entry, data.get("locale", "en"))
+    if data.get("locale") == "es":
+        print(f"Handoff registrado: {path.parent / 'session-handoff.md'}")
+        print(f"Estado de sesión: {entry['status']} | Próxima acción: {entry['next_action']}")
+    else:
+        print(f"Handoff recorded: {path.parent / 'session-handoff.md'}")
+        print(f"Session state: {entry['status']} | Next action: {entry['next_action']}")
+
+def build_parser():
+    parser = argparse.ArgumentParser(
+        description="Manage FIELD engagement sessions / Gestiona sesiones de engagement FIELD."
+    )
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    init = commands.add_parser("init", help="Create a FIELD workspace / Crear un workspace FIELD")
+    init.add_argument("target", nargs="?", help="Destination directory")
+
+    for name, help_text in (
+        ("status", "Show durable engagement and session state / Mostrar el estado durable"),
+        ("resume", "Read the latest handoff / Leer el último handoff"),
+    ):
+        command = commands.add_parser(name, help=help_text)
+        command.add_argument("workspace", nargs="?", default=".", help="FIELD workspace directory")
+
+    handoff = commands.add_parser(
+        "handoff",
+        help="Append a session handoff and update state / Agregar handoff y actualizar estado",
+    )
+    handoff.add_argument("workspace", nargs="?", default=".", help="FIELD workspace directory")
+    handoff.add_argument("--task", help="Bounded task; defaults to the active task")
+    handoff.add_argument("--stage", choices=STAGES, help="Current FIELD stage")
+    handoff.add_argument("--gate", help="Current gate identifier, if known")
+    handoff.add_argument("--status", choices=STATUSES, default="handed_off")
+    handoff.add_argument("--task-owner", help="Task owner, if known")
+    handoff.add_argument("--decision-owner", help="Decision owner, if known")
+    handoff.add_argument("--artifact", action="append", default=[], help="Expected artifact ID; repeatable")
+    handoff.add_argument("--check", action="append", default=[], help="Verification criterion; repeatable")
+    handoff.add_argument("--completed", action="append", default=[], help="Completed work item; repeatable")
+    handoff.add_argument("--changed-file", action="append", default=[], help="Changed file path; repeatable")
+    handoff.add_argument("--evidence", action="append", default=[], help="Evidence reference; repeatable")
+    handoff.add_argument("--decision", action="append", default=[], help="Decision recorded; repeatable")
+    handoff.add_argument("--blocker", action="append", default=[], help="Blocker or unresolved item; repeatable")
+    handoff.add_argument(
+        "--next-action", required=True, help="One bounded next action / Una próxima acción acotada"
+    )
+    return parser
+
+def main():
+    args = build_parser().parse_args()
+    try:
+        if args.command == "init":
+            run_init(args.target)
+        elif args.command == "status":
+            _, data = load_session(args.workspace)
+            print_status(data)
+        elif args.command == "resume":
+            _, data = load_session(args.workspace)
+            run_resume(data)
+        elif args.command == "handoff":
+            run_handoff(args)
+    except (OSError, ValueError) as exc:
+        print(f"FIELD: {exc}", file=sys.stderr)
+        raise SystemExit(2) from exc
+
+if __name__ == "__main__":
+    main()

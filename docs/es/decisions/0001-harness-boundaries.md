@@ -15,7 +15,7 @@ El diseño debe evitar acoplar FIELD a un proveedor de modelos, al historial del
 
 1. Tratar los archivos del engagement dentro de `.field/` junto con el `FIELD.md` raíz como fuente durable del proyecto. No se necesita el historial del chat para reanudar.
 2. Mantener el método y los contratos FIELD independientes del proveedor. El adaptador de runtime solo dirige al agente seleccionado a las instrucciones canónicas y a los registros del proyecto.
-3. Asignar a la CLI/scripts locales de FIELD las operaciones del ciclo basadas en archivos: inicializar, consultar estado, validar, reanudar y escribir un handoff de sesión. Los nombres de comandos previstos no afirman que ya estén disponibles.
+3. Asignar a los scripts locales FIELD las operaciones del ciclo basadas en archivos. El starter ya implementa init, status, resume y handoff en starter/field.py; el empaquetado y la validación siguen planificados.
 4. Mantener la configuración de modelos y proveedores dentro del runtime seleccionado. FIELD no llama APIs de modelos por defecto ni almacena credenciales.
 5. Permitir una tarea acotada activa por defecto. Los roles opcionales de planificador/evaluador requieren una justificación registrada, como riesgo, complejidad o mejora de calidad demostrada.
 6. Separar el estado de máquina de sesión de los estados de revisión/aprobación de artefactos. Solo una persona responsable identificada puede confirmar una aprobación o aceptación operativa.
