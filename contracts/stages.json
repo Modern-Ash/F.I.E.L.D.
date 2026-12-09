@@ -1,12 +1,14 @@
 {
   "schema_version": "0.1",
   "status": "proposed",
+  "canonical_language": "en",
+  "supported_locales": ["en", "es"],
   "stages": [
-    {"id":"F","name":"Frame the mission","gate":"G0 Mission fit","artifacts":["mission-brief","stakeholder-decision-map","opportunity-portfolio","value-hypothesis"]},
-    {"id":"I","name":"Investigate the work","gate":"G1 Reality sufficiency","artifacts":["operational-reality-map","workflow-baseline","evidence-ledger","system-data-terrain"]},
-    {"id":"E","name":"Engineer the intervention","gate":"G2 Build-ready","artifacts":["system-problem-frame","ai-human-boundary","state-action-evidence-model","governance-risk-overlay","architecture-decision-record","eval-pack","poc-acceptance-contract"]},
-    {"id":"L","name":"Launch a bounded loop","gate":"G3 Pilot decision","artifacts":["minimum-viable-loop","case-replay-pack","evaluation-results","field-signal-log","adoption-plan","pilot-decision"]},
-    {"id":"D","name":"Deliver, operate and learn","gate":"G4 Operational acceptance","artifacts":["production-readiness-review","day-2-operations-plan","runbook","handoff-record","expansion-roadmap","asset-distillation-log"]}
+    {"id":"F","labels":{"en":"Frame the mission","es":"Enmarcar la misión"},"gate":{"id":"G0","labels":{"en":"Mission fit","es":"Encaje de misión"}},"artifacts":["mission-brief","stakeholder-decision-map","opportunity-portfolio","value-hypothesis"]},
+    {"id":"I","labels":{"en":"Investigate the work","es":"Investigar el trabajo"},"gate":{"id":"G1","labels":{"en":"Reality sufficiency","es":"Suficiencia de realidad"}},"artifacts":["operational-reality-map","workflow-baseline","evidence-ledger","system-data-terrain"]},
+    {"id":"E","labels":{"en":"Engineer the intervention","es":"Diseñar la intervención"},"gate":{"id":"G2","labels":{"en":"Build-ready","es":"Listo para construir"}},"artifacts":["system-problem-frame","ai-human-boundary","state-action-evidence-model","governance-risk-overlay","architecture-decision-record","eval-pack","poc-acceptance-contract"]},
+    {"id":"L","labels":{"en":"Launch a bounded loop","es":"Lanzar un ciclo acotado"},"gate":{"id":"G3","labels":{"en":"Pilot decision","es":"Decisión del piloto"}},"artifacts":["minimum-viable-loop","case-replay-pack","evaluation-results","field-signal-log","adoption-plan","pilot-decision"]},
+    {"id":"D","labels":{"en":"Deliver, operate and learn","es":"Entregar, operar y aprender"},"gate":{"id":"G4","labels":{"en":"Operational acceptance","es":"Aceptación operativa"}},"artifacts":["production-readiness-review","day-2-operations-plan","runbook","handoff-record","expansion-roadmap","asset-distillation-log"]}
   ],
   "rules":{"non_linear":true,"skipped_stage_requires_rationale":true,"artifact_statuses":["draft","evidence-backed","proposed","unresolved","owner-validated","approved"],"approval_requires_named_decision_maker":true}
 }
