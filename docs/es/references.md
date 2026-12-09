@@ -2,6 +2,20 @@
 
 FIELD es un proyecto independiente, sin afiliación ni respaldo de las fuentes siguientes. Adapta conceptos y ejemplos públicos; no reclama su código, nombres ni métodos.
 
+## Spec Kit como referencia de instalador y workflow
+
+[GitHub Spec Kit](https://github.com/github/spec-kit) sirve como referencia para la forma de producto de FIELD: una CLI inicializa un proyecto, permite elegir una integración de agente e instala estructura, plantillas, scripts y archivos para el agente. Su documentación también separa la instalación desde terminal de las skills y workflows que ejecuta el agente.
+
+Referencias upstream útiles:
+
+- [Instalación y selección de integración de agente](https://github.com/github/spec-kit/blob/main/docs/installation.md)
+- [Quickstart y proceso recomendado](https://github.com/github/spec-kit/blob/main/docs/quickstart.md)
+- [Estructura del proyecto](https://github.com/github/spec-kit/blob/main/docs/overview/core.md)
+- [Personalización con extensiones, presets y workflows](https://github.github.io/spec-kit/how-to/customization.html)
+- [Descripción de workflows](https://github.github.io/spec-kit/workflows/overview.html)
+
+FIELD adapta el flujo de instalación, selección de agente, assets locales al proyecto, scripts reutilizables y puntos explícitos de revisión. Las etapas y artefactos de FIELD se diseñan para trabajo de IA forward-deployed: enmarcar misión, descubrir la operación real, diseñar la intervención, lanzar un piloto acotado y entregar/operar. No copian el ciclo de especificación de funcionalidades de software de Spec Kit.
+
 ## Artículos de investigación de Anthropic
 
 - Justin Young, Anthropic, [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents). Conceptos relevantes: inicializador, lista de trabajo priorizada, sesiones incrementales, notas persistentes, handoff limpio y verificación. FIELD los traduce en inicialización del engagement, registros .field, próximas acciones acotadas y finalización basada en evidencia.
@@ -14,7 +28,7 @@ Son artículos de investigación de Anthropic, no papers académicos revisados p
 - [FDEOps](https://github.com/suboss87/FDEOps): skills modulares por tarea, coordinador, memoria persistente del cliente, artefactos trazables y uso solo del proceso que el engagement necesita.
 - [Applied AI Operator OS](https://github.com/dlxeva/fde-operator-os): contratos de etapas/artefactos, gates, evaluaciones representativas, preparación productiva, ciclos de control y destilación de activos.
 
-FIELD adapta estas ideas a su propio método bilingüe y starter. No es una reimplementación de ninguno de esos repositorios.
+FIELD adapta ideas de estos proyectos a su propio método bilingüe y starter. No es una reimplementación de esos repositorios.
 
 ## Referencias para configurar agentes
 
