@@ -36,4 +36,4 @@ See [Design references](docs/en/references.md) for attribution and the specific 
 
 ## Status
 
-Early scaffold. Stage and artifact contracts are proposals and may change as the starter and validation tooling develop.
+Working scaffold. The local CLI supports workspace initialization, status, doctor, resume, handoff, evidence evaluation, and repository validation. Stage and artifact contracts remain proposals. Generated runtime instruction/rule entrypoints still require manual smoke checks; native skill/agent packaging is tracked separately.
