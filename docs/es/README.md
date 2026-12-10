@@ -5,6 +5,7 @@ F.I.E.L.D. significa Forward-deployed Implementation, Engineering, Learning & De
 El inglés es canónico y el español se mantiene en paralelo en docs/es/. La documentación para personas debe estar disponible en ambos idiomas; los identificadores de máquina permanecen estables.
 
 - [Método y etapas](method.md)
+- [Flujo de artefactos: entradas, salidas y handoffs](flujo-artefactos.md)
 - [Guías operativas](guides/index.md)
 - [Arquitectura y ciclo del harness](harness.md)
 - [Registros de decisiones de arquitectura](decisions/)

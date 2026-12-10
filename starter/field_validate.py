@@ -28,6 +28,7 @@ PAIRED_DOCS = (
     ("docs/en/harness.md", "docs/es/harness.md"),
     ("docs/en/localization.md", "docs/es/localization.md"),
     ("docs/en/method.md", "docs/es/method.md"),
+    ("docs/en/artifact-flow.md", "docs/es/flujo-artefactos.md"),
     ("docs/en/references.md", "docs/es/references.md"),
     ("docs/en/installation.md", "docs/es/instalacion.md"),
     ("docs/en/runtime-smoke-record.md", "docs/es/runtime-smoke-record.md"),

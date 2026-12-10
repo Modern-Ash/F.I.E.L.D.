@@ -1,0 +1,160 @@
+# F.I.E.L.D. artifact flow: inputs, outputs, and handoffs
+
+<!-- language-link -->
+[Español](../es/flujo-artefactos.md)
+
+**Status: Proposed.** The [stage contract](../../contracts/stages.json) and [artifact contract](../../contracts/artifacts.json) define which artifacts each stage produces. They do **not** define which artifacts each stage consumes. The input map below is derived from the [method](method.md) and from the prompts in each [artifact template](../../templates/en/index.md). It is guidance until the contracts are reviewed; it does not make any stage mandatory or turn any artifact into an approval.
+
+F.I.E.L.D. is non-linear. A stage may be skipped only with a recorded rationale and evidence that its exit conditions are already met. When a stage is skipped, the inputs it would have produced must still exist, or remain explicitly Unresolved.
+
+## Overview
+
+```mermaid
+flowchart LR
+    REQ["Request and supplied context"] --> F
+    subgraph F["F · Frame the mission"]
+        MB["mission-brief"]
+        SDM["stakeholder-decision-map"]
+        OP["opportunity-portfolio"]
+        VH["value-hypothesis"]
+    end
+    subgraph I["I · Investigate the work"]
+        ORM["operational-reality-map"]
+        WB["workflow-baseline"]
+        EL["evidence-ledger"]
+        SDT["system-data-terrain"]
+    end
+    subgraph E["E · Engineer the intervention"]
+        SPF["system-problem-frame"]
+        AHB["ai-human-boundary"]
+        SAE["state-action-evidence-model"]
+        GRO["governance-risk-overlay"]
+        ADR["architecture-decision-record"]
+        EP["eval-pack"]
+        PAC["poc-acceptance-contract"]
+    end
+    subgraph L["L · Launch a bounded loop"]
+        MVL["minimum-viable-loop"]
+        CRP["case-replay-pack"]
+        ER["evaluation-results"]
+        FSL["field-signal-log"]
+        AP["adoption-plan"]
+        PD["pilot-decision"]
+    end
+    subgraph D["D · Deliver, operate and learn"]
+        PRR["production-readiness-review"]
+        D2["day-2-operations-plan"]
+        RB["runbook"]
+        HR["handoff-record"]
+        XR["expansion-roadmap"]
+        ADL["asset-distillation-log"]
+    end
+    F -- "G0 Mission fit" --> I
+    I -- "G1 Reality sufficiency" --> E
+    E -- "G2 Build-ready" --> L
+    L -- "G3 Pilot decision" --> D
+    D -- "G4 Operational acceptance" --> OUT["Operating owner"]
+    XR -. "next scope" .-> F
+    ADL -. "reusable assets" .-> F
+```
+
+`stakeholder-decision-map` and `evidence-ledger` are cross-stage records. Every later stage reads them to find owners and to trace claims, and updates them when new owners or evidence appear.
+
+## Stage-by-stage map
+
+Each table lists the artifacts a stage consumes, why it consumes them (from the template prompts), and what the stage produces.
+
+### F — Frame the mission (gate G0: Mission fit)
+
+| Inputs | Used for |
+|---|---|
+| Request and context supplied by the user or organization | Business priority, affected operators, decision to inform |
+| `expansion-roadmap` and `asset-distillation-log` from an earlier engagement, if any | Candidate opportunities and reusable assets |
+
+**Produces:** `mission-brief`, `stakeholder-decision-map`, `opportunity-portfolio`, `value-hypothesis`.
+**Gate G0 asks:** do a specific opportunity, an accountable business owner, and an answerable evidence question exist?
+
+### I — Investigate the work (gate G1: Reality sufficiency)
+
+| Inputs | Used for |
+|---|---|
+| `mission-brief` | Bound the workflow start and end; the evidence question to answer |
+| `opportunity-portfolio` | The selected (First) opportunity to investigate |
+| `stakeholder-decision-map` | Operators and owners to observe and consult |
+| `value-hypothesis` | The measure, population, and comparison point that `workflow-baseline` must capture |
+
+**Produces:** `operational-reality-map`, `workflow-baseline`, `evidence-ledger`, `system-data-terrain`.
+**Gate G1 asks:** are the scope and important workflow claims supported, and are material evidence gaps visible?
+
+### E — Engineer the intervention (gate G2: Build-ready)
+
+| Inputs | Used for |
+|---|---|
+| `operational-reality-map` | Observed friction for `system-problem-frame`; workflow steps for `ai-human-boundary` |
+| `evidence-ledger` | Evidence basis for every design claim |
+| `system-data-terrain` | Constraints for `architecture-decision-record`; data and access boundaries for `state-action-evidence-model` and `governance-risk-overlay` |
+| `stakeholder-decision-map` | Owners, approvals, and escalation routes for `governance-risk-overlay` and `poc-acceptance-contract` |
+| `workflow-baseline`, `value-hypothesis` | Acceptance measures in `poc-acceptance-contract`; expected outcomes in `eval-pack` |
+
+**Produces:** `system-problem-frame`, `ai-human-boundary`, `state-action-evidence-model`, `governance-risk-overlay`, `architecture-decision-record`, `eval-pack`, `poc-acceptance-contract`.
+**Gate G2 asks:** are scope, owners, safeguards, test cases, acceptance criteria, and unresolved conditions explicit?
+
+### L — Launch a bounded loop (gate G3: Pilot decision)
+
+| Inputs | Used for |
+|---|---|
+| `poc-acceptance-contract` | Pilot scope, users, permitted data, acceptance measures, stop conditions |
+| `value-hypothesis` | What `minimum-viable-loop` must test |
+| `ai-human-boundary`, `architecture-decision-record` | The AI step, the human review, and how the loop is built |
+| `governance-risk-overlay`, `state-action-evidence-model` | Safeguards, logging, and rollback inside the loop |
+| `eval-pack` | Versioned cases for `case-replay-pack` and criteria for `evaluation-results` |
+| `workflow-baseline` | The comparison point for `pilot-decision` |
+| `stakeholder-decision-map` | The decision owner and approvals for `pilot-decision` |
+
+**Produces:** `minimum-viable-loop`, `case-replay-pack`, `evaluation-results`, `field-signal-log`, `adoption-plan`, `pilot-decision`.
+**Gate G3 asks:** the workflow owner reviews the evidence and recommends Revise, Pause, Stop, Continue, or Expand. Expansion requires approval.
+
+### D — Deliver, operate and learn (gate G4: Operational acceptance)
+
+| Inputs | Used for |
+|---|---|
+| `pilot-decision` | The approved direction and its conditions |
+| `evaluation-results`, `field-signal-log` | Known failures, limits, and operator signals for readiness and the runbook |
+| `minimum-viable-loop`, `state-action-evidence-model` | Normal operation, exception paths, audit trail, and rollback steps |
+| `governance-risk-overlay` | Controls and residual risks to review in `production-readiness-review` |
+| `adoption-plan` | Support model and operating rhythm for `day-2-operations-plan` |
+| `stakeholder-decision-map` | The receiving owner and the support and escalation routes |
+
+**Produces:** `production-readiness-review`, `day-2-operations-plan`, `runbook`, `handoff-record`, `expansion-roadmap`, `asset-distillation-log`.
+**Gate G4 asks:** has the operating owner accepted responsibilities, support routes, monitoring, and escalation?
+
+## What a handoff carries
+
+F.I.E.L.D. uses three levels of handoff. None of them is an approval.
+
+| Level | When | Recorded in | Content |
+|---|---|---|---|
+| Session handoff | End of each agent or human work session | `field handoff` writes `.field/session.json` and `.field/session-handoff.md` | Stage/gate, bounded task, status, task and decision owners, expected artifact IDs, completed work, changed files, evidence references, decisions, blockers, verification criteria, one next action |
+| Gate handoff | A stage's outputs are ready for its gate decision | The artifacts' "Review and handoff" sections and a ceremony record | Trigger, inputs (the stage's artifacts and evidence), recipient, next action (the gate decision requested), decision authority |
+| Operational handoff | Transfer to the operating owner in stage D | `handoff-record` | Transferred artifacts, known limitations, support route, unresolved items, and explicit receiving-owner acceptance |
+
+```mermaid
+sequenceDiagram
+    participant A as Agent or team
+    participant R as .field records
+    participant O as Named decision owner
+    A->>R: field resume (read state, evidence, last handoff)
+    A->>A: One bounded task for the current stage
+    A->>R: Update artifact draft and evidence-ledger
+    A->>R: field handoff (status, artifacts, evidence, next action)
+    alt Gate decision needed
+        R-->>O: Gate handoff: inputs, evidence, decision requested
+        O-->>R: Decision recorded by the owner
+    else More work in this stage
+        R-->>A: Next session resumes from the records
+    end
+```
+
+Use `--status waiting_for_human` and `--decision-owner` when a gate decision is needed. Use `--artifact` with the contract IDs above so that the next session knows which outputs are in progress.
+
+[Method](method.md) · [Ceremonies](ceremonies.md) · [Governance guide](guides/governance.md) · [Harness](harness.md)
