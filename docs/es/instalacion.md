@@ -22,15 +22,15 @@ El asistente pregunta el directorio del proyecto, el idioma y el runtime antes d
 
 El registro [agents.json](../../starter/agents.json) documenta la entrada y el modo de integración que genera el inicializador. Estos modos describen los archivos generados; no certifican compatibilidad.
 
-| Runtime | Entrada generada | Modo |
+| Runtime | Entrada generada | Modo | Evaluación de capacidad nativa |
 | --- | --- | --- |
-| Codex | `AGENTS.md` | Integración mediante archivo de instrucciones |
-| Claude Code | `CLAUDE.md` | Integración mediante archivo de instrucciones |
-| OpenCode | `AGENTS.md` | Integración mediante archivo de instrucciones |
-| Cursor | `.cursor/rules/field.mdc` | Regla de proyecto de Cursor |
-| GitHub Copilot | `.github/copilot-instructions.md` | Instrucciones del repositorio |
-| Gemini CLI | `GEMINI.md` | Integración mediante archivo de instrucciones |
-| Genérico / manual | `FIELD-AGENT-INSTRUCTIONS.md` | Fallback manual |
+| Codex | `AGENTS.md` | Integración mediante archivo de instrucciones | No evaluada |
+| Claude Code | `CLAUDE.md` | Integración mediante archivo de instrucciones | No evaluada |
+| OpenCode | `AGENTS.md` | Integración mediante archivo de instrucciones | No evaluada |
+| Cursor | `.cursor/rules/field.mdc` | Regla de proyecto de Cursor | No evaluada |
+| GitHub Copilot | `.github/copilot-instructions.md` | Instrucciones del repositorio | No evaluada |
+| Gemini CLI | `GEMINI.md` | Integración mediante archivo de instrucciones | No evaluada |
+| Genérico / manual | `FIELD-AGENT-INSTRUCTIONS.md` | Fallback manual | No corresponde |
 
 Todas las integraciones listadas siguen marcadas `manual_smoke_required`; ninguna tiene compatibilidad certificada y todavía no se evaluaron las capacidades nativas de cada runtime. Sigue el procedimiento manual de la [guía del starter](../../starter/README.es.md) y completa el [registro de prueba](runtime-smoke-record.md) antes de hacer una afirmación.
 
