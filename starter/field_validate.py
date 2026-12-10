@@ -28,6 +28,7 @@ PAIRED_DOCS = (
     ("docs/en/harness.md", "docs/es/harness.md"),
     ("docs/en/localization.md", "docs/es/localization.md"),
     ("docs/en/method.md", "docs/es/method.md"),
+    ("docs/en/artifact-flow.md", "docs/es/flujo-artefactos.md"),
     ("docs/en/references.md", "docs/es/references.md"),
     ("docs/en/installation.md", "docs/es/instalacion.md"),
     ("docs/en/runtime-smoke-record.md", "docs/es/runtime-smoke-record.md"),
@@ -230,12 +231,28 @@ def check_agents(root, errors):
         if not label or not instruction:
             errors.append(f"{path}: runtime {identifier!r} needs a label and instruction_file.")
         native_status = agent.get("native_capability_status")
-        expected_native_status = "not_applicable" if identifier == "generic" else "unassessed"
-        if native_status != expected_native_status:
+        native_files = agent.get("native_files", [])
+        allowed_native = {"not_applicable"} if identifier == "generic" else {"unassessed", "documented"}
+        if native_status not in allowed_native:
             errors.append(
-                f"{path}: runtime {identifier!r} must remain {expected_native_status!r} until native capability "
-                "has been verified with official documentation and a recorded smoke result."
+                f"{path}: runtime {identifier!r} native_capability_status must be one of {sorted(allowed_native)}; "
+                "only official documentation can move it to 'documented'."
             )
+        if native_status == "documented":
+            references = agent.get("native_references")
+            if not native_files or not isinstance(references, list) or not references or not all(
+                isinstance(url, str) and url.startswith("https://") for url in references
+            ):
+                errors.append(f"{path}: runtime {identifier!r} is 'documented' but needs native_files and HTTPS native_references.")
+        elif native_files:
+            errors.append(f"{path}: runtime {identifier!r} declares native_files without a 'documented' native capability.")
+        for item in native_files if isinstance(native_files, list) else []:
+            target = item.get("path") if isinstance(item, dict) else None
+            if (
+                not isinstance(target, str) or not target or target.startswith(("/", "\\")) or ".." in Path(target).parts
+                or item.get("kind") not in {"skill", "evaluator_agent"}
+            ):
+                errors.append(f"{path}: runtime {identifier!r} has an unsafe native file path or unknown kind: {item!r}.")
         if not isinstance(instruction, str) or not instruction or instruction.startswith(("/", "\\")) or ".." in Path(instruction).parts:
             errors.append(f"{path}: runtime {identifier!r} needs a safe repository-relative instruction_file target.")
         known = KNOWN_ADAPTERS.get(identifier)

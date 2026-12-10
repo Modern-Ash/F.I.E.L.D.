@@ -44,6 +44,7 @@ def runtime_summary(agent, language):
             "manual_fallback": "fallback manual",
         }
         native_labels = {
+            "documented": "skill/agente nativo documentado",
             "unassessed": "capacidad nativa sin evaluar",
             "not_applicable": "capacidad nativa: no aplica",
         }
@@ -58,6 +59,7 @@ def runtime_summary(agent, language):
             "manual_fallback": "manual fallback",
         }
         native_labels = {
+            "documented": "native skill/agent documented",
             "unassessed": "native capability unassessed",
             "not_applicable": "native capability not applicable",
         }
@@ -102,8 +104,87 @@ def instruction_text(language):
         "handoff. Never invent facts, owners, or approvals.\n"
     )
 
+def frontmatter(meta):
+    # JSON strings are valid YAML double-quoted scalars.
+    lines = "".join(f"{key}: {json.dumps(value, ensure_ascii=False)}\n" for key, value in meta.items())
+    return f"---\n{lines}---\n\n"
+
+def skill_text(language, agent):
+    evaluator = any(item["kind"] == "evaluator_agent" for item in agent.get("native_files", []))
+    if language == "es":
+        meta = {
+            "name": "field",
+            "description": (
+                "Workflow del engagement F.I.E.L.D.: orientar o retomar la sesión, derivar una tarea acotada, "
+                "redactar artefactos con evidencia y registrar el handoff. Úsalo para cualquier trabajo de este engagement."
+            ),
+        }
+        hint = " o delega en el agente field-evaluator" if evaluator else ""
+        body = (
+            "# Workflow F.I.E.L.D.\n\n"
+            "1. Ejecuta `field resume .`. Si el comando `field` no está disponible, lee FIELD.md, "
+            ".field/session.json y .field/session-handoff.md.\n"
+            "2. Sigue .field/coordinator.md: una sola tarea acotada, evidencia y decisiones en los registros de .field/, "
+            "plantillas en .field/templates/ y contratos en .field/contracts/.\n"
+            "3. Antes de terminar, registra el handoff con `field handoff . --task \"...\" --next-action \"...\"` "
+            "(ver la sección CLI local del coordinador).\n"
+            f"4. Para una evaluación independiente, sigue .field/evaluator.md{hint}.\n\n"
+            "No inventes hechos, responsables, evidencia ni aprobaciones. Si hace falta una decisión humana, detente y pídela.\n"
+        )
+    else:
+        meta = {
+            "name": "field",
+            "description": (
+                "F.I.E.L.D. engagement workflow: orient or resume the session, route one bounded task, draft "
+                "evidence-backed artifacts, and record the handoff. Use it for any work on this engagement."
+            ),
+        }
+        hint = " or delegate to the field-evaluator agent" if evaluator else ""
+        body = (
+            "# F.I.E.L.D. workflow\n\n"
+            "1. Run `field resume .`. If the `field` command is unavailable, read FIELD.md, "
+            ".field/session.json, and .field/session-handoff.md.\n"
+            "2. Follow .field/coordinator.md: one bounded task, evidence and decisions in the .field/ records, "
+            "templates in .field/templates/, and contracts in .field/contracts/.\n"
+            "3. Before ending, record the handoff with `field handoff . --task \"...\" --next-action \"...\"` "
+            "(see the coordinator's Local CLI section).\n"
+            f"4. For an independent evaluation, follow .field/evaluator.md{hint}.\n\n"
+            "Never invent facts, owners, evidence, or approvals. Stop and ask when a named human decision is required.\n"
+        )
+    return frontmatter(meta) + body
+
+def evaluator_agent_text(language, extra):
+    if language == "es":
+        meta = {"description": "Evaluador independiente F.I.E.L.D.: revisa un artefacto acotado contra criterios y evidencia registrados, sin aprobarlo."}
+        body = (
+            "Actúas como evaluador independiente de F.I.E.L.D. Lee y sigue .field/evaluator.md. "
+            "No modifiques artefactos ni cambies su estado; devuelve hallazgos con referencias de evidencia "
+            "y una recomendación. La aprobación corresponde al responsable humano registrado.\n"
+        )
+    else:
+        meta = {"description": "F.I.E.L.D. independent evaluator: reviews one bounded artifact against registered criteria and evidence without approving it."}
+        body = (
+            "You are the F.I.E.L.D. independent evaluator. Read and follow .field/evaluator.md. "
+            "Do not edit artifacts or change their status; return findings with evidence references and a "
+            "recommendation. Approval belongs to the recorded human owner.\n"
+        )
+    return frontmatter({**extra, **meta}) + body
+
+def native_outputs(language, agent):
+    outputs = {}
+    for item in agent.get("native_files", []):
+        if item["kind"] == "skill":
+            outputs[item["path"]] = skill_text(language, agent)
+        elif item["kind"] == "evaluator_agent":
+            outputs[item["path"]] = evaluator_agent_text(language, item.get("frontmatter", {}))
+        else:
+            raise SystemExit(f"Unknown native file kind / Tipo de archivo nativo desconocido: {item['kind']}")
+    return outputs
+
 def agent_instruction(language, agent):
     content = instruction_text(language)
+    if agent.get("imports_coordinator"):
+        content += "\n@.field/coordinator.md\n"
     if agent["id"] == "cursor":
         description = (
             "F.I.E.L.D. engagement workflow"
@@ -151,7 +232,9 @@ def localized_readme(language):
             "aprobaciones ni evidencia.\n\n"
             "- session.json: estado durable inicial de la sesión, esquema 0.1; implementado por la CLI local, el formato puede evolucionar.\n"
             "- session-handoff.md: historial legible de handoffs.\n"
-            "- manifest.json: idioma, runtime, versión de F.I.E.L.D. y archivos generados.\n\n"
+            "- manifest.json: idioma, runtime, versión de F.I.E.L.D. y archivos generados.\n"
+            "- evaluator.md: protocolo del evaluador independiente.\n"
+            "- contracts/: contratos de etapas, artefactos y criterios de evaluación de esta versión.\n\n"
             "Configura modelo y proveedor dentro del runtime seleccionado. F.I.E.L.D. no llama APIs "
             "de modelos ni almacena credenciales.\n"
         )
@@ -162,7 +245,9 @@ def localized_readme(language):
         "templates with sourced information; they are not approvals or evidence.\n\n"
         "- session.json: initial durable session state, schema 0.1; implemented by the local CLI, format may evolve.\n"
         "- session-handoff.md: readable handoff history.\n"
-        "- manifest.json: locale, runtime, F.I.E.L.D. version, and generated files.\n\n"
+        "- manifest.json: locale, runtime, F.I.E.L.D. version, and generated files.\n"
+        "- evaluator.md: independent evaluator protocol.\n"
+        "- contracts/: stage, artifact, and evaluation-criteria contracts for this version.\n\n"
         "Configure the model and provider inside the selected runtime. F.I.E.L.D. does not call "
         "model APIs or store credentials.\n"
     )
@@ -207,6 +292,20 @@ def initial_records(language):
         ".field/session-handoff.md": "# Session handoff\n\nNo sessions recorded.\n",
     }
 
+# Only one locale is installed, so cross-locale links would dangle.
+CROSS_LOCALE_LINK = re.compile(r"\[[^\]]*\]\((?:\.\./(?:en|es)/[^)]*|[\w-]+\.(?:en|es)\.md)\)(?: · )?")
+
+def workspace_text(text):
+    """Adapt repository-relative links to the installed .field/ layout."""
+    text = CROSS_LOCALE_LINK.sub("", text)
+    return text.replace("](../../contracts/", "](../contracts/").replace("`contracts/", "`.field/contracts/")
+
+def installed_contracts():
+    return {
+        f".field/contracts/{item.name}": item.read_text(encoding="utf-8")
+        for item in sorted((HERE.parent / "contracts").glob("*.json"))
+    }
+
 def localized_templates(language):
     source = TEMPLATE_ROOT / language
     if not source.is_dir():
@@ -214,7 +313,7 @@ def localized_templates(language):
     files = sorted(source.glob("*.md"))
     if not files:
         raise SystemExit(f"No templates found / No se encontraron plantillas: {source}")
-    return {f".field/templates/{item.name}": item.read_text(encoding="utf-8") for item in files}
+    return {f".field/templates/{item.name}": workspace_text(item.read_text(encoding="utf-8")) for item in files}
 
 def build_outputs(name, language, agent):
     created_at = now_utc()
@@ -222,11 +321,12 @@ def build_outputs(name, language, agent):
         agent["instruction_file"]: agent_instruction(language, agent),
         "FIELD.md": localized_field_doc(name, language, agent),
         ".field/README.md": localized_readme(language),
-        ".field/coordinator.md": (HERE.parent / "agent" / (
-            "coordinator.es.md" if language == "es" else "coordinator.en.md"
-        )).read_text(encoding="utf-8"),
+        ".field/coordinator.md": workspace_text((HERE.parent / "agent" / f"coordinator.{language}.md").read_text(encoding="utf-8")),
+        ".field/evaluator.md": workspace_text((HERE.parent / "agent" / f"evaluator.{language}.md").read_text(encoding="utf-8")),
         **initial_records(language),
         **localized_templates(language),
+        **installed_contracts(),
+        **native_outputs(language, agent),
     }
     session = initial_session(name, language, agent, created_at)
     outputs[".field/session.json"] = json.dumps(session, ensure_ascii=False, indent=2) + "\n"
@@ -243,6 +343,7 @@ def build_outputs(name, language, agent):
         "compatibility_status": agent.get("compatibility_status", "manual_smoke_required"),
         "native_capability_status": agent.get("native_capability_status", "unassessed"),
         "instruction_file": agent["instruction_file"],
+        "native_files": [item["path"] for item in agent.get("native_files", [])],
         "field_version": FIELD_VERSION,
         "managed_files": managed_files,
     }

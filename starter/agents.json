@@ -8,7 +8,17 @@
       "reference": "https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide",
       "integration_type": "instruction_file",
       "compatibility_status": "manual_smoke_required",
-      "native_capability_status": "unassessed"
+      "native_capability_status": "documented",
+      "native_files": [
+        {
+          "path": ".agents/skills/field/SKILL.md",
+          "kind": "skill"
+        }
+      ],
+      "native_references": [
+        "https://learn.chatgpt.com/docs/build-skills",
+        "https://learn.chatgpt.com/docs/agent-configuration/agents-md"
+      ]
     },
     {
       "id": "claude-code",
@@ -17,7 +27,26 @@
       "reference": "https://docs.anthropic.com/en/docs/claude-code/memory",
       "integration_type": "instruction_file",
       "compatibility_status": "manual_smoke_required",
-      "native_capability_status": "unassessed"
+      "native_capability_status": "documented",
+      "native_files": [
+        {
+          "path": ".claude/skills/field/SKILL.md",
+          "kind": "skill"
+        },
+        {
+          "path": ".claude/agents/field-evaluator.md",
+          "kind": "evaluator_agent",
+          "frontmatter": {
+            "name": "field-evaluator"
+          }
+        }
+      ],
+      "native_references": [
+        "https://code.claude.com/docs/en/skills",
+        "https://code.claude.com/docs/en/sub-agents",
+        "https://code.claude.com/docs/en/memory"
+      ],
+      "imports_coordinator": true
     },
     {
       "id": "opencode",
@@ -26,7 +55,25 @@
       "reference": "https://opencode.ai/docs/instructions",
       "integration_type": "instruction_file",
       "compatibility_status": "manual_smoke_required",
-      "native_capability_status": "unassessed"
+      "native_capability_status": "documented",
+      "native_files": [
+        {
+          "path": ".opencode/skills/field/SKILL.md",
+          "kind": "skill"
+        },
+        {
+          "path": ".opencode/agents/field-evaluator.md",
+          "kind": "evaluator_agent",
+          "frontmatter": {
+            "mode": "subagent"
+          }
+        }
+      ],
+      "native_references": [
+        "https://opencode.ai/docs/skills",
+        "https://opencode.ai/docs/agents",
+        "https://opencode.ai/docs/rules"
+      ]
     },
     {
       "id": "cursor",
@@ -44,7 +91,24 @@
       "reference": "https://docs.github.com/en/copilot/reference/custom-instructions-support",
       "integration_type": "repository_instructions",
       "compatibility_status": "manual_smoke_required",
-      "native_capability_status": "unassessed"
+      "native_capability_status": "documented",
+      "native_files": [
+        {
+          "path": ".github/skills/field/SKILL.md",
+          "kind": "skill"
+        },
+        {
+          "path": ".github/agents/field-evaluator.agent.md",
+          "kind": "evaluator_agent",
+          "frontmatter": {
+            "name": "field-evaluator"
+          }
+        }
+      ],
+      "native_references": [
+        "https://docs.github.com/en/copilot/concepts/agents/about-agent-skills",
+        "https://code.visualstudio.com/docs/copilot/customization/custom-agents"
+      ]
     },
     {
       "id": "gemini-cli",
@@ -53,7 +117,18 @@
       "reference": "https://geminicli.com/docs/cli/gemini-md/",
       "integration_type": "instruction_file",
       "compatibility_status": "manual_smoke_required",
-      "native_capability_status": "unassessed"
+      "native_capability_status": "documented",
+      "native_files": [
+        {
+          "path": ".gemini/skills/field/SKILL.md",
+          "kind": "skill"
+        }
+      ],
+      "native_references": [
+        "https://geminicli.com/docs/cli/skills/",
+        "https://geminicli.com/docs/cli/gemini-md/"
+      ],
+      "imports_coordinator": true
     },
     {
       "id": "generic",

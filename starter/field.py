@@ -127,6 +127,7 @@ def run_doctor(workspace):
         "compatibility": "Compatibilidad" if es else "Compatibility",
         "native_capability": "Capacidad nativa (evaluación)" if es else "Native capability assessment",
         "adapter": "Entrada del runtime" if es else "Runtime entrypoint",
+        "native": "Integración nativa" if es else "Native integration",
         "missing": "Archivos faltantes" if es else "Missing files",
         "ok": "Completo" if es else "Complete",
         "problem": "Revisar" if es else "Needs attention",
@@ -146,6 +147,8 @@ def run_doctor(workspace):
         instruction_path = root / instruction
         adapter_state = labels["ok"] if instruction_path.is_file() else labels["problem"]
     print(f"{labels['adapter']}: {instruction or 'Unresolved / Sin resolver'} — {adapter_state}")
+    for native in manifest.get("native_files", []):
+        print(f"{labels['native']}: {native} — {labels['ok'] if (root / native).is_file() else labels['problem']}")
 
     managed = manifest.get("managed_files", [])
     missing = []
@@ -328,7 +331,9 @@ def run_handoff(args):
         "blockers": args.blocker,
         "next_action": args.next_action,
     }
-    data.update(entry)
+    data.update({key: value for key, value in entry.items() if key != "task"})
+    data.pop("task", None)  # older handoffs stored the task under the wrong key
+    data["active_task"] = task
     data["updated_at"] = entry["occurred_at"]
     data.setdefault("handoff_history", []).append(entry)
     write_session(path, data)
