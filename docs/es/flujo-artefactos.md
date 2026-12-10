@@ -191,4 +191,4 @@ sequenceDiagram
 
 Usa `--status waiting_for_human` y `--decision-owner` cuando haga falta una decisión de gate. Usa `--artifact` con los IDs de contrato de arriba para que la próxima sesión sepa qué salidas están en curso.
 
-[Método](method.md) · [Ceremonias](ceremonies.md) · [Guía de gobernanza](guides/gobernanza.md) · [Harness](harness.md)
+[Método](method.md) · [Ceremonias](ceremonies.md) · [Guía de gobernanza](guides/gobernanza.md) · [Harness](harness.md) · [Referencias de diseño y fuente metodológica](references.md)
