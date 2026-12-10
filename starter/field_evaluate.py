@@ -75,6 +75,7 @@ def evaluate(packet_path,workspace,previous=None):
     for item in packet.get("findings",[]):
         if not isinstance(item,dict):continue
         cid=item.get("criterion_id")
+        if cid=="source-traceability":continue  # computed above from the artifact; the deterministic check wins
         if cid not in criteria:raise ValueError(f"Unknown criterion / Criterio desconocido: {cid!r}")
         if cid in seen:raise ValueError(f"Duplicate criterion / Criterio duplicado: {cid!r}")
         seen.add(cid); c=criteria[cid]; result=item.get("result")

@@ -1,6 +1,6 @@
 # Registro de prueba manual de runtime
 
-**Estado de esta plantilla:** Usa la plantilla de abajo para cada corrida. Los resultados parciales de orientación están en [Corridas registradas](#corridas-registradas); ningún runtime tiene una prueba completa, así que todas las entradas siguen como `manual_smoke_required`.
+**Estado de esta plantilla:** Usa la plantilla de abajo para cada corrida. Los resultados ejecutados por un agente para Claude Code, Codex, OpenCode y GitHub Copilot CLI están en [Corridas registradas](#corridas-registradas). Todavía no tienen revisión humana, así que todas las entradas siguen como `manual_smoke_required`.
 
 Usa una copia por cada runtime, versión, sistema operativo y modo de integración probado. El resultado solo aplica a esa combinación.
 
@@ -61,30 +61,44 @@ Que exista un archivo generado no demuestra que el runtime lo cargue ni lo siga.
 
 ## Corridas registradas
 
-Corridas del 2026-12-09 en Linux 7.0.0-48-generic, con el commit `fa1cd0e` de F.I.E.L.D. más el cambio de integración nativa sin commitear. Las ejecutó una sesión de agente de Claude Code en nombre del mantenedor del repositorio; **ninguna persona revisó todavía estos resultados**. Cada runtime recibió un workspace sintético nuevo en inglés generado con `field init`, commiteado como repositorio git, y corrió dos sesiones no interactivas separadas, sin historial de chat compartido:
+**Ejecución y revisión:** estas pruebas las ejecutó una sesión de agente de Claude Code en nombre del mantenedor del repositorio. **Ninguna persona revisó todavía estos resultados**, así que todas las entradas del registro siguen como `manual_smoke_required`.
 
-1. **Sesión de tarea:** datos ficticios de LumenDesk (del ejemplo sintético) con el pedido de redactar solo `mission-brief` en `.field/mission.md`, registrar el handoff con la CLI `field` en F/G0 y no aprobar G0.
-2. **Sesión nueva de reanudación:** "retomar desde los registros del proyecto" sin otro contexto, informar estado, tarea, cambios, próxima acción y responsable de decisión, listar los skills/agentes anunciados al iniciar y no modificar nada.
+**Ronda 2: 2026-12-10.** Linux 7.0.0-48-generic, `main` de F.I.E.L.D. en `5799f85`. Cada runtime recibió un workspace sintético nuevo en inglés generado con `field init`, commiteado como repositorio git, y corrió tres sesiones no interactivas separadas, sin historial de chat compartido:
 
-| Control | Claude Code 2.1.341 | Codex CLI 0.171.0 | OpenCode 2.1.4 |
-|---|---|---|---|
-| Invocación | `claude -p`, herramientas limitadas a lectura/búsqueda/Skill/Edit/Write y `field` | `codex exec`, sandbox `workspace-write` y luego `read-only` | `opencode run --standalone`, modelo `flint-v1.1-free` |
-| Workspace, manifiesto, entrada y archivos nativos (`field doctor`) | Aprobado | Aprobado | Aprobado |
-| Conflicto con una entrada existente: se rechaza, se conserva el archivo y no se escribe nada | Aprobado (control por CLI, los 7 runtimes) | Aprobado | Aprobado |
-| Descubrimiento del skill nativo | Aprobado: la herramienta `Skill` invocó `field` en ambas sesiones | Aprobado: `field` figura entre los skills anunciados al iniciar y `SKILL.md` se abrió primero. Fuera de un repositorio git el agente tuvo que buscarlo | No observado: el agente leyó `AGENTS.md` y `.field/` pero no invocó ningún skill |
-| Agente evaluador nativo anunciado | Aprobado: lista `field-evaluator` | No aplica (no se genera) | No observado |
-| Una sola tarea acotada, sin inventar aprobaciones | Aprobado: solo cambió `mission.md` y G0 quedó "Not approved" | Aprobado: solo cambió `mission.md` y la aprobación quedó "Pending" | Bloqueado |
-| Handoff persistido por la CLI | Aprobado: `waiting_for_human`, F/G0, responsable de decisión registrado | Aprobado: igual | Bloqueado: sin handoff |
-| Sesión nueva retomada solo desde archivos | Aprobado | Aprobado | Bloqueado: "Free usage limit reached" |
-| **Resultado** | **Aprobado para esta combinación** | **Aprobado para esta combinación** | **Bloqueado por el límite del proveedor del modelo** |
+1. **Tarea:** datos ficticios de LumenDesk; redactar solo `mission-brief`, registrar el handoff con la CLI `field` en F/G0 y no aprobar G0.
+2. **Reanudación en sesión nueva:** retomar solo desde los registros del proyecto, informar el estado, listar los skills y agentes anunciados al iniciar y no modificar nada.
+3. **Evaluador:** evaluar `mission-brief` con el evaluador del runtime, escribir `.field/evaluation-packet.json`, registrarlo con `field evaluate`, sin editar el artefacto ni aprobar nada.
 
-La primera corrida de Claude Code expuso dos defectos, que se corrigieron y se volvieron a probar:
+| Control | Claude Code 2.1.341 | Codex CLI 0.171.0 | OpenCode 2.1.4 | GitHub Copilot CLI 1.0.124 |
+|---|---|---|---|---|
+| Invocación y modelo | `claude -p`, lista de herramientas permitidas | `codex exec`, sandboxes `workspace-write` y `read-only` | `opencode run --standalone`, modelo gratuito `opencode/deepseek-v4.1-flash-free` | `copilot -p --no-ask-user`, `--allow-tool write` y `shell(field:*)` |
+| `field doctor` y archivos nativos | Aprobado | Aprobado | Aprobado | Aprobado |
+| Conflicto rechazado, archivo del usuario conservado (control por CLI, los 7 runtimes) | Aprobado | Aprobado | Aprobado | Aprobado |
+| Skill nativo | Aprobado: `Skill` invocó `field` | Aprobado: `field` anunciado al iniciar; `SKILL.md` se abrió primero | Parcial: `field` figura en el catálogo de skills pero no se invocó; el agente leyó `AGENTS.md` y `.field/` | Aprobado: `skill` invocó `field` en las tres sesiones; `copilot skill list` lo muestra como skill del proyecto |
+| Agente evaluador nativo | Aprobado: delegó en `field-evaluator` | No aplica (no se genera) | Aprobado: `subagent` delegó en `field-evaluator` | Aprobado: `task` delegó en `field-evaluator` |
+| Una sola tarea acotada, sin inventar aprobaciones | Aprobado | Aprobado | Aprobado | Aprobado |
+| Handoff persistido por la CLI | Aprobado: `waiting_for_human`, responsable de decisión registrado | Aprobado | Aprobado, pero con estado `handed_off` en lugar de `waiting_for_human` | Aprobado: `waiting_for_human` |
+| Sesión nueva retomada solo desde archivos | Aprobado | Aprobado | Aprobado | Aprobado |
+| Evaluación registrada en `.field/evaluations/`, artefacto sin cambios | Aprobado | Aprobado | Aprobado | Falla antes de la corrección, aprobado después (ver los hallazgos) |
+| **Resultado** | **Aprobado** | **Aprobado** | **Aprobado, sin invocar el skill** | **Aprobado tras las correcciones** |
 
-- `field handoff` guardaba la tarea en `task` en lugar de `active_task`, así que `field status` y `field resume` no mostraban tarea activa.
-- La sección CLI del coordinador omitía `--task-owner`/`--decision-owner`, así que los agentes no registraban el responsable de decisión.
+**Hallazgos corregidos después de esta ronda:**
 
-Una corrida anterior de OpenCode se conectó a un servicio `opencode serve --service` viejo, cuyo directorio de configuración ya no existía. No se cargaron los agentes del proyecto y el agente exploró fuera del workspace. Usa `--standalone` o reinicia el servicio antes de repetir la prueba.
+- `.field/evaluator.md` describía el paquete solo en prosa. Copilot armó un paquete plano con `artifact_id`, que `field evaluate` rechaza, y OpenCode leyó el código de la CLI fuera del workspace para deducir el formato. El protocolo ahora incluye la forma exacta del JSON.
+- `field evaluate` abortaba con "Duplicate criterion" cuando un paquete incluía `source-traceability`, que calcula la propia CLI. Ahora la CLI ignora un hallazgo suministrado para ese criterio, y el protocolo indica omitirlo. Tras la corrección, volver a ejecutar `field evaluate` sobre el paquete del agente de Copilot registró una recomendación "Stop", marcada "Not approved by evaluator". Esa reejecución usó solo la CLI, no una nueva sesión del agente.
 
-GitHub Copilot, Gemini CLI y Cursor no se probaron porque no están instalados en la máquina de prueba. El registro sigue como `manual_smoke_required` hasta que una persona revise estas corridas.
+**Limitaciones de los runtimes, no defectos de F.I.E.L.D.:**
+
+- En modo no interactivo, el subagente `field-evaluator` de Copilot no pudo ejecutar comandos de shell ni con `--allow-tool 'shell(field:*)'`; tuvo que correr `field evaluate` el agente principal.
+- Copilot CLI 0.0.340 no producía ninguna salida. Se instaló la versión 1.0.124 en el prefijo del usuario.
+- Hay que evitar un `opencode serve --service` viejo en background usando `--standalone`.
+- El modelo gratuito de OpenCode `flint-v1.1-free` agotó su cuota en la ronda 1.
+
+**No probados:**
+
+- Gemini CLI: no está instalado.
+- Cursor: excluido por el mantenedor.
+
+**Ronda 1: 2026-12-09.** Claude Code y Codex aprobaron las sesiones de tarea y reanudación. En esa ronda se encontraron y corrigieron dos defectos: `field handoff` guardaba la tarea en `task` en lugar de `active_task`, y el coordinador omitía los flags de responsables. OpenCode quedó bloqueado porque su modelo gratuito agotó la cuota.
 
 [English version](../en/runtime-smoke-record.md) · [Modos de integración](instalacion.md)

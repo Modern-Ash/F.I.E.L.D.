@@ -48,6 +48,31 @@ class WorkspaceGenerationTest(unittest.TestCase):
             self.assertIn("Draft mission brief", resumed.stdout)
             self.assertIn("Synthetic owner", resumed.stdout)
 
+    def test_documented_packet_shape_is_accepted(self):
+        import field_evaluate
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "ws"
+            field_init.write_workspace(target, field_init.build_outputs("Synthetic", "en", field_init.AGENTS[0]))
+            criteria = json.loads((target / ".field/contracts/evaluation-criteria.json").read_text(encoding="utf-8"))["criteria"]
+            packet = {
+                "locale": "en",
+                "artifact": {"id": "mission-brief", "version": "0.1", "path": ".field/mission.md"},
+                "evaluator": {"mode": "independent", "name": "Test", "runtime": "codex"},
+                "decision_owner": "Synthetic owner",
+                "revision_cycle": 1,
+                "evidence": [{"id": "E-001", "source": "Synthetic", "claim": "Synthetic claim", "classification": "Fact"}],
+                "findings": [{"criterion_id": criteria[0]["id"], "result": "pass", "finding": "Synthetic finding.",
+                              "requirement_ref": criteria[0]["requirement_ref"], "evidence_refs": ["E-001"]},
+                             {"criterion_id": "source-traceability", "result": "pass", "finding": "Agent-supplied; ignored.",
+                              "requirement_ref": "ignored", "evidence_refs": []}],
+            }
+            packet_path = target / ".field/packet.json"
+            packet_path.write_text(json.dumps(packet), encoding="utf-8")
+            record, output = field_evaluate.evaluate(packet_path, target)
+            self.assertTrue(output.is_file())
+            self.assertEqual(record["approval_status"], "Not approved by evaluator")
+            self.assertIn('"artifact": {"id"', (target / ".field/evaluator.md").read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()
