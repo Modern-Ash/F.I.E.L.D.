@@ -191,4 +191,4 @@ sequenceDiagram
 
 Use `--status waiting_for_human` and `--decision-owner` when a gate decision is needed. Use `--artifact` with the contract IDs above so that the next session knows which outputs are in progress.
 
-[Method](method.md) · [Ceremonies](ceremonies.md) · [Governance guide](guides/governance.md) · [Harness](harness.md)
+[Method](method.md) · [Ceremonies](ceremonies.md) · [Governance guide](guides/governance.md) · [Harness](harness.md) · [Design references and methodology source](references.md)
