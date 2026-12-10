@@ -8,7 +8,7 @@ F.I.E.L.D. is an independent project, not affiliated with or endorsed by the sou
 
 ## OpenAI Academy AI Leadership — methodology source
 
-The F.I.E.L.D. workflow adapts concepts from the **OpenAI Academy AI Leadership** course material supplied by the project owner. The material informs the leadership and delivery practices in this repository; F.I.E.L.D.'s F–I–E–L–D stages are its own forward-deployed workflow, not the course's official module names or sequence.
+The F.I.E.L.D. workflow adapts concepts from the **OpenAI Academy AI Leadership** course material supplied by the project owner. The material informs the leadership and delivery practices in this repository; F.I.E.L.D.'s F–I–E–L–D stages are its own forward-deployed workflow, not the course's official module names or sequence. The source excerpts supplied for this adaptation cover course sections 1.1 and 1.4, 2.1, 3.2–3.3, 4.1–4.4, 5.2–5.5, 6.1–6.3, 7.1–7.5, and 10.6. No canonical public course URL was supplied with those excerpts.
 
 Concepts carried into the framework include opportunity prioritization; outcome and baseline definition; evidence levels and value claims; evidence-led Continue/Revise/Pause/Stop/Expand decisions; role ownership, governance, handoffs and escalation; adoption barriers and 30/60/90 planning; current-workflow mapping; AI–human responsibility boundaries; build readiness; and a concrete next action.
 
