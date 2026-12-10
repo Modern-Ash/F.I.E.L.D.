@@ -3,20 +3,32 @@
 <!-- language-link -->
 [English](../en/installation.md)
 
-## Instalar desde un checkout
+## Instalar la CLI en tu computadora
 
-Clona el repositorio y registra el comando `field`:
+F.I.E.L.D. se instala como un producto de línea de comandos, separado del workspace que inicializa. La instalación recomendada usa [uv](https://docs.astral.sh/uv/) para crear un entorno aislado:
 
 ```sh
-git clone https://github.com/Modern-Ash/F.I.E.L.D.
-cd field
-./scripts/install.sh
-field init
+uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git"
+field --help
 ```
 
-El repositorio puede requerir acceso a GitHub. El instalador usa Python 3 y shell POSIX, crea un enlace simbólico en `~/.local/bin` y no sobrescribe un comando existente. Configura `FIELD_BIN_DIR` para elegir otro directorio. Si no se encuentra `field`, agrega ese directorio a `PATH`.
+Después inicializá un workspace nuevo o el directorio actual:
 
-El asistente pregunta el directorio del proyecto, el idioma y el runtime antes de crear archivos. Conserva los archivos existentes y muestra los conflictos. No solicita credenciales del modelo ni llama APIs de modelos.
+```sh
+field init <ruta-del-workspace>
+# o, desde el directorio del workspace:
+field init .
+```
+
+El inicializador pregunta el idioma de la documentación y el runtime del agente. Escribe en el destino la guía de etapas, plantillas de artefactos y ceremonias, registros, manifiesto y la entrada de instrucciones y archivos nativos de skill/agente del runtime elegido. No instala skills para otros runtimes. La skill generada usa el comando `field` instalado para las operaciones locales de sesión.
+
+La CLI requiere Python 3.10 o superior. No solicita credenciales del modelo ni llama APIs de modelos. Configurá el modelo y proveedor dentro del runtime elegido.
+
+Para una ejecución descartable, uv también permite `uvx --from "git+https://github.com/Modern-Ash/F.I.E.L.D..git" field init <ruta-del-workspace>`. Se recomienda la instalación persistente con `uv tool install` para que las skills generadas puedan ejecutar `field resume`, `field handoff` y otros comandos locales en sesiones posteriores.
+
+### Checkout para colaboradores
+
+El script del repositorio `./scripts/install.sh` registra un enlace simbólico al checkout y está pensado para desarrollo local. El comando sigue usando ese checkout a medida que cambia. Para instalar el producto de forma independiente, usa `uv tool install`.
 
 ## Modos de integración por runtime
 
@@ -36,8 +48,18 @@ El registro [agents.json](../../starter/agents.json) documenta la entrada y el m
 
 Todas las integraciones siguen marcadas `manual_smoke_required`. Sigue el procedimiento manual de la [guía del starter](../../starter/README.es.md) y completa el [registro de prueba](runtime-smoke-record.md) antes de afirmar compatibilidad. `field init` instala archivos nativos solo para el runtime elegido; `field doctor` los lista, y quitar los archivos nativos de un workspace es decisión del responsable del proyecto.
 
-## Actualización y desinstalación
+## Actualizar y desinstalar
 
-Actualiza el checkout con `git pull --ff-only`; el enlace simbólico seguirá usando ese checkout. Ejecuta otra vez `./scripts/install.sh` para confirmar el lanzador. Para quitar el comando, usa `./scripts/uninstall.sh`; elimina solo el enlace simbólico y conserva el checkout y los workspaces generados.
+Actualizá la CLI instalada con:
 
-El manifiesto registra la versión de F.I.E.L.D., runtime, idioma, modo de integración, archivo de entrada y lista de archivos generados. Ejecuta `field doctor RUTA` para consultar versión, entrada seleccionada, evaluación de capacidad nativa y archivos administrados faltantes.
+```sh
+uv tool upgrade field-engagement-cli
+```
+
+Desinstalala con:
+
+```sh
+uv tool uninstall field-engagement-cli
+```
+
+Estas operaciones afectan la instalación de la CLI en tu computadora. No eliminan los workspaces generados. Cada workspace registra en `.field/manifest.json` la versión de F.I.E.L.D. que lo creó; revisá y actualizá sus archivos de forma deliberada al adoptar una versión más nueva.
