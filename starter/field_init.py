@@ -192,7 +192,7 @@ def build_outputs(name, language, agent):
     outputs[".field/session.json"] = json.dumps(session, ensure_ascii=False, indent=2) + "\n"
     managed_files = sorted([*outputs.keys(), ".field/manifest.json"])
     manifest = {
-        "schema_version": "0.1",
+        "schema_version": "0.2",
         "project_name": "F.I.E.L.D.",
         "engagement_name": name,
         "created_at": created_at,
@@ -201,6 +201,7 @@ def build_outputs(name, language, agent):
         "runtime_label": agent["label"],
         "integration_type": agent.get("integration_type", "manual_fallback"),
         "compatibility_status": agent.get("compatibility_status", "manual_smoke_required"),
+        "native_capability_status": agent.get("native_capability_status", "unassessed"),
         "instruction_file": agent["instruction_file"],
         "field_version": FIELD_VERSION,
         "managed_files": managed_files,
