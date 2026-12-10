@@ -96,6 +96,16 @@ Run `scripts/session-demo.sh` for a synthetic initialize → handoff → resume 
 
 The runtime registry currently generates instruction-file or project-rule entrypoints. Those generated files are integration targets, not native skill/agent packaging or compatibility certification. Each runtime remains marked for manual smoke testing. Native adapters should be added only against verified runtime formats and must point to the same F.I.E.L.D. method and project records.
 
+## Failure, pause, stop, and rollback boundaries
+
+- **Pause** when essential context, evidence, access, or a required human decision is missing. Record the blocker and the condition needed to resume.
+- **Stop** when an accountable owner rejects the work, a required safeguard cannot be met, or the authorized scope no longer applies. Preserve the record and do not present incomplete work as successful.
+- **Revise** when evidence identifies a fixable gap; capture the finding, affected artifact, and verification needed for another review.
+- **Rollback** is a human-owned operational decision. If a workflow change has been introduced, the accountable workflow/technical owner decides whether to restore the prior approved process and verifies the result. F.I.E.L.D. records the decision and evidence; the local CLI does not deploy, revert, or overwrite project files automatically.
+- Preserve prior records and identify changed files so an owner can choose a safe recovery path. Do not delete user work to simulate rollback.
+
+These are harness boundaries, not an automated rollback capability or organizational policy. Confirm the accountable owner and recovery procedure for each engagement before relying on them.
+
 ## Related contracts and implementation issues
 
 - [Stages and gates](../../contracts/stages.json)
