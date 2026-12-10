@@ -3,20 +3,32 @@
 <!-- language-link -->
 [Español](../es/instalacion.md)
 
-## Install from a checkout
+## Install the CLI on your computer
 
-Clone the repository, then register the `field` command:
+F.I.E.L.D. is installed as a command-line product, separately from the workspace it initializes. The supported installation uses [uv](https://docs.astral.sh/uv/) to create an isolated tool environment:
 
 ```sh
-git clone https://github.com/Modern-Ash/F.I.E.L.D.
-cd field
-./scripts/install.sh
-field init
+uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git"
+field --help
 ```
 
-The repository may require GitHub access. The installer uses Python 3 and POSIX shell, makes a symlink in `~/.local/bin`, and does not overwrite an existing command. Set `FIELD_BIN_DIR` to choose another directory. If `field` is not found, add that directory to `PATH`.
+Then initialize a new workspace or the current directory:
 
-The setup wizard asks for the project directory, language, and runtime before creating files. It preserves user files and reports conflicts. It does not request model credentials or call model APIs.
+```sh
+field init <workspace-path>
+# or, from the workspace directory:
+field init .
+```
+
+The initializer asks for the documentation language and agent runtime. It writes the stage guidance, artifact and ceremony templates, records, manifest, and the selected runtime's instruction entrypoint and native skill/agent files into the destination. It does not install skills for other runtimes. The generated skill uses the installed `field` command for local session operations.
+
+The CLI requires Python 3.10 or newer. It does not request model credentials or call model APIs. Configure the model and provider in the selected runtime.
+
+For a disposable one-time run, uv also supports `uvx --from "git+https://github.com/Modern-Ash/F.I.E.L.D..git" field init <workspace-path>`. The persistent `uv tool install` route is recommended when you want generated skills to call `field resume`, `field handoff`, and other local commands in later sessions.
+
+### Source checkout for contributors
+
+The repository script `./scripts/install.sh` registers a symlink to the checkout and is intended for local development. The command follows that checkout as it changes. For an independent product installation, use `uv tool install` above.
 
 ## Runtime integration modes
 
@@ -38,6 +50,16 @@ All integrations remain marked `manual_smoke_required`. Use the manual procedure
 
 ## Update and uninstall
 
-Update the checkout with `git pull --ff-only`; the `field` symlink continues to use that checkout. Run `./scripts/install.sh` again to confirm the launcher. Remove the command with `./scripts/uninstall.sh`; this removes only the symlink and leaves both the checkout and generated workspaces intact.
+Upgrade the installed CLI with:
 
-The manifest records the F.I.E.L.D. version, selected runtime, locale, integration mode, entrypoint, and generated file list. Use `field doctor PATH` to report the version, selected entrypoint, native capability assessment, and missing managed files.
+```sh
+uv tool upgrade field-engagement-cli
+```
+
+Remove it with:
+
+```sh
+uv tool uninstall field-engagement-cli
+```
+
+Both operations affect the computer-level CLI installation. They do not remove generated workspaces. Each workspace records its generating F.I.E.L.D. version in `.field/manifest.json`; review and regenerate or update workspace files deliberately when adopting a newer release.
