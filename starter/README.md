@@ -11,7 +11,7 @@ Instruction-file targets are listed in the [agent registry](agents.json). Native
 ## Manual runtime smoke procedure
 
 1. Initialize a synthetic engagement in the selected language and runtime.
-2. Confirm the workspace contains the selected native instruction entrypoint, localized templates, session record, manifest, and no conflicting or overwritten files.
+2. Confirm the workspace contains the selected runtime-specific instruction entrypoint, localized templates, session record, manifest, and no conflicting or overwritten files.
 3. Open the workspace with that runtime and ask the agent to read .field/coordinator.md, FIELD.md, and .field/session.json, then summarize their instructions and recorded state without editing them. Confirm it reports the recorded stage and status and does not invent owners or approvals.
 4. Start a fresh agent session and ask it to resume. Confirm it reads the durable project records and identifies the latest handoff.
 5. Record the runtime and version tested. Claim compatibility only for the tested runtime and observed behaviors. Complete one [smoke-test record](../docs/en/runtime-smoke-record.md); leave unsupported or unobserved checks Not run.
