@@ -45,7 +45,7 @@ A handoff records:
 ## Artifact storage and retrieval
 
 - `.field/templates/` contains source templates. Initialization copies them; it does not complete or approve stage artifacts.
-- Save each engagement artifact as `.field/artifacts/<contract-id>.md`, using the stable ID from `.field/contracts/artifacts.json` (for example, `.field/artifacts/mission-brief.md`). Keep one current file per artifact ID and revise it in place.
+- Save each engagement artifact as `.field/artifacts/<contract-id>.md`, using the stable ID from `.field/contracts/artifacts.json` (for example, `.field/artifacts/mission-brief.md`). Find the matching `## <contract-id>` section in the stage template, extract only that artifact section into its own file, and complete it. Keep one current file per artifact ID and revise it in place.
 - At the start of a task, run `field resume .`. It shows the session context and an inventory of artifact paths; it does not print every artifact's full content.
 - Read the artifacts relevant to the requested task and stage, along with their source template, contract, and relevant evidence/decision records. Use the stage map in `.field/README.md` or the artifact-flow guide when unsure which inputs connect.
 - Write or revise only the requested artifact. Record its path and evidence references in the handoff. Do not say an artifact was saved unless the file was actually written.
