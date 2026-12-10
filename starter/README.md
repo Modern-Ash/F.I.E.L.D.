@@ -4,7 +4,7 @@ From a F.I.E.L.D. checkout, run:
 
     python3 starter/field.py init
 
-The wizard asks for language (English default, Spanish available), agent runtime, engagement name, and destination. It creates one native instruction file, FIELD.md, .field/ records, a proposed session state, a manifest, a localized coordinator protocol, and all artifact and ceremony templates under .field/templates/. It checks all output paths before writing and rolls back files created by a failed write.
+The wizard asks for language (English default, Spanish available), agent runtime, engagement name, and destination. It creates one native instruction file, FIELD.md, .field/ records, an initial session state using schema 0.1, a manifest, a localized coordinator protocol, and all artifact and ceremony templates under .field/templates/. It checks all output paths before writing and rolls back files created by a failed write.
 
 Initial instruction targets are listed in the [agent registry](agents.json). Runtime compatibility still needs a manual smoke check before it is claimed.
 
@@ -45,4 +45,4 @@ Validation: [Repository validation](../docs/en/validation.md).
 Evaluator instructions: [English](../agent/evaluator.en.md) · [Guide](../docs/en/evaluation.md).
 
 
-Resume reads FIELD.md, the manifest, session state, decisions, evidence, and the latest handoff before surfacing the recorded next action. Run the synthetic init → handoff → resume walkthrough with [session-demo.sh](../scripts/session-demo.sh). A `done` handoff must list completed work and does not approve the engagement.
+The session schema 0.1 is implemented by the local CLI but is an initial format, not a stable compatibility promise. Resume reads FIELD.md, the manifest, session state, decisions, evidence, and the latest handoff before surfacing the recorded next action. Run the synthetic init → handoff → resume walkthrough with [session-demo.sh](../scripts/session-demo.sh). A `done` handoff must list completed work and does not approve the engagement.

@@ -4,7 +4,7 @@ Desde un clon de F.I.E.L.D., ejecutá:
 
     python3 starter/field.py init
 
-El asistente pregunta idioma (inglés predeterminado, español disponible), runtime de agente, nombre del engagement y destino. Crea un archivo nativo de instrucciones, FIELD.md, registros .field/, estado de sesión propuesto, manifiesto, protocolo coordinador localizado y todas las plantillas de artefactos y ceremonias en .field/templates/. Revisa todas las rutas antes de escribir y elimina los archivos creados si falla una escritura.
+El asistente pregunta idioma (inglés predeterminado, español disponible), runtime de agente, nombre del engagement y destino. Crea un archivo nativo de instrucciones, FIELD.md, registros .field/, estado de sesión inicial con esquema 0.1, manifiesto, protocolo coordinador localizado y todas las plantillas de artefactos y ceremonias en .field/templates/. Revisa todas las rutas antes de escribir y elimina los archivos creados si falla una escritura.
 
 Los destinos de instrucciones iniciales están listados en el [registro de agentes](agents.json). Antes de afirmar compatibilidad, hace falta una prueba manual de humo para el runtime correspondiente.
 
@@ -45,4 +45,4 @@ Validación: [Validación del repositorio](../docs/es/validacion.md).
 Instrucciones del evaluador: [español](../agent/evaluator.es.md) · [guía](../docs/es/evaluacion.md).
 
 
-Resume lee FIELD.md, el manifiesto, el estado de sesión, decisiones, evidencia y el último handoff antes de mostrar la siguiente acción registrada. Ejecuta el recorrido sintético init → handoff → resume con [session-demo.sh](../scripts/session-demo.sh). Un handoff `done` debe enumerar trabajo completado y no aprueba el engagement.
+El esquema de sesión 0.1 está implementado en la CLI local, pero es un formato inicial y no una promesa de compatibilidad estable. Resume lee FIELD.md, el manifiesto, el estado de sesión, decisiones, evidencia y el último handoff antes de mostrar la siguiente acción registrada. Ejecuta el recorrido sintético init → handoff → resume con [session-demo.sh](../scripts/session-demo.sh). Un handoff `done` debe enumerar trabajo completado y no aprueba el engagement.
