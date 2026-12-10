@@ -122,10 +122,18 @@
         {
           "path": ".gemini/skills/field/SKILL.md",
           "kind": "skill"
+        },
+        {
+          "path": ".gemini/agents/field-evaluator.md",
+          "kind": "evaluator_agent",
+          "frontmatter": {
+            "name": "field-evaluator"
+          }
         }
       ],
       "native_references": [
         "https://geminicli.com/docs/cli/skills/",
+        "https://geminicli.com/docs/core/subagents/",
         "https://geminicli.com/docs/cli/gemini-md/"
       ],
       "imports_coordinator": true
