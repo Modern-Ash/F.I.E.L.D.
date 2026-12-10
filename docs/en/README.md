@@ -15,6 +15,7 @@ English is canonical. Spanish is maintained in parallel under docs/es/. Human-fa
 - [Starter and agent selection](../../starter/README.md)
 - [Localization policy](localization.md)
 - [Design references and attribution](references.md)
+- [Synthetic end-to-end engagement](../../examples/synthetic-engagement/README.md)
 
 Artifact statuses: Draft, Evidence-backed, Proposed, Unresolved, Owner-validated, Approved. Never mark an artifact validated or approved without explicit confirmation from the accountable person.
 
