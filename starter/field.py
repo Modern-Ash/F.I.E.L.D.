@@ -191,6 +191,19 @@ def print_context(label, path, locale, latest=False, limit=30):
     print("\n".join(lines) if lines else ("(vacío)" if locale == "es" else "(empty)"))
     return True
 
+def print_artifact_inventory(root, locale):
+    directory = root / ".field" / "artifacts"
+    es = locale == "es"
+    label = "Artefactos del engagement" if es else "Engagement artifacts"
+    empty = "Aún no hay archivos de artefacto; las plantillas están en .field/templates/." if es else "No artifact files yet; source templates are in .field/templates/."
+    print(f"\n{label}:")
+    files = sorted(path for path in directory.glob("*.md") if path.name.lower() != "readme.md") if directory.is_dir() else []
+    if not files:
+        print(f"- {empty}")
+        return
+    for path in files:
+        print(f"- {path.stem}: {path.relative_to(root).as_posix()}")
+
 def run_resume(workspace, data):
     root = Path(workspace).expanduser().resolve()
     es = data.get("locale") == "es"
@@ -218,6 +231,7 @@ def run_resume(workspace, data):
                   root / ".field" / "evidence.md", data.get("locale"), latest=True)
     print_context("Último handoff" if es else "Latest handoff",
                   root / ".field" / "session-handoff.md", data.get("locale"), latest=True)
+    print_artifact_inventory(root, data.get("locale"))
 
     if data["status"] == "waiting_for_human":
         owner = display(data.get("decision_owner"))
