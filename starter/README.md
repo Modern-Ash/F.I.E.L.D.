@@ -43,3 +43,6 @@ Validation: [Repository validation](../docs/en/validation.md).
 
 
 Evaluator instructions: [English](../agent/evaluator.en.md) · [Guide](../docs/en/evaluation.md).
+
+
+Resume reads FIELD.md, the manifest, session state, decisions, evidence, and the latest handoff before surfacing the recorded next action. Run the synthetic init → handoff → resume walkthrough with [session-demo.sh](../scripts/session-demo.sh). A `done` handoff must list completed work and does not approve the engagement.

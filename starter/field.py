@@ -4,6 +4,7 @@
 import argparse
 import json
 import os
+import re
 import sys
 import tempfile
 from datetime import datetime, timezone
@@ -162,23 +163,80 @@ def run_doctor(workspace):
         print(f"{labels['missing']}: 0")
     return 1 if missing or instruction_path is None or not instruction_path.is_file() else 0
 
-def run_resume(data):
-    print_status(data)
+def latest_section(text):
+    headings = list(re.finditer(r"(?m)^##\s+.+$", text))
+    if headings:
+        return text[headings[-1].start():].strip()
+    lines = text.splitlines()
+    return "\n".join(lines[1:]).strip() if lines and lines[0].startswith("# ") else text.strip()
+
+def print_context(label, path, locale, latest=False, limit=30):
+    if not path.is_file():
+        missing = "Falta" if locale == "es" else "Missing"
+        print(f"{label}: {missing} ({path})")
+        return False
+    text = path.read_text(encoding="utf-8").strip()
+    if latest:
+        text = latest_section(text)
+    lines = text.splitlines()
+    if len(lines) > limit:
+        omitted = "… contenido anterior omitido …" if locale == "es" else "… earlier content omitted …"
+        lines = [omitted] + lines[-limit:]
+    print(f"\n{label}:")
+    print("\n".join(lines) if lines else ("(vacío)" if locale == "es" else "(empty)"))
+    return True
+
+def run_resume(workspace, data):
+    root = Path(workspace).expanduser().resolve()
     es = data.get("locale") == "es"
+    manifest_path = root / ".field" / "manifest.json"
+    field_path = root / "FIELD.md"
+    required_missing = []
+    for path, label in ((manifest_path, "manifest"), (field_path, "FIELD.md")):
+        if not path.is_file():
+            required_missing.append(path)
+            print(("Falta contexto esencial" if es else "Missing essential context") + f": {label} ({path})")
+    if required_missing:
+        print("Pausá y restaura el contexto faltante antes de retomar." if es else
+              "Pause and restore the missing context before resuming.")
+        return 1
+
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    print_status(data)
+    if manifest.get("locale") != data.get("locale") or manifest.get("runtime_id") != data.get("runtime_id"):
+        print("Conflicto entre manifiesto y sesión: revisá ambos registros." if es else
+              "Manifest/session mismatch: review both records.")
+    print_context("Contexto del engagement" if es else "Engagement context", field_path, data.get("locale"), limit=24)
+    print_context("Decisiones registradas" if es else "Recorded decisions",
+                  root / ".field" / "decisions.md", data.get("locale"), latest=True)
+    print_context("Evidencia registrada" if es else "Recorded evidence",
+                  root / ".field" / "evidence.md", data.get("locale"), latest=True)
+    print_context("Último handoff" if es else "Latest handoff",
+                  root / ".field" / "session-handoff.md", data.get("locale"), latest=True)
+
     if data["status"] == "waiting_for_human":
-        print("Esperando la decisión de la persona responsable." if es else
-              "Waiting for the named human decision owner.")
-        return
+        owner = display(data.get("decision_owner"))
+        print((f"Esperá la decisión de {owner}; no continúes hasta registrarla." if es else
+               f"Wait for the decision from {owner}; do not continue until it is recorded."))
+        return 0
     if data["status"] == "blocked":
         print("Resolver o registrar el bloqueo antes de continuar." if es else
               "Resolve or record the blocker before continuing.")
-        return
+        return 0
     if data["status"] == "done":
-        print("Esta tarea acotada está completa; no implica aprobación del engagement." if es else
-              "This bounded task is done; this does not approve the engagement.")
-        return
-    print("Lee el último handoff y continúa dentro del alcance y autoridad registrados." if es else
-          "Read the latest handoff and continue only within its recorded scope and authority.")
+        print("Esta tarea acotada está completa; esto no aprueba el engagement." if es else
+              "This bounded task is complete; this does not approve the engagement.")
+        return 0
+    if not data.get("active_task"):
+        print("Falta una tarea acotada activa; define una antes de continuar." if es else
+              "No bounded task is active; define one before continuing.")
+        return 0
+    next_action = data.get("next_action")
+    print((f"Próxima acción registrada: {display(next_action)}" if es else
+           f"Recorded next action: {display(next_action)}"))
+    print("Retomá solo esta tarea y sus límites registrados." if es else
+          "Resume only this task within its recorded scope and authority.")
+    return 0
 
 def append_handoff(path, entry, locale):
     handoff_file = path.parent / "session-handoff.md"
@@ -249,6 +307,8 @@ def run_handoff(args):
     task = args.task or data.get("active_task")
     if not task:
         raise ValueError("Provide --task to record the first bounded task / Indicá --task para registrar la primera tarea acotada.")
+    if args.status == "done" and not args.completed:
+        raise ValueError("A done handoff must list completed work / Un handoff done debe enumerar el trabajo completado.")
     entry = {
         "occurred_at": now_utc(),
         "status": args.status,
@@ -306,7 +366,7 @@ def build_parser():
 
     for name, help_text in (
         ("status", "Show durable engagement and session state / Mostrar el estado durable"),
-        ("resume", "Read the latest handoff / Leer el último handoff"),
+        ("resume", "Read engagement context and latest handoff / Leer contexto y último handoff"),
     ):
         command = commands.add_parser(name, help=help_text)
         command.add_argument("workspace", nargs="?", default=".", help="F.I.E.L.D. workspace directory")
@@ -352,7 +412,7 @@ def main():
             raise SystemExit(field_evaluate.main(params))
         elif args.command == "resume":
             _, data = load_session(args.workspace)
-            run_resume(data)
+            raise SystemExit(run_resume(args.workspace, data))
         elif args.command == "handoff":
             run_handoff(args)
         elif args.command == "validate":

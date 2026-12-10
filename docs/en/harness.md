@@ -1,6 +1,6 @@
 # F.I.E.L.D. harness architecture
 
-**Status: Proposed.** This document defines the intended cross-runtime lifecycle. It does not claim that the CLI, session store, or adapters are implemented yet. Stage and artifact contracts remain proposed until reviewed.
+**Status: Implemented in the local CLI; runtime-native adapter coverage remains tracked separately.** The CLI supports init, status, doctor, resume, handoff, evaluate, and validate. Stage and artifact contracts remain proposed until reviewed.
 
 ## Design goals
 
