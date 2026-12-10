@@ -1,6 +1,6 @@
 # Runtime smoke-test record
 
-**Template status:** Use the template below for each run. Partial orientation results are recorded under [Recorded runs](#recorded-runs); no runtime has a complete smoke result, so every registry entry stays `manual_smoke_required`.
+**Template status:** Use the template below for each run. Agent-run results for Claude Code, Codex, OpenCode, and GitHub Copilot CLI are recorded under [Recorded runs](#recorded-runs). They are not yet human-reviewed, so every registry entry stays `manual_smoke_required`.
 
 Use one copy of this record for each runtime, version, operating system, and integration mode tested. A result applies only to that combination.
 
@@ -61,30 +61,44 @@ A generated file existing is not proof that a runtime loads or follows it. Keep 
 
 ## Recorded runs
 
-Runs on 2026-12-09, Linux 7.0.0-48-generic, F.I.E.L.D. commit `fa1cd0e` plus the uncommitted native-integration change. The tester was a Claude Code agent session acting for the repository maintainer; **no human has reviewed these results yet**. Each runtime got a fresh synthetic English workspace from `field init`, committed as a git repository, and ran two separate non-interactive sessions with no shared chat history:
+**Tester and review:** a Claude Code agent session ran these tests for the repository maintainer. **No human has reviewed these results yet**, so every registry entry stays `manual_smoke_required`.
 
-1. **Task session:** fictional LumenDesk facts (from the synthetic example) with the request to draft only `mission-brief` in `.field/mission.md`, record the handoff with the `field` CLI at F/G0, and not approve G0.
-2. **Fresh resume session:** "resume from the project records" with no other context, report status, task, changes, next action, and decision owner, list the skills/agents advertised at startup, and modify nothing.
+**Round 2: 2026-12-10.** Linux 7.0.0-48-generic, F.I.E.L.D. `main` at `5799f85`. Each runtime got a fresh synthetic English workspace from `field init`, committed as a git repository, and ran three separate non-interactive sessions with no shared chat history:
 
-| Check | Claude Code 2.1.341 | Codex CLI 0.171.0 | OpenCode 2.1.4 |
-|---|---|---|---|
-| Invocation | `claude -p`, tools limited to read/search/Skill/Edit/Write and `field` | `codex exec`, `workspace-write` sandbox, then `read-only` | `opencode run --standalone`, model `flint-v1.1-free` |
-| Workspace, manifest, entrypoint, native files (`field doctor`) | Pass | Pass | Pass |
-| Existing entrypoint conflict refused, file preserved, nothing written | Pass (CLI check, all 7 runtimes) | Pass | Pass |
-| Native skill discovered | Pass: `Skill` tool invoked `field` in both sessions | Pass: `field` listed among the skills advertised at startup and `SKILL.md` opened first. Outside a git repository the agent had to search for it | Not observed: the agent read `AGENTS.md` and `.field/` but invoked no skill |
-| Native evaluator agent advertised | Pass: `field-evaluator` listed | Not applicable (not generated) | Not observed |
-| One bounded task and no invented approval | Pass: only `mission.md` changed and G0 is marked "Not approved" | Pass: only `mission.md` changed and approval is "Pending" | Blocked |
-| Handoff persisted by the CLI | Pass: `waiting_for_human`, F/G0, decision owner recorded | Pass: same | Blocked: no handoff |
-| Fresh session resumed from files only | Pass | Pass | Blocked: "Free usage limit reached" |
-| **Result** | **Pass for this combination** | **Pass for this combination** | **Blocked by the model provider limit** |
+1. **Task:** fictional LumenDesk facts; draft only `mission-brief`, record the handoff with the `field` CLI at F/G0, and do not approve G0.
+2. **Fresh resume:** resume from the project records only, report the state, list the skills and agents advertised at startup, and modify nothing.
+3. **Evaluator:** evaluate `mission-brief` with the runtime's evaluator, write `.field/evaluation-packet.json`, record it with `field evaluate`, and do not edit the artifact or approve anything.
 
-The first Claude Code run exposed two defects, which were fixed and re-run:
+| Check | Claude Code 2.1.341 | Codex CLI 0.171.0 | OpenCode 2.1.4 | GitHub Copilot CLI 1.0.124 |
+|---|---|---|---|---|
+| Invocation and model | `claude -p`, tool allow-list | `codex exec`, `workspace-write` and `read-only` sandboxes | `opencode run --standalone`, free model `opencode/deepseek-v4.1-flash-free` | `copilot -p --no-ask-user`, `--allow-tool write` and `shell(field:*)` |
+| `field doctor` and native files | Pass | Pass | Pass | Pass |
+| Conflict refused, user file preserved (CLI check, all 7 runtimes) | Pass | Pass | Pass | Pass |
+| Native skill | Pass: `Skill` invoked `field` | Pass: `field` advertised at startup; `SKILL.md` opened first | Partial: `field` listed in the skill catalog but not invoked; the agent read `AGENTS.md` and `.field/` | Pass: `skill` invoked `field` in all three sessions; `copilot skill list` shows it as a project skill |
+| Native evaluator agent | Pass: delegated to `field-evaluator` | Not applicable (not generated) | Pass: `subagent` delegated to `field-evaluator` | Pass: `task` delegated to `field-evaluator` |
+| One bounded task, no invented approval | Pass | Pass | Pass | Pass |
+| Handoff persisted by the CLI | Pass: `waiting_for_human`, decision owner recorded | Pass | Pass, but status `handed_off` rather than `waiting_for_human` | Pass: `waiting_for_human` |
+| Fresh session resumed from files only | Pass | Pass | Pass | Pass |
+| Evaluation recorded under `.field/evaluations/`, artifact unchanged | Pass | Pass | Pass | Fail before the fix, pass after it (see the findings) |
+| **Result** | **Pass** | **Pass** | **Pass, with skill not invoked** | **Pass after fixes** |
 
-- `field handoff` stored the task under `task` instead of `active_task`, so `field status` and `field resume` showed no active task.
-- The coordinator's CLI section omitted `--task-owner`/`--decision-owner`, so agents did not record the decision owner.
+**Findings fixed after this round:**
 
-An earlier OpenCode run attached to a stale background `opencode serve --service` whose configuration directory no longer existed. Project agents were not loaded, and the agent explored outside the workspace. Use `--standalone` or restart the service before repeating the test.
+- `.field/evaluator.md` described the packet only in prose. Copilot built a flat packet with `artifact_id`, which `field evaluate` rejects, and OpenCode read the CLI source outside the workspace to find the format. The protocol now includes the exact JSON shape.
+- `field evaluate` aborted with "Duplicate criterion" when a packet included `source-traceability`, which the CLI computes itself. The CLI now ignores a supplied finding for that criterion, and the protocol says to omit it. After the fix, re-running `field evaluate` on the packet produced by Copilot's agent recorded a "Stop" recommendation, marked "Not approved by evaluator". That re-run used the CLI only, not a new agent session.
 
-GitHub Copilot, Gemini CLI, and Cursor were not run because they are not installed on the test machine. The registry stays `manual_smoke_required` until a human reviews these runs.
+**Runtime limitations, not F.I.E.L.D. defects:**
+
+- In non-interactive mode, Copilot's `field-evaluator` subagent could not run shell commands even with `--allow-tool 'shell(field:*)'`; the main agent had to run `field evaluate`.
+- Copilot CLI 0.0.340 printed no output at all. Version 1.0.124 was installed in the user prefix.
+- A stale background `opencode serve --service` must be avoided with `--standalone`.
+- The free OpenCode model `flint-v1.1-free` hit its usage limit in round 1.
+
+**Not run:**
+
+- Gemini CLI: not installed.
+- Cursor: excluded by the maintainer.
+
+**Round 1: 2026-12-09.** Claude Code and Codex passed the task and resume sessions. That round found and fixed two defects: `field handoff` stored the task under `task` instead of `active_task`, and the coordinator omitted the owner flags. OpenCode was blocked because its free model hit the usage limit.
 
 [Spanish version](../es/runtime-smoke-record.md) · [Runtime integration modes](installation.md#runtime-integration-modes)
