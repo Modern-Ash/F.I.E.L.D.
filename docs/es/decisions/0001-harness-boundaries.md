@@ -45,5 +45,6 @@ El diseño debe evitar acoplar F.I.E.L.D. a un proveedor de modelos, al historia
 - ¿Qué formatos nativos de runtime recibirán primero empaquetado de skills/agentes y cómo se probará cada uno?
 - ¿Qué persona o rol del proyecto revisará y aprobará los contratos propuestos de etapas y artefactos?
 - ¿Qué política de compatibilidad/versionado se adoptará después del esquema inicial de sesión `0.1`?
+- ¿Quién es responsable de la reversión operativa de cada workflow y qué procedimiento de recuperación debe registrarse? La CLI local no ejecuta reversiones.
 
 Ninguna respuesta anterior constituye aprobación ni declaración de compatibilidad. Resolver estas preguntas en los issues de implementación y actualizar este ADR cuando sea revisado.
