@@ -30,6 +30,9 @@ PAIRED_DOCS = (
     ("docs/en/method.md", "docs/es/method.md"),
     ("docs/en/references.md", "docs/es/references.md"),
     ("docs/en/installation.md", "docs/es/instalacion.md"),
+    ("docs/en/evaluation.md", "docs/es/evaluacion.md"),
+    ("agent/evaluator.en.md", "agent/evaluator.es.md"),
+    ("templates/en/evaluation-record.md", "templates/es/evaluation-record.md"),
     ("docs/en/guides/index.md", "docs/es/guides/index.md"),
     ("docs/en/guides/opportunity-value.md", "docs/es/guides/oportunidad-valor.md"),
     ("docs/en/guides/governance.md", "docs/es/guides/gobernanza.md"),
@@ -259,6 +262,14 @@ def check_agents(root, errors):
 def validate(root):
     errors = []
     artifacts = check_contracts(root, errors)
+    criteria_path = root / "contracts" / "evaluation-criteria.json"
+    criteria_data = load_json(criteria_path, errors)
+    if isinstance(criteria_data, dict):
+        criteria = criteria_data.get("criteria")
+        if not isinstance(criteria, list):
+            errors.append(f"{criteria_path}: criteria must be an array; restore the evaluator criterion registry.")
+        else:
+            check_ids(criteria, criteria_path, errors)
     check_template_catalogs(root, artifacts, errors)
     check_language_pairs(root, errors)
     check_markdown_links(root, errors)

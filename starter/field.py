@@ -299,6 +299,11 @@ def build_parser():
     )
     doctor.add_argument("workspace", nargs="?", default=".", help="F.I.E.L.D. workspace directory")
 
+    evaluate = commands.add_parser("evaluate", help="Evaluate evidence without approving it / Evaluar evidencia sin aprobarla")
+    evaluate.add_argument("packet", help="Evaluation packet JSON / Paquete JSON de evaluación")
+    evaluate.add_argument("--workspace", default=".", help="Engagement workspace / Workspace del engagement")
+    evaluate.add_argument("--previous", help="Previous evaluation record / Evaluación anterior")
+
     for name, help_text in (
         ("status", "Show durable engagement and session state / Mostrar el estado durable"),
         ("resume", "Read the latest handoff / Leer el último handoff"),
@@ -339,6 +344,12 @@ def main():
             print_status(data)
         elif args.command == "doctor":
             raise SystemExit(run_doctor(args.workspace))
+        elif args.command == "evaluate":
+            import field_evaluate
+            params = [args.packet, "--workspace", args.workspace]
+            if args.previous:
+                params.extend(["--previous", args.previous])
+            raise SystemExit(field_evaluate.main(params))
         elif args.command == "resume":
             _, data = load_session(args.workspace)
             run_resume(data)

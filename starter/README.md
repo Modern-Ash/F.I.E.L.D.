@@ -40,3 +40,6 @@ See [Spanish guide](README.es.md) and [agent registry](agents.json).
 For the checkout-based `field init` command, see the [installation guide](../docs/en/installation.md).
 
 Validation: [Repository validation](../docs/en/validation.md).
+
+
+Evaluator instructions: [English](../agent/evaluator.en.md) · [Guide](../docs/en/evaluation.md).

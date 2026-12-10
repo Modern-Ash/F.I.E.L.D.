@@ -1,0 +1,77 @@
+{
+  "schema_version": "0.1",
+  "criteria_version": "0.1",
+  "maximum_revision_cycles": 3,
+  "criteria": [
+    {
+      "id": "workflow-fit",
+      "label": {
+        "en": "Workflow fit",
+        "es": "Ajuste al workflow"
+      },
+      "requirement_ref": "contracts/stages.json#/stages",
+      "severity": "high",
+      "failure_action": "revise"
+    },
+    {
+      "id": "evidence-sufficiency",
+      "label": {
+        "en": "Evidence sufficiency",
+        "es": "Suficiencia de evidencia"
+      },
+      "requirement_ref": "contracts/artifacts.json#/claim_traceability_required",
+      "severity": "high",
+      "failure_action": "pause"
+    },
+    {
+      "id": "ai-human-boundary",
+      "label": {
+        "en": "AI-human boundary",
+        "es": "Límite IA-personas"
+      },
+      "requirement_ref": "contracts/artifacts.json#/required_metadata",
+      "severity": "critical",
+      "failure_action": "pause"
+    },
+    {
+      "id": "exception-handling",
+      "label": {
+        "en": "Exception handling",
+        "es": "Manejo de excepciones"
+      },
+      "requirement_ref": "contracts/stages.json#/stages",
+      "severity": "high",
+      "failure_action": "revise"
+    },
+    {
+      "id": "safeguard-coverage",
+      "label": {
+        "en": "Safeguard coverage",
+        "es": "Cobertura de salvaguardas"
+      },
+      "requirement_ref": "contracts/artifacts.json#/required_metadata",
+      "severity": "critical",
+      "failure_action": "pause"
+    },
+    {
+      "id": "no-go-condition",
+      "label": {
+        "en": "Explicit no-go condition",
+        "es": "Condición explícita de no avanzar"
+      },
+      "requirement_ref": "contracts/stages.json#/stages",
+      "severity": "critical",
+      "failure_action": "stop"
+    },
+    {
+      "id": "source-traceability",
+      "label": {
+        "en": "Source traceability",
+        "es": "Trazabilidad de fuentes"
+      },
+      "requirement_ref": "contracts/artifacts.json#/claim_traceability_required",
+      "severity": "high",
+      "failure_action": "revise"
+    }
+  ]
+}

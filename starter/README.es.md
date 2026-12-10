@@ -40,3 +40,6 @@ Ver [guía en inglés](README.md) y [registro de agentes](agents.json).
 Para instalar el comando `field init` desde el checkout, consulta la [guía de instalación](../docs/es/instalacion.md).
 
 Validación: [Validación del repositorio](../docs/es/validacion.md).
+
+
+Instrucciones del evaluador: [español](../agent/evaluator.es.md) · [guía](../docs/es/evaluacion.md).
