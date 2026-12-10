@@ -45,7 +45,7 @@ Un handoff registra:
 ## Almacenamiento y lectura de artefactos
 
 - `.field/templates/` contiene plantillas fuente. La inicialización las copia; no completa ni aprueba artefactos de etapa.
-- Guarda cada artefacto del engagement como `.field/artifacts/<contract-id>.md`, usando el ID estable de `.field/contracts/artifacts.json` (por ejemplo, `.field/artifacts/mission-brief.md`). Conserva un archivo vigente por ID y actualízalo en el mismo archivo.
+- Guarda cada artefacto del engagement como `.field/artifacts/<contract-id>.md`, usando el ID estable de `.field/contracts/artifacts.json` (por ejemplo, `.field/artifacts/mission-brief.md`). Busca la sección `## <contract-id>` en la plantilla de etapa, extrae solo esa sección a su propio archivo y complétala. Conserva un archivo vigente por ID y actualízalo en el mismo archivo.
 - Al iniciar una tarea, ejecuta `field resume .`. Muestra el contexto de sesión y el inventario de rutas de artefactos; no imprime el contenido completo de todos los artefactos.
 - Lee los artefactos pertinentes a la tarea y etapa, junto con su plantilla fuente, contrato y registros relevantes de evidencia/decisiones. Usa el mapa de etapas de `.field/README.md` o la guía de flujo de artefactos si no está claro qué entradas corresponden.
 - Escribe o revisa solo el artefacto solicitado. Registra su ruta y referencias de evidencia en el handoff. No afirmes que un artefacto quedó guardado si no escribiste el archivo.
