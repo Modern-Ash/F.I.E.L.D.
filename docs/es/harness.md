@@ -96,6 +96,16 @@ Ejecuta `scripts/session-demo.sh` para el recorrido sintético inicializar → h
 
 El registro de runtimes genera entradas mediante archivos de instrucciones o reglas de proyecto. Son puntos de integración generados, no paquetes nativos de skills/agentes ni certificaciones de compatibilidad. Cada runtime requiere una prueba manual. Los adaptadores nativos se agregarán solo contra formatos verificados y deben apuntar al mismo método F.I.E.L.D. y a los mismos registros del proyecto.
 
+## Límites para fallas, pausa, detención y reversión
+
+- **Pausar** si falta contexto esencial, evidencia, acceso o una decisión humana requerida. Registrar el bloqueo y la condición necesaria para reanudar.
+- **Detener** si un responsable rechaza el trabajo, no se puede cumplir una salvaguarda requerida o el alcance autorizado ya no aplica. Conservar el registro y no presentar el trabajo incompleto como exitoso.
+- **Revisar** cuando la evidencia muestre una brecha corregible; registrar el hallazgo, el artefacto afectado y la verificación necesaria para otra revisión.
+- **Revertir** es una decisión operativa humana. Si se introdujo un cambio al workflow, el responsable del workflow o técnico decide si debe restaurarse el proceso aprobado anterior y verifica el resultado. F.I.E.L.D. registra la decisión y la evidencia; la CLI local no despliega, revierte ni sobrescribe archivos automáticamente.
+- Conservar registros previos e identificar archivos modificados para que un responsable pueda elegir una recuperación segura. No borrar trabajo del usuario para simular una reversión.
+
+Estos son límites del harness, no una capacidad automatizada de reversión ni una política organizacional. Confirmar al responsable y el procedimiento de recuperación de cada engagement antes de depender de ellos.
+
 ## Contratos e issues relacionados
 
 - [Etapas y gates](../../contracts/stages.json)
