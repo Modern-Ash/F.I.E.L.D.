@@ -216,6 +216,8 @@ def check_agents(root, errors):
     if not isinstance(data, dict) or not isinstance(data.get("agents"), list):
         errors.append(f"{path}: expected an agents array; restore the runtime registry.")
         return
+    if data.get("schema_version") != "0.2":
+        errors.append(f"{path}: expected registry schema 0.2; update the registry format and validator together.")
     agents = data["agents"]
     ids = check_ids(agents, path, errors)
     for agent in agents:
@@ -227,6 +229,13 @@ def check_agents(root, errors):
         reference = agent.get("reference")
         if not label or not instruction:
             errors.append(f"{path}: runtime {identifier!r} needs a label and instruction_file.")
+        native_status = agent.get("native_capability_status")
+        expected_native_status = "not_applicable" if identifier == "generic" else "unassessed"
+        if native_status != expected_native_status:
+            errors.append(
+                f"{path}: runtime {identifier!r} must remain {expected_native_status!r} until native capability "
+                "has been verified with official documentation and a recorded smoke result."
+            )
         if not isinstance(instruction, str) or not instruction or instruction.startswith(("/", "\\")) or ".." in Path(instruction).parts:
             errors.append(f"{path}: runtime {identifier!r} needs a safe repository-relative instruction_file target.")
         known = KNOWN_ADAPTERS.get(identifier)
