@@ -31,13 +31,53 @@ def slugify(value):
     value = re.sub(r"[^a-zA-Z0-9]+", "-", value.strip()).strip("-").lower()
     return value or "field-engagement"
 
+def runtime_summary(agent, language):
+    integration = agent.get("integration_type", "manual_fallback")
+    native_status = agent.get("native_capability_status", "unassessed")
+    compatibility = agent.get("compatibility_status", "manual_smoke_required")
+
+    if language == "es":
+        integration_labels = {
+            "instruction_file": "archivo de instrucciones",
+            "cursor_project_rule": "regla de proyecto",
+            "repository_instructions": "instrucciones del repositorio",
+            "manual_fallback": "fallback manual",
+        }
+        native_labels = {
+            "unassessed": "capacidad nativa sin evaluar",
+            "not_applicable": "capacidad nativa: no aplica",
+        }
+        compatibility_labels = {
+            "manual_smoke_required": "prueba manual pendiente",
+        }
+    else:
+        integration_labels = {
+            "instruction_file": "instruction file",
+            "cursor_project_rule": "project rule",
+            "repository_instructions": "repository instructions",
+            "manual_fallback": "manual fallback",
+        }
+        native_labels = {
+            "unassessed": "native capability unassessed",
+            "not_applicable": "native capability not applicable",
+        }
+        compatibility_labels = {
+            "manual_smoke_required": "manual smoke pending",
+        }
+
+    integration_label = integration_labels.get(integration, integration)
+    native_label = native_labels.get(native_status, f"native capability: {native_status}")
+    compatibility_label = compatibility_labels.get(compatibility, compatibility)
+    return f"{agent['label']} — {integration_label}; {native_label}; {compatibility_label}"
+
+
 def select_agent(language):
     prompt = "Choose agent runtime / Elegí runtime del agente:"
     if language == "es":
         prompt = "Elegí runtime del agente / Choose agent runtime:"
     print(prompt)
     for i, agent in enumerate(AGENTS, 1):
-        print(f"  {i}) {agent['label']}")
+        print(f"  {i}) {runtime_summary(agent, language)}")
     while True:
         value = input("> ").strip()
         if value.isdigit() and 1 <= int(value) <= len(AGENTS):

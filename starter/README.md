@@ -4,7 +4,7 @@ From a F.I.E.L.D. checkout, run:
 
     python3 starter/field.py init
 
-The wizard asks for language (English default, Spanish available), agent runtime, engagement name, and destination. It creates one runtime-specific instruction entrypoint, FIELD.md, .field/ records, an initial session state using schema 0.1, a manifest, a localized coordinator protocol, and all artifact and ceremony templates under .field/templates/. It checks all output paths before writing and rolls back files created by a failed write.
+The wizard asks for language (English default, Spanish available), agent runtime, engagement name, and destination. The runtime choices show the generated integration type, native capability assessment, and smoke-test status. It creates one runtime-specific instruction entrypoint, FIELD.md, .field/ records, an initial session state using schema 0.1, a manifest, a localized coordinator protocol, and all artifact and ceremony templates under .field/templates/. It checks all output paths before writing and rolls back files created by a failed write.
 
 Instruction-file targets are listed in the [agent registry](agents.json). Native runtime capability is `unassessed`; compatibility remains `manual_smoke_required` until the official format and manual smoke result are recorded.
 
