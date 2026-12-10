@@ -1,348 +1,351 @@
-# F.I.E.L.D. end-to-end operating playbook
+# F.I.E.L.D. workflow — five explicit stages
 
 <!-- language-link -->
 [Español](../../es/guides/playbook-fin-a-fin.md)
 
-**Status: Proposed operating guidance.** This playbook explains how to use F.I.E.L.D. to move from a business priority to an evidence-backed recommendation and, where separately authorized, an operating workflow. Stage and artifact contracts remain proposed until reviewed. This is a practical guide, not an approval, policy, or substitute for local governance.
+**Status: Proposed operating guidance.** This is the stage-by-stage route through an F.I.E.L.D. engagement. The stage and artifact contracts remain proposed until reviewed. The stages describe the work; they do not grant access, approval, or authority.
 
-F.I.E.L.D. is modular. Start at the smallest stage that can resolve the user's current question. Keep the full lifecycle visible, but do not force an engagement to complete every stage. A stage can be skipped only when its exit evidence already exists and the reason is recorded.
+## The five stages
 
-## What the method is intended to produce
+Use this sequence as the default route. F.I.E.L.D. is not a mandatory waterfall: return to a stage when evidence changes, and skip a stage only when its exit evidence already exists and the reason is recorded.
 
-At the end of a useful engagement, a sponsor and cross-functional partners should be able to see:
-
-- what work and business outcome are in scope;
-- why this opportunity is worth attention and what evidence supports that view;
-- who owns outcomes, decisions, review, support, and escalation;
-- which steps AI may perform, where it only assists, and what remains human-owned;
-- what was tested, what changed, what remains uncertain, and what decision the evidence supports;
-- what must happen next, by whom, and under what authority.
-
-A strategy brief or artifact set is decision support. It does not itself grant permission to test, use data, deploy, or expand.
-
-## Lifecycle at a glance
+| Order | Stage | Main question | Gate | Main outputs |
+|---|---|---|---|---|
+| **1 of 5** | **F — Frame the mission** | Which business opportunity and outcome should be pursued? | **G0 — Mission fit** | Mission, decision map, opportunity portfolio, value hypothesis |
+| **2 of 5** | **I — Investigate the work** | How does the workflow actually operate, and what evidence is available? | **G1 — Reality sufficiency** | Workflow map, baseline, evidence ledger, systems/data map |
+| **3 of 5** | **E — Engineer the intervention** | What should change, what may AI do, and how will it be tested safely? | **G2 — Build-ready** | Problem frame, AI/human boundary, controls, architecture, evaluation and acceptance plan |
+| **4 of 5** | **L — Launch a bounded loop** | What happens in a limited test, and what does its evidence support? | **G3 — Pilot decision** | Bounded workflow, test results, operator signals, adoption plan, pilot recommendation |
+| **5 of 5** | **D — Deliver, operate and learn** | Who accepts operations, supports the workflow, and maintains it? | **G4 — Operational acceptance** | Readiness review, operations plan, runbook, handoff, expansion and reusable learning |
 
 ```mermaid
-flowchart TD
-    START["Request, priority, and approved context"] --> F["F · Frame the mission"]
-    F --> G0{"G0 · Mission fit"}
-    G0 -->|Enough evidence to investigate| I["I · Investigate the work"]
-    G0 -->|Clarify priority, owner, or outcome| F
+flowchart LR
+    F["1/5 · F — Frame"] --> G0{"G0 · Mission fit"}
+    G0 --> I["2/5 · I — Investigate"]
     I --> G1{"G1 · Reality sufficiency"}
-    G1 -->|Workflow and gaps visible| E["E · Engineer the intervention"]
-    G1 -->|Need operator evidence or baseline| I
+    G1 --> E["3/5 · E — Engineer"]
     E --> G2{"G2 · Build-ready"}
-    G2 -->|Design and test conditions explicit| L["L · Launch a bounded loop"]
-    G2 -->|Change scope, safeguards, or requirements| E
+    G2 --> L["4/5 · L — Launch"]
     L --> G3{"G3 · Pilot decision"}
-    G3 -->|Continue within authority| L
-    G3 -->|Operational acceptance separately approved| D["D · Deliver, operate, and learn"]
+    G3 --> D["5/5 · D — Deliver"}
+    D --> G4{"G4 · Operational acceptance"}
+    E -. "Revise design" .-> I
     L -. "Revise and retest" .-> E
-    D -. "New scope or reusable learning" .-> F
+    D -. "New scope or learning" .-> F
 ```
 
-The gates are evidence reviews, not automatic approvals. A failed gate returns work to the smallest stage that can resolve the gap. An unresolved approval, permission, safeguard, or accountable owner is a stop condition for dependent work.
+A gate is a review point, not automatic approval. If its exit check is not met, record the gap and return to the stage that can resolve it. A missing owner, permission, approval, safeguard, or essential evidence blocks dependent work.
 
-## Operating rules that apply in every stage
+## How to work each stage
 
-1. **Start with work and outcomes.** Do not choose a tool before understanding the workflow and the people doing it.
-2. **Use authorized context only.** Keep sensitive or identifying information out of examples unless the workspace and data use are approved. Use fictional or generalized examples where needed.
-3. **Trace claims.** Mark material statements as Fact, Inference, Assumption, Proposal, or Unresolved. Keep the source beside the claim.
-4. **Keep evidence limits visible.** State population, sample, method, time window, and what the result does not establish.
-5. **Separate input, recommendation, and approval.** Coordination or expertise does not transfer decision authority.
-6. **Preserve human accountability.** A fluent or plausible output does not waive a required check, human judgment, or approval.
-7. **Ask and wait when a gap blocks the work.** Do not fill missing owners, dates, evidence, policies, permissions, or approvals with guesses.
-8. **Close each work session with a handoff.** Record the trigger, inputs, recipient, next action, authority, artifacts changed, and unresolved items.
+Use the same six fields every time:
 
-For every artifact, retain the stable contract ID and the shared metadata: language, status, owner, date, version, sources, assumptions, open questions, and relevant decision authority. A proposed artifact is not Owner-validated or Approved until the accountable person explicitly confirms it.
+1. **Purpose** — what this stage must resolve.
+2. **Entry inputs** — information and decisions needed to begin.
+3. **Work steps** — actions performed with users, owners, and specialists.
+4. **Artifacts** — durable records produced or updated.
+5. **Exit check** — evidence needed to move forward.
+6. **Handoff** — trigger, recipient, inputs, next action, and decision authority.
 
-## F — Frame the mission
+Do not mark an artifact Owner-validated or Approved until the accountable person explicitly confirms it. For each artifact, keep its stable ID and record language, status, owner, date, version, sources, assumptions, open questions, and decision authority. Classify material claims as Fact, Inference, Assumption, Proposal, or Unresolved.
 
-**Purpose:** Choose a bounded business opportunity, identify who is affected, state the intended outcome, and clarify the decision the work should inform.
+---
 
-**Typical inputs**
+## Stage 1 of 5 — F: Frame the mission
 
-- A stated organizational priority and two or three problems, delays, or repetitive tasks from the people doing the work.
-- Any existing strategy, evidence, or prior engagement assets that are approved for this use.
-- The user's chosen working context and information-use boundary.
-- Initial roles, sponsorship needs, and known decision constraints.
+**Purpose:** Select a business opportunity, define the outcome to pursue, identify the people and decisions involved, and state what evidence could change the recommendation.
 
-**Work to perform**
+### Entry inputs
 
-1. Write the business priority in plain language. Name the operators and customers or other people affected.
-2. Describe the work problem before naming an AI solution. Separate observations from interpretation.
-3. State an observable outcome hypothesis. Describe what should be different in the work and which business result it may contribute to.
-4. Identify the decision owner, workflow owner, sponsor, people who must contribute, and authority that remains unresolved.
-5. Compare candidate opportunities using impact, effort, and confidence. Impact considers frequency, reach, and alignment to a stated priority. Effort includes workflow complexity, consistency, governance, dependencies, testing, review, and support. Treat the placement as a hypothesis; record evidence and assumptions.
-6. Sequence up to three candidates as **First**, **Next**, and **Later**. Leave unavailable positions unresolved. The order is adaptable, not a promise to deliver all three.
-7. Identify the evidence question that could change the decision. Record the next action needed to answer it.
-8. If useful, define a credible firsthand-use commitment: a low-risk task, the human check, and the learning to share. Record failure or limitation constructively and route decisions that need sponsorship.
+- A business priority.
+- Two or three work problems, delays, or repetitive tasks supplied by people close to the work, when available.
+- The chosen engagement context and its data-use boundary.
+- Existing approved evidence or prior decisions, if available.
 
-**Artifacts produced**
+Not knowing the solution is acceptable at this stage. Start with the work; do not assume AI is the answer.
 
-- `mission-brief`: priority, problem, outcome, scope, affected people, owner, decision to inform, and evidence question.
-- `stakeholder-decision-map`: roles, contributions, decision rights, approvals, and escalation gaps.
-- `opportunity-portfolio`: candidates, impact/effort/confidence rationale, evidence, assumptions, and First/Next/Later sequence.
-- `value-hypothesis`: observable work change, intended business contribution, baseline question, and failure/safeguard signals.
+### Work steps
 
-**Gate G0 — Mission fit**
+1. State the business priority in plain language and identify the operators and people affected.
+2. Describe the work problem and distinguish observed facts from explanations or hypotheses.
+3. State the intended observable outcome. Name what should improve in the work and which business result it may contribute to.
+4. Identify the sponsor, initiative lead, functional leader, workflow owner, users, technical and governance partners, and the decisions each role may own. Mark unknown people or authority Unresolved.
+5. Compare candidate opportunities:
+   - **Impact:** frequency, reach, and relationship to the stated priority.
+   - **Effort:** workflow complexity, consistency, governance, system/data dependencies, responsible testing, review, and support.
+   - **Confidence:** factual support and material assumptions that could change the impact or effort judgment.
+6. Sequence up to three candidates as **First**, **Next**, and **Later**. Leave unavailable choices unresolved; this is an adaptable roadmap, not a delivery commitment.
+7. Define the evidence question and one immediate action that could resolve it.
+8. Where useful, record a leader's firsthand-use commitment: the low-risk task, the human check, and the learning to share. Capture failure constructively and route decisions requiring sponsorship.
 
-Proceed when a specific opportunity, an accountable business owner or explicitly unresolved ownership gap, a bounded scope, and an answerable evidence question are visible. Do not interpret this gate as authority to run an experiment.
+### Artifacts created or updated
 
-**Ceremony — Mission framing**
+- `mission-brief` — priority, problem, outcome, scope, affected people, accountable owner, decision, and evidence question.
+- `stakeholder-decision-map` — roles, decision boundaries, required input/approval, and escalation gaps.
+- `opportunity-portfolio` — candidates, impact/effort/confidence, evidence, assumptions, and First/Next/Later.
+- `value-hypothesis` — intended work change, business contribution, baseline question, and early success/failure signals.
 
-Bring the initiative lead, business/workflow owner, affected users, and sponsor or decision owner as needed. Review the priority, work problem, candidate comparison, outcome hypothesis, decision rights, open questions, and next evidence action. Record decisions and who has authority to make them.
+### Exit check: G0 — Mission fit
 
-## I — Investigate the work
+Move to Stage 2 when one opportunity is specific enough to investigate, the outcome and scope are understandable, an accountable business owner is named or the gap is explicit, and there is an answerable evidence question. G0 does not authorize an experiment.
 
-**Purpose:** Replace assumptions about the workflow with an evidence-backed view of how work actually happens.
+### Handoff: F → I
 
-**Typical inputs**
+- **Trigger:** The selected opportunity is clear enough to examine in the real workflow.
+- **Sender:** Initiative lead, with the business/workflow owner.
+- **Recipient:** Workflow owner and intended users who can describe the actual work.
+- **Inputs:** Mission brief, selected opportunity, intended outcome, known roles, assumptions, and open questions.
+- **Next action:** Walk through the current workflow and establish what evidence is available.
+- **Authority:** The business owner confirms priority; the workflow owner validates process facts. Unknown decision authority stays Unresolved.
 
-- `mission-brief`, selected opportunity, `value-hypothesis`, and `stakeholder-decision-map`.
-- Walkthroughs and examples from the workflow owner and intended users.
-- Authorized process records, system information, and baseline measures.
+---
 
-**Work to perform**
+## Stage 2 of 5 — I: Investigate the work
 
-1. Bound the workflow: included work, affected people, intended outcome, trigger/start, end point, and out-of-scope work.
-2. Walk through a representative case from its starting event to its completion. Capture inputs, source systems, steps, handoffs, delays, rework, exceptions, judgment points, and current owners.
-3. Distinguish observed behavior from a person's explanation of why it happens. Note where evidence is missing or varies by team, region, or case type.
-4. Establish the baseline measure that matches the outcome. Record definition, population, sampling approach, time window, source, owner, and known limitations. If the value is estimated, label it as such.
-5. Build an evidence ledger. Classify what is demonstrated: First Use, Repeat Use, Work Change, or Business Impact. Use the strongest level available and do not claim a stronger result than it supports.
-6. Map systems and data boundaries: source and destination systems, information required, access and ownership questions, dependencies, constraints, and unknowns. Do not infer policy or permissions.
-7. Validate important claims with people closest to the work. Revise the map when their evidence differs; keep conflicts visible until resolved.
+**Purpose:** Establish a grounded view of current work, its friction and judgment points, baseline performance, evidence strength, and system/data constraints.
 
-**Artifacts produced**
+### Entry inputs
 
-- `operational-reality-map`: scope, trigger, inputs, steps, handoffs, friction, exceptions, judgment, owners, evidence.
-- `workflow-baseline`: measure, definition, population, method, time window, source, comparison point, limits.
-- `evidence-ledger`: source-linked claims, evidence level, confidence, limitations, contradiction, and next evidence.
-- `system-data-terrain`: systems, data needed, boundaries, dependencies, owners to confirm, and constraints.
+- Stage 1 artifacts and the selected opportunity.
+- Workflow walkthroughs or examples from intended users and the workflow owner.
+- Approved process records and system/data information.
+- A baseline measure, or a clearly labeled gap in the baseline.
 
-**Gate G1 — Reality sufficiency**
+### Work steps
 
-Proceed when the workflow boundary and important steps are supported by operator evidence; the baseline is usable or its limitations are explicit; and material system, data, ownership, and exception gaps are visible. A weak baseline may allow design work to continue only if the missing measurement is explicitly treated as a condition, not silently assumed.
-
-**Ceremony — Reality capture and evidence review**
-
-Walk the workflow with users and the owner. Check a routine case and, where available, an unusual or exception case. Confirm that the map distinguishes fact from interpretation and that baseline collection is feasible. Record unresolved disagreements and who can resolve them.
-
-## E — Engineer the intervention
-
-**Purpose:** Design a bounded intervention around the observed work, define responsibilities and safeguards, and decide whether it is ready to enter development or testing.
-
-**Typical inputs**
-
-- All relevant F and I artifacts, especially the operational map, baseline, evidence ledger, and system/data terrain.
-- Confirmed workflow standards, available specialist input, and known constraints.
-- An explicit statement of what is not authorized or remains undecided.
-
-**Work to perform**
-
-1. Restate the problem in workflow terms. Define included cases, people affected, trigger, start/end, exclusions, and intended outcome.
-2. Define observable success, failure, and safeguard signals. Connect each signal to a source, collection method, reviewer, and response.
-3. For every workflow step, assign one boundary:
-   - **AI completes:** bounded, repeatable work with clear inputs/outputs and observable, recoverable errors.
-   - **AI supports with human review or approval:** AI prepares, summarizes, or flags; a named person verifies and decides whether work proceeds.
-   - **Person completes:** judgment, accountability, consequential decisions, or work that is not authorized for automation.
-4. Make the decision boundary operational. Specify required checks, who approves, what triggers referral, how corrections are returned, and what to do when the tool is unavailable or wrong.
-5. Model states, actions, permissions, and evidence. Identify preconditions, allowed actors, recorded outputs, error states, recovery, and audit evidence. Keep access and permission questions with their actual owners.
-6. Create the governance and risk overlay. For each material risk, record affected people, preventive/detective controls, owner, specialist input, approval required, escalation, residual uncertainty, and pause/stop condition. Do not invent probability or policy.
-7. Record architecture choices, constraints, alternatives, trade-offs, and revisit triggers. A proposal is not an accepted decision until the decision owner confirms it.
-8. Create an evaluation pack and representative test cases. Include routine, unusual, missing/inconsistent-input, and failure cases where relevant. Define expected behavior, reviewer, criteria, severity, and what constitutes a failed safeguard before running tests.
-9. Bring the design together in the acceptance contract. Identify confirmed items, assumptions, unresolved decisions, required approvals, evidence needed, and recommendation: ready to define/build, revise first, or not ready.
-
-**Artifacts produced**
-
-- `system-problem-frame`
-- `ai-human-boundary`
-- `state-action-evidence-model`
-- `governance-risk-overlay`
-- `architecture-decision-record`
-- `eval-pack`
-- `poc-acceptance-contract`
-
-**Gate G2 — Build-ready**
-
-“Ready” means the scope, owners, boundaries, safeguards, observable requirements, representative tests, acceptance criteria, evidence plan, and open decisions are explicit enough for the next authorized work. It does not approve access to data, production release, or wider use.
-
-**Ceremony — Intervention design review**
-
-Review the end-to-end process, not only the model output. Include workflow users and owner, technical partner, administrator, and governance specialists when their decisions are implicated. Rehearse a normal case and a failure/exception path. Record input versus approval, change requests, remaining risks, and the named decision owner.
-
-## L — Launch a bounded loop
-
-**Purpose:** Test the smallest safe end-to-end workflow, support intended users, gather evidence, and make a bounded recommendation.
-
-**Typical inputs**
-
-- Approved scope and conditions, `poc-acceptance-contract`, `eval-pack`, baseline, and `ai-human-boundary`.
-- A bounded test environment and only authorized or synthetic data.
-- Named reviewers and a support/escalation route, or explicit unresolved blockers.
-
-**Work to perform**
-
-1. Build or configure the minimum viable loop: trigger, inputs, AI step, human review, output, exception path, logging, and recovery/rollback.
-2. Replay representative cases and record results against pre-agreed criteria. Include failures and revisions, not only successful examples.
-3. Keep human review in place as designed. Record whether each required check occurred; do not infer compliance from a good output.
-4. Keep an operator signal log for friction, revisions, abandonment, exceptions, support demand, quality concerns, and workarounds. Separate observation from interpretation.
-5. Diagnose adoption before choosing support. Check awareness and access, then assess confidence, relevance, workflow fit, support, trust, and safeguards. Match response to the evidenced primary barrier.
-6. Build a 30/60/90 plan as planning windows, not invented calendar dates:
-   - **First 30 days — Establish:** suitable cases, review ownership, exception route; practice routine and unusual cases; observe steps, elapsed time, revisions, and abandonment. Ask whether the revised process is workable enough to continue in the bounded pilot.
-   - **By 60 days — Reinforce:** respond to friction, update guidance, support repeat use within the existing pilot; review repeat use, task time, revisions, quality, exceptions, and support demand. Decide Continue, Revise, or Pause. This checkpoint alone does not authorize expansion.
-   - **By 90 days — Review and decide:** compare pilot evidence with baseline; review adoption, workflow performance, quality, risk, and contribution to the intended outcome. Recommend Continue, Change/Revise, Pause, Stop, or Expand, subject to required approvals and human review.
-7. Classify evidence levels accurately:
-   - **First Use:** people tried it.
-   - **Repeat Use:** people returned for recurring work.
+1. Bound the workflow: included work, affected people, intended outcome, trigger/start, endpoint, and out-of-scope work.
+2. Trace a representative case from trigger to completion. Record inputs, source systems, steps, owners, handoffs, delays, repetition, rework, exceptions, and judgment.
+3. Check whether the process differs by team, region, or case type. Separate observed behavior from explanations about causes.
+4. Establish the baseline relevant to the outcome. Record its definition, population, sampling method, time window, source, collection owner, and limitations. Label estimates as estimates.
+5. Build an evidence ledger. Use the strongest level currently supported:
+   - **First Use:** people tried the technology.
+   - **Repeat Use:** people returned to it for recurring work.
    - **Work Change:** the workflow or its results changed.
    - **Business Impact:** the change is connected to the intended organizational outcome.
-8. Tailor the value story while keeping facts and limits identical. Sponsor: decision, strongest supported claim, uncertainty, approval/resource ask. Manager: work behavior to reinforce, monitor, and support. Team: how to use, human-owned checks, and where to raise issues.
-9. Recommend the smallest next step the evidence and authority support: Revise, Pause, Stop, Continue, or Expand. State the condition and next evidence. A recommendation is not approval.
+6. Map systems and data: source/destination, required information, data ownership, permissions to confirm, dependencies, constraints, and unknowns. Do not infer policies or access rights.
+7. Validate important claims with people closest to the work. Record conflicting descriptions until the owner resolves them.
 
-**Artifacts produced**
+### Artifacts created or updated
 
-- `minimum-viable-loop`
-- `case-replay-pack`
-- `evaluation-results`
-- `field-signal-log`
-- `adoption-plan`
-- `pilot-decision`
+- `operational-reality-map` — scope, trigger, inputs, actual steps, handoffs, friction, exceptions, judgment, owners, and sources.
+- `workflow-baseline` — measure, definition, population, method, time window, source, comparison point, and limitations.
+- `evidence-ledger` — claim, source, evidence level, confidence, limitation, contradiction, and next evidence.
+- `system-data-terrain` — systems, data, access/ownership questions, dependencies, constraints, and specialist input needed.
 
-**Gate G3 — Pilot decision**
+### Exit check: G1 — Reality sufficiency
 
-The evidence, baseline, safeguard signals, ownership, capacity, and decision authority are reviewed together. Continue means within the already authorized scope. Expand requires a separate approval by the authorized owner; pilot evidence alone does not grant it.
+Move to Stage 3 when the workflow boundary and important steps have operator support; the baseline is usable or its gaps are explicit; and material exceptions, data/system dependencies, and ownership questions are visible. A missing baseline may remain a condition, but must not be silently assumed.
 
-**Ceremonies — Build/eval review, pilot readout, and adoption check-in**
+### Handoff: I → E
 
-Use the organization's existing review forum when useful. The initiative lead may coordinate; the workflow owner remains accountable for process standards and outcomes; the sponsor joins when sponsorship, resources, barrier removal, or cross-functional approval is needed. Record evidence, decision, owner, conditions, and next checkpoint.
+- **Trigger:** The current workflow and the material evidence gaps are sufficiently clear to design a bounded change.
+- **Sender:** Workflow owner, supported by initiative lead.
+- **Recipient:** Workflow owner, technical partner, and relevant governance specialists.
+- **Inputs:** Current-state map, baseline, evidence ledger, systems/data map, user examples, and unresolved constraints.
+- **Next action:** Define the better outcome, step-level AI/human responsibilities, safeguards, and evaluation requirements.
+- **Authority:** Workflow owner confirms process standards; data, security, privacy, and technical owners decide within their areas.
 
-## D — Deliver, operate, and learn
+---
 
-**Purpose:** Transfer a separately authorized workflow into accountable operations, sustain it, and convert safe learning into reusable assets.
+## Stage 3 of 5 — E: Engineer the intervention
 
-**Typical inputs**
+**Purpose:** Design the smallest bounded intervention that addresses observed friction, preserves human accountability, and can be evaluated against observable requirements.
 
-- A pilot decision that supports transition and any required formal approvals.
-- Validated operating responsibilities, technical support, escalation, monitoring, and maintenance arrangements.
-- Known limits, test evidence, unresolved risks, and rollback/recovery needs.
+### Entry inputs
 
-**Work to perform**
+- Stage 1 mission and value records.
+- Stage 2 workflow, baseline, evidence, and system/data records.
+- Confirmed process standards and specialist input.
+- Explicit unresolved permissions, approval boundaries, and exclusions.
 
-1. Confirm operational acceptance: receiving owner, scope, supported users, human checks, approved data/access, technical reliability, support coverage, monitoring, incident response, rollback, and specialist approvals.
-2. Prepare the day-2 plan: what is monitored, who reviews signals, how changes are controlled, how access is reviewed, how guidance stays current, and when use pauses or retires. Thresholds and cadence must be agreed, not invented.
-3. Write a runbook for normal operation, exceptions, correction, escalation, outage/failure, evidence capture, recovery, and rollback. Link authoritative organizational procedures instead of recreating policy.
-4. Complete the handoff record: trigger, transferred artifacts, recipient, next action, owner acceptance, known limits, decision authority, unresolved items, and support route.
-5. Plan any expansion as a new bounded decision: evidence gate, affected workflow/users, dependencies, capacity, safeguards, required approvals, stop conditions, and baseline for the next scope.
-6. Distill reusable patterns only when permitted: generic evaluation cases, prompts/instructions, safeguards, operational patterns, and lessons with provenance, version, reuse limits, and maintenance owner. Exclude client-specific or unapproved data.
-7. Feed operational incidents, new evidence, and changes back to the stage that owns them. A material change to workflow, data, model, or user population may require revisiting I, E, or L.
+### Work steps
 
-**Artifacts produced**
+1. Restate the problem in workflow terms and set scope, trigger, start/end, affected people, and exclusions.
+2. Define observable success signals, failure signals, and safeguards. For each, specify source, collection method, reviewer, and response.
+3. Assign a responsibility at every step:
+   - **AI completes:** bounded, repeatable work with clear inputs/outputs and observable, recoverable errors.
+   - **AI supports with human review or approval:** AI prepares or flags work; a person verifies and decides whether it proceeds.
+   - **Person completes:** judgment, accountability, consequential decisions, or work that is not authorized for automation.
+4. Specify required human checks, approver, referral triggers, correction path, and fallback when AI is unavailable or wrong.
+5. Define states, actions, permissions, and evidence: preconditions, allowed actors, outputs to record, failure states, recovery, and audit evidence.
+6. Record material risks and controls: affected people, prevention/detection, accountable owner, specialist input, required approval, escalation, residual uncertainty, and pause/stop condition. Do not invent policy or risk likelihood.
+7. Record architecture options, constraints, trade-offs, decision owner, approval status, and revisit triggers.
+8. Prepare representative evaluation cases: routine, unusual, missing/inconsistent input, and failure/exception cases where relevant. Define expected result, reviewer, criteria, severity, and failure conditions before running them.
+9. Consolidate confirmed items, assumptions, unresolved decisions, required approvals, and readiness recommendation.
 
-- `production-readiness-review`
-- `day-2-operations-plan`
-- `runbook`
-- `handoff-record`
-- `expansion-roadmap`
-- `asset-distillation-log`
+### Artifacts created or updated
 
-**Gate G4 — Operational acceptance**
+- `system-problem-frame` — bounded problem based on observed work.
+- `ai-human-boundary` — step-level AI and human responsibilities and checks.
+- `state-action-evidence-model` — states, actions, permissions, evidence, and recovery.
+- `governance-risk-overlay` — owners, safeguards, risks, approvals, and escalation.
+- `architecture-decision-record` — options, constraints, trade-offs, and proposed/accepted decision.
+- `eval-pack` — representative cases and observable criteria.
+- `poc-acceptance-contract` — bounded scope, reviewers, acceptance, stop conditions, and required approvals.
 
-The receiving owner explicitly accepts named responsibilities, support and escalation routes, monitoring, human checks, maintenance, and outstanding conditions. If no operating owner or required approval is confirmed, record the gap and stop the transition.
+### Exit check: G2 — Build-ready
 
-**Ceremonies — Production readiness and operational handoff; operator learning debrief**
+Proceed to Stage 4 only when scope, owners, AI/human boundary, safeguards, requirements, test cases, acceptance criteria, evidence plan, and unresolved decisions are explicit enough for the next authorized work. “Build-ready” is not permission to use data, deploy, or expand.
 
-Readiness review verifies evidence and authority. Handoff is complete only when the receiving owner accepts. The debrief captures reusable learning and product feedback without transferring unapproved data or implying wider approval.
+### Handoff: E → L
 
-## Role operating map
+- **Trigger:** The design can be tested within a defined scope and the required approvals for that test are confirmed.
+- **Sender:** Workflow owner and technical partner.
+- **Recipient:** Pilot/test owner, intended users, and evaluators.
+- **Inputs:** Acceptance contract, test pack, human checks, approved data/scope, baseline, support route, stop conditions.
+- **Next action:** Configure or build the minimum viable loop and execute the agreed cases.
+- **Authority:** The named owner authorizes the test. If authority or data permission is unresolved, do not begin the dependent test.
 
-Roles are functions, not fixed job titles. One person can fill more than one role, but each decision still needs one accountable owner. The table describes typical contributions; it does not assign authority in a particular organization.
+---
 
-| Role | Inputs they need | Outputs or decisions they contribute | Main stages |
+## Stage 4 of 5 — L: Launch a bounded loop
+
+**Purpose:** Test the smallest useful end-to-end workflow, support intended users, collect evidence, and recommend the smallest defensible next decision.
+
+### Entry inputs
+
+- Approved test scope and authority.
+- Stage 3 acceptance contract, evaluation pack, AI/human boundary, and safeguards.
+- Baseline, authorized or synthetic data, named reviewers, and an exception/support route.
+
+### Work steps
+
+1. Configure the minimum viable loop: trigger, inputs, AI step, human review, output, exception route, logging, and recovery/rollback.
+2. Run representative cases and compare outputs against criteria defined in Stage 3. Record failures, revisions, sample, method, and coverage limits.
+3. Preserve every required human check. Record whether it happened; a good-looking output is not evidence that review occurred.
+4. Log operator signals: steps, elapsed time, revisions, abandonment, exceptions, quality, incidents, workarounds, and support demand.
+5. Diagnose the primary adoption barrier from evidence. Check awareness and access; then consider confidence, relevance, workflow fit, support, trust, and safeguards. Match support to the actual barrier.
+6. Use 30/60/90-day planning windows:
+   - **First 30 days — Establish:** suitable cases, review ownership, exception route, routine/unusual practice; observe steps, time, revisions, and abandonment. Decide whether the process is workable enough to continue within the bounded pilot.
+   - **By 60 days — Reinforce:** resolve friction, update guidance, support repeat use inside the existing scope; review repeat use, task time, revisions, quality, exceptions, and support demand. Decide Continue, Revise, or Pause; do not expand on this checkpoint alone.
+   - **By 90 days — Review and decide:** compare pilot evidence with baseline; review adoption, workflow performance, quality, risk, and contribution to intended outcomes. Recommend Continue, Change/Revise, Pause, Stop, or Expand, subject to required approvals.
+7. Tailor the value story without changing the facts: sponsor gets decision/uncertainty/approval ask; manager gets behaviors and monitoring; team gets usage steps, human checks, and feedback route.
+8. Record the recommendation, conditions, decision authority, evidence still needed, and one next action.
+
+### Artifacts created or updated
+
+- `minimum-viable-loop` — end-to-end test workflow and recovery path.
+- `case-replay-pack` — versioned routine, edge, and exception cases.
+- `evaluation-results` — results, failures, method, evidence strength, and limitations.
+- `field-signal-log` — operator observations, exceptions, friction, and follow-up.
+- `adoption-plan` — audience, stage, barrier, matched support, 30/60/90 plan, and rhythm.
+- `pilot-decision` — Revise, Pause, Stop, Continue, or Expand recommendation and conditions.
+
+### Exit check: G3 — Pilot decision
+
+Review evidence, baseline, safeguards, ownership, capacity, and authority together. The outcome may be Revise, Pause, Stop, Continue within the authorized scope, or a request for separate expansion approval. Pilot results alone never authorize expansion.
+
+### Handoff: L → D
+
+- **Trigger:** Evidence and the decision owner support transition planning; required approval to proceed is explicit.
+- **Sender:** Workflow owner and initiative lead.
+- **Recipient:** Named operational owner, technical/support owners, and required approvers.
+- **Inputs:** Pilot decision, test/evaluation results, adoption signals, unresolved risks, operating requirements, and approval record.
+- **Next action:** Complete operational readiness and accept support/maintenance responsibilities.
+- **Authority:** The receiving owner must accept operations; production or expansion approval belongs to the authorized organization decision-maker.
+
+---
+
+## Stage 5 of 5 — D: Deliver, operate and learn
+
+**Purpose:** Transfer a separately authorized workflow into accountable operations, maintain it, and capture reusable learning without broadening the approved scope.
+
+### Entry inputs
+
+- Stage 4 decision supporting transition.
+- Required approvals for operational use, data, access, and scope.
+- A receiving owner and confirmed technical, support, monitoring, and escalation contacts.
+- Known limits, test coverage, safeguards, and recovery needs.
+
+### Work steps
+
+1. Review readiness: accountable workflow owner, supported users, human checks, data/access approvals, technical reliability, support coverage, monitoring, incident response, rollback, and open risks.
+2. Define day-2 operations: what to monitor, who reviews it, how changes are controlled, how access is reviewed, how guidance is maintained, and when to pause or retire use. Agree cadence and thresholds; do not invent them.
+3. Write the runbook for normal operation, exceptions, correction, escalation, outage, evidence capture, recovery, and rollback. Link to authoritative organizational procedures.
+4. Record the operational handoff: trigger, recipient, transferred artifacts, next action, owner acceptance, decision authority, limitations, support route, and unresolved items.
+5. Plan expansion as a new bounded decision with its own evidence gate, affected people/work, dependencies, safeguards, approvals, stop conditions, and baseline.
+6. Distill reusable patterns only when permitted. Record provenance, version, reuse limits, and maintenance owner; exclude unapproved or engagement-specific data.
+7. Route new incidents, evidence, and material changes back to the stage that owns the decision. Changes in workflow, data, model, or user group may require returning to I, E, or L.
+
+### Artifacts created or updated
+
+- `production-readiness-review` — evidence, controls, approvals, and readiness gaps.
+- `day-2-operations-plan` — owner, monitoring, support, change, maintenance, and retirement.
+- `runbook` — normal operation, exception, incident, escalation, and recovery procedures.
+- `handoff-record` — transfer, acceptance, scope, authority, and outstanding conditions.
+- `expansion-roadmap` — proposed next scopes and their evidence/approval gates.
+- `asset-distillation-log` — permitted reusable patterns and provenance.
+
+### Exit check: G4 — Operational acceptance
+
+The receiving owner explicitly accepts responsibility, support and escalation routes, monitoring, human checks, maintenance, and remaining conditions. If ownership or required approval is absent, do not transition.
+
+### Handoff: D → operations / F
+
+- **Trigger:** G4 is accepted, or new scope/evidence changes the mission.
+- **Sender:** Outgoing initiative/workflow team.
+- **Recipient:** Accepted operating owner; for new opportunity, the Stage 1 business/workflow owners.
+- **Inputs:** Accepted runbook, operations plan, handoff record, evidence limits, and expansion conditions.
+- **Next action:** Operate within approved scope, or open a new Stage 1 framing decision.
+- **Authority:** Operational acceptance and any expansion decision remain with named human owners.
+
+---
+
+## Roles: inputs, outputs, and decision boundaries
+
+Roles are functions, not job titles. One person may fill several roles; every decision still needs one accountable owner. Confirm actual authority with the organization.
+
+| Role | Inputs received | Outputs/contribution | Typical stage involvement |
 |---|---|---|---|
-| Executive sponsor | Business priority, value/evidence summary, cross-functional blockers, resource and approval requests | Direction, sponsorship, resource/barrier decisions, approvals reserved to the sponsor | F, L, D |
-| AI initiative lead | Strategy context, stakeholder map, evidence, status, open decisions and handoffs | Coordinates work, prepares decision briefs, tracks evidence and escalations; does not substitute for accountable owners | All |
-| Functional/department leader | Workflow impact, capacity, quality/risk evidence, proposed scope and operating burden | Functional outcome and capacity decisions; approval for workflow introduction/scale where authority is confirmed | F, L, D |
-| Workflow owner | User walkthroughs, workflow/baseline evidence, design, exceptions, proposed changes | Process standards, acceptance/revision recommendation, operational ownership and monitoring | All |
-| Technical administrator | Requested access/configuration, data/system boundary, approved solution requirements | Access/configuration actions within delegated authority; permission and change records | I, E, L, D |
-| Enablement partner | Audience/stage, target behavior, observed barrier, workflow guidance and human checks | Practice materials, coaching, feedback loop, adoption support | F, L, D |
-| Technical partner | Workflow and data terrain, requirements, architecture constraints, eval cases, incident signals | Technical design/reliability input, implementation support, diagnostics, maintenance plan | I, E, L, D |
-| Governance partner | Use case, data, risk/control map, proposed workflow, evidence and intended change | Specialist interpretation and required review/approval within their remit; escalation advice | F, I, E, L, D |
-| Intended users | Real work examples, scope, instructions, support path, AI output and review expectations | Workflow evidence, feedback, review/approval of their work where assigned, exceptions and usability signals | I, E, L, D |
+| Executive sponsor | Priority, evidence-based value story, blockers, resource/approval request | Direction, sponsorship, resources/barrier decisions, approvals in their remit | F, L, D |
+| AI initiative lead | Strategy context, owners, evidence, decisions, blockers | Coordinates stages, tracks evidence, prepares handoffs and sponsor brief; does not approve for others | All |
+| Functional/department leader | Workflow impact, capacity, quality/risk evidence, scope proposal | Functional outcome/capacity decisions; approval for introduction or expansion when authority is confirmed | F, L, D |
+| Workflow owner | Operator walkthrough, baseline, exceptions, design and test results | Process standards, workflow acceptance/revision, operational monitoring and ownership | All |
+| Technical administrator | Approved access/configuration request, system/data boundary | Access/configuration within delegated authority and change record | I, E, L, D |
+| Enablement partner | Audience/adoption stage, target behavior, evidenced barrier, safeguards | Practice, guidance, coaching, feedback and adoption support | F, L, D |
+| Technical partner | Workflow/data map, requirements, constraints, evaluation/incident evidence | Technical design/reliability input, implementation and support plan | I, E, L, D |
+| Governance partner | Use case, data, risks/controls, workflow and evidence | Specialist interpretation, required review/approval in remit, escalation advice | F, I, E, L, D |
+| Intended users | Work scope, instructions, examples, expected human checks, support route | Workflow evidence, review of own work when assigned, exceptions and usability signals | I, E, L, D |
 
-### Decision and handoff contract
+### Handoff fields
 
-For each recurring decision, record **accountable owner**, **input roles**, **approval authority**, **scope of authority**, **escalation route**, and **evidence required**. If the authority is unknown, mark it Unresolved.
+Every handoff records: **trigger**, **inputs and evidence limits**, **sender**, **recipient**, **next action**, **decision authority/approval**, **timing if agreed**, and **closure evidence**. If an owner or authority is not known, mark it Unresolved rather than infer it.
 
-Every handoff must contain:
+For escalation, start with authoritative organization guidance, then route security, privacy, access, policy, data ownership, technical reliability, workflow scaling, or sponsorship issues to the actual accountable specialist. See the [governance guide](governance.md).
 
-| Field | Required detail |
+## Ceremonies stay separate from stage definitions
+
+A ceremony is a decision/learning checkpoint, not a fixed-calendar meeting. Use the [ceremonies guide](../ceremonies.md) for agendas and records. The usual checkpoints are:
+
+1. Mission framing (Stage 1).
+2. Reality capture and evidence review (Stage 2).
+3. Intervention design and readiness review (Stage 3).
+4. Build/evaluation review and adoption check-in (Stage 4).
+5. Pilot readout and transition decision (Stages 4–5).
+6. Production readiness, operational handoff, and learning debrief (Stage 5).
+
+## Worked case: routine policyholder correspondence
+
+The following is an illustrative fictional case. Its measurements are example-specific and must not be generalized.
+
+| Stage | What the work records |
 |---|---|
-| Trigger | Event or condition that starts the transfer |
-| Inputs | Evidence, request, context, prior decision, and limitations |
-| Sender | Role that prepared the handoff |
-| Recipient | Named role/person responsible for taking it forward |
-| Next action | Specific action or decision expected |
-| Decision authority | Who decides, who advises, who must approve |
-| Due point | Timing/event only when agreed; otherwise Unresolved |
-| Closure | What confirms receipt, decision, or completion |
+| **1 — F** | Prioritize routine correspondence after an approved claim decision. Intended outcome: send updates sooner while handlers verify each detail and approve every letter. |
+| **2 — I** | Map gather information → draft → review → approve/refer → send. Record the stated 2.4-business-day median baseline and the friction of switching/copying between systems. |
+| **3 — E** | AI may prepare a draft from approved sources and flag gaps; handler verifies details, checks wording/tone, and decides to approve or refer. |
+| **4 — L** | Evidence: 26/40 handlers used the workflow more than once; reviewed drafts needed fewer wording revisions. The 18-to-11-minute statistic is described inconsistently across supplied materials (sampled median drafting time versus mean/selection time), so reconcile its definition and method. Current evidence supports Work Change, not proven business impact on sending time. Continue is the selected next step only within the bounded pilot; authority and exact scope remain unresolved. |
+| **5 — D** | No formal production/expansion approval, dates, named owners, or routine-use authority are recorded. Transition remains blocked until those decisions and operational ownership are confirmed. |
 
-A simple stage-level handoff pattern:
+The most useful next evidence is whether correspondence is sent sooner than the 2.4-business-day baseline, while preserving handler verification and approval.
 
-```mermaid
-sequenceDiagram
-    participant U as Intended users
-    participant W as Workflow owner
-    participant L as Initiative lead
-    participant S as Sponsor or decision owner
-    U->>W: Work examples, exceptions, review signals
-    W->>L: Validated workflow evidence and recommendation
-    L->>S: Decision brief, uncertainty, approval/resource ask
-    S-->>L: Decision or request for more evidence
-    L-->>W: Decision, conditions, and next action
-```
+## Related guides
 
-This is a generic pattern. Replace roles with confirmed people and retain the actual authority boundary.
+- [Stage and artifact contracts](../../../contracts/stages.json)
+- [Artifact template catalog](../../../templates/en/index.md)
+- [Artifact flow: inputs and outputs](../artifact-flow.md)
+- [Ownership, governance, and handoffs](governance.md)
+- [Adoption and operating rhythm](adoption.md)
+- [Workflow design, testing, and delivery](workflow-delivery.md)
+- [Ceremonies](../ceremonies.md)
+- [F.I.E.L.D. method overview](../method.md)
 
-## Ceremonies and records
-
-Ceremonies are decision/learning moments, not mandatory meetings at fixed intervals. Combine them for a small engagement. For each, record attendees by role, inputs reviewed, evidence and limitations, decisions, unresolved items, owner, and next action.
-
-| Ceremony | Preparation | Questions to resolve | Record and handoff |
-|---|---|---|---|
-| Mission framing | Priority, candidate opportunities, initial roles | Which work and outcome matter? Who owns the decision? What evidence could change the priority? | Mission Brief, opportunity choice, decision map, evidence question |
-| Reality capture | Workflow scope, sample cases, operator availability | What actually happens, including exceptions and judgment? What is fact vs explanation? | Operational Reality Map, evidence gaps, baseline work |
-| Scope/evidence review | Current-state map, baseline, systems/data | Is the work understood enough to design? Which assumptions could change the decision? | G1 outcome, owner validation needed, next evidence |
-| Intervention design review | Outcome signals, AI-human boundary, risks, ADR, eval cases | What can AI do, what must a human do, who approves, how can failure be detected/reversed? | Design decision, safeguards, G2 gaps/conditions |
-| Build/eval review | Versioned loop and case results | What passed/failed? Were human checks followed? What claims does this evidence support? | Evaluation Results, revisions, stop/retest conditions |
-| Pilot readout | Baseline, usage/work-change evidence, operator signals | Revise, Pause, Stop, Continue, or request Expand approval? What remains uncertain? | Pilot Decision, approval needed, next measurement |
-| Adoption check-in | Adoption stage, barrier evidence, 30/60/90 plan | Is support matched to the observed barrier and stage? | Updated support action, evidence, owner, next checkpoint |
-| Production readiness/handoff | Readiness review, operations plan, runbook | Is the receiving owner ready and authorized to accept? Are support/rollback routes real? | Handoff acceptance or blockers; transition does not proceed without required approval |
-| Learning debrief | Reusable lessons and provenance | What can be reused safely? What must remain engagement-specific? | Asset Distillation Log, maintenance owner, reuse limits |
-
-## Worked example: routine policyholder correspondence
-
-This fictional example illustrates how to keep evidence, authority, and gaps separate.
-
-- **Intended outcome:** routine correspondence is sent sooner after an approved claim decision while handlers continue to verify every detail and approve every letter.
-- **Baseline:** median time from decision approval to sending is recorded as 2.4 business days.
-- **Pilot signals:** 26 of 40 handlers used the drafting workflow more than once; reviewed drafts needed fewer wording revisions.
-- **Time measure requiring reconciliation:** supplied materials describe the 18-to-11-minute drafting-time result using differing terms (sampled median drafting time versus mean/selection time). Preserve the numeric observation, but reconcile the exact metric, statistic, and method before publishing a stronger claim.
-- **Evidence level:** Work Change is the strongest supported level in the supplied summary. The evidence does not establish earlier sending versus the 2.4-day baseline, nor does it prove every letter retained the required human verification and approval.
-- **Next step selected for this example:** Continue within the current bounded pilot. Formal pilot limits, organizational continuation approval, named owners, dates, and authority for routine use or expansion remain unresolved.
-- **Adoption:** 26 handlers repeated use, but embedding into normal work is not demonstrated. The primary barrier is undetermined. A proposed support action is to collect feedback from repeat users and those not known to have repeated use, without presuming why.
-- **Decision discipline:** the pilot signal does not authorize expansion. Measure sending time and preserve human review, then make a separate decision through the authorized owner.
-
-## Artifact index by stage
-
-| Stage | Required working records |
-|---|---|
-| F | Mission Brief; Stakeholder and Decision Map; Opportunity Portfolio; Value Hypothesis |
-| I | Operational Reality Map; Workflow Baseline; Evidence Ledger; System and Data Terrain |
-| E | System Problem Frame; AI–Human Boundary; State, Action and Evidence Model; Governance and Risk Overlay; Architecture Decision Record; Eval Pack; POC Acceptance Contract |
-| L | Minimum Viable Loop; Case Replay Pack; Evaluation Results; Operator Signal Log; Adoption Plan; Pilot Decision |
-| D | Production Readiness Review; Day-2 Operations Plan; Runbook; Operational Handoff Record; Expansion Roadmap; Asset Distillation Log |
-
-Use the [artifact template catalog](../../../templates/en/index.md) to create records. Use the [artifact flow](../artifact-flow.md) for the shorter stage-input/output map, [governance guide](governance.md) for escalation detail, [adoption guide](adoption.md) for support planning, and [workflow delivery guide](workflow-delivery.md) for design and evaluation detail.
-
-[Spanish playbook](../../es/guides/playbook-fin-a-fin.md) · [F.I.E.L.D. method](../method.md)
+[Spanish version](../../es/guides/playbook-fin-a-fin.md)
