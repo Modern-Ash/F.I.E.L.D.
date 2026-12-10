@@ -94,7 +94,7 @@ The local command supports:
 
 Run `scripts/session-demo.sh` for a synthetic initialize → handoff → resume walkthrough. Run `field validate` for deterministic repository checks. These commands use local files; they do not call model APIs or decide approvals.
 
-The runtime registry currently generates instruction-file or project-rule entrypoints. Those generated files are integration targets, not native skill/agent packaging or compatibility certification. Each runtime remains marked for manual smoke testing. Native adapters should be added only against verified runtime formats and must point to the same F.I.E.L.D. method and project records.
+The runtime registry generates an instruction-file or project-rule entrypoint plus, where the vendor documents it, a native `field` skill and a `field-evaluator` agent. Native formats were checked against official documentation (see the [installation guide](installation.md#runtime-integration-modes)); Cursor stays instruction-only until its documentation is verified. Every native file points to the same `.field/` method and records. Generated files are not compatibility certification: each runtime remains marked for manual smoke testing.
 
 ## Failure, pause, stop, and rollback boundaries
 

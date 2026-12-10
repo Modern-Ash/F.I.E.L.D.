@@ -36,7 +36,7 @@ The design must avoid coupling F.I.E.L.D. to a model provider, chat history, or 
 
 - The session record uses `.field/session.json` schema `0.1`; this is implemented but not yet a reviewed compatibility contract.
 - The checkout installer writes a symlink under `~/.local/bin` by default and leaves the checkout and generated workspaces intact on uninstall.
-- Native runtime entrypoints are currently generated as instruction files or project rules; their behavior must be smoke-tested before compatibility is claimed.
+- Runtime entrypoints are generated as instruction files or project rules, plus native skill/agent files where the vendor documents them; their behavior must be smoke-tested before compatibility is claimed.
 - Validation and evaluation remain separate: deterministic checks find structural gaps; optional evaluation provides evidence-linked suggestions; humans decide.
 - The CLI uses local files and Python standard-library operations; it does not call model APIs or store credentials.
 

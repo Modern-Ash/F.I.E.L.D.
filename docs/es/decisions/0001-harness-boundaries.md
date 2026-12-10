@@ -36,7 +36,7 @@ El diseño debe evitar acoplar F.I.E.L.D. a un proveedor de modelos, al historia
 
 - El registro de sesión usa `.field/session.json` con esquema `0.1`; está implementado, pero aún no es un contrato de compatibilidad revisado.
 - El instalador del checkout crea un enlace simbólico en `~/.local/bin` por defecto y al desinstalar conserva el checkout y los workspaces generados.
-- Las entradas de runtime nativas se generan como archivos de instrucciones o reglas de proyecto; su comportamiento debe probarse antes de afirmar compatibilidad.
+- Las entradas de runtime se generan como archivos de instrucciones o reglas de proyecto, más archivos nativos de skill/agente donde el proveedor los documenta; su comportamiento debe probarse antes de afirmar compatibilidad.
 - Validación y evaluación permanecen separadas: los chequeos determinísticos detectan brechas estructurales; la evaluación opcional ofrece sugerencias con evidencia; las personas deciden.
 - La CLI opera con archivos locales y la biblioteca estándar de Python; no llama APIs de modelos ni almacena credenciales.
 

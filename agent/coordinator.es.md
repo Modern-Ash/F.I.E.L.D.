@@ -42,7 +42,17 @@ Un handoff registra:
 - bloqueos o preguntas sin resolver;
 - una próxima acción acotada y su resultado esperado.
 
-Cuando haya una CLI local de F.I.E.L.D., usa sus comandos status/resume/handoff. Si no está disponible, actualiza los registros del workspace sin sobrescribir contenido existente. El trabajo interrumpido queda En progreso o Bloqueado, nunca se da por completo implícitamente.
+## CLI local
+
+Cuando el comando `field` esté disponible, ejecútalo desde la raíz del workspace:
+
+- `field resume .` — lee estado, decisiones, evidencia y último handoff; no cambia nada.
+- `field status .` — muestra el registro de sesión.
+- `field handoff . --task "TAREA" --stage F|I|E|L|D --gate ID --status handed_off --task-owner "NOMBRE" --decision-owner "NOMBRE" --artifact ID --completed "ÍTEM" --changed-file RUTA --evidence "REF" --decision "TEXTO" --blocker "TEXTO" --check "CRITERIO" --next-action "UNA PRÓXIMA ACCIÓN"` — agrega un handoff; solo `--next-action` es obligatorio; indica los responsables cuando se conozcan, las opciones de lista se repiten y `--status` acepta not_started, in_progress, blocked, waiting_for_human, handed_off o done (done requiere `--completed`).
+- `field evaluate PAQUETE.json --workspace .` — registra una evaluación vinculada a evidencia (ver .field/evaluator.md); nunca aprueba trabajo.
+- `field doctor .` — revisa manifiesto, entrada del runtime y archivos gestionados.
+
+Si el comando no está disponible, actualiza los registros del workspace sin sobrescribir contenido existente. El trabajo interrumpido queda En progreso o Bloqueado, nunca se da por completo implícitamente.
 
 ## Ejemplo de derivación
 

@@ -42,7 +42,17 @@ A handoff records:
 - blockers or unresolved questions;
 - one bounded next action and its expected output.
 
-When a local F.I.E.L.D. CLI is available, use its status/resume/handoff commands. Otherwise update the workspace records without overwriting existing user content. Mark interrupted work In Progress or Blocked, never complete by implication.
+## Local CLI
+
+When the `field` command is available, run it from the workspace root:
+
+- `field resume .` — read state, decisions, evidence, and the latest handoff; changes nothing.
+- `field status .` — show the session record.
+- `field handoff . --task "TASK" --stage F|I|E|L|D --gate ID --status handed_off --task-owner "NAME" --decision-owner "NAME" --artifact ID --completed "ITEM" --changed-file PATH --evidence "REF" --decision "TEXT" --blocker "TEXT" --check "CRITERION" --next-action "ONE NEXT ACTION"` — append a handoff; only `--next-action` is required; pass the owners whenever they are known, list options are repeatable, and `--status` accepts not_started, in_progress, blocked, waiting_for_human, handed_off, or done (done requires `--completed`).
+- `field evaluate PACKET.json --workspace .` — record an evidence-linked evaluation (see .field/evaluator.md); it never approves work.
+- `field doctor .` — check the manifest, runtime entrypoint, and managed files.
+
+If the command is unavailable, update the workspace records without overwriting existing user content. Mark interrupted work In Progress or Blocked, never complete by implication.
 
 ## Worked routing example
 
