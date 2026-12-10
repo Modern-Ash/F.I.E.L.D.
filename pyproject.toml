@@ -19,6 +19,8 @@ field = "starter.field:main"
 packages = ["starter"]
 
 [tool.hatch.build.targets.wheel.force-include]
+"starter/agents.json" = "starter/agents.json"
+"starter/version.json" = "starter/version.json"
 "agent" = "starter/core_pack/agent"
 "templates" = "starter/core_pack/templates"
 "contracts" = "starter/core_pack/contracts"
