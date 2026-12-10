@@ -30,6 +30,7 @@ PAIRED_DOCS = (
     ("docs/en/method.md", "docs/es/method.md"),
     ("docs/en/references.md", "docs/es/references.md"),
     ("docs/en/installation.md", "docs/es/instalacion.md"),
+    ("docs/en/runtime-smoke-record.md", "docs/es/runtime-smoke-record.md"),
     ("docs/en/evaluation.md", "docs/es/evaluacion.md"),
     ("agent/evaluator.en.md", "agent/evaluator.es.md"),
     ("templates/en/evaluation-record.md", "templates/es/evaluation-record.md"),
