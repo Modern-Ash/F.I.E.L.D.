@@ -94,7 +94,7 @@ La CLI local ofrece:
 
 Ejecuta `scripts/session-demo.sh` para el recorrido sintético inicializar → handoff → reanudar. Ejecuta `field validate` para controles determinísticos del repositorio. Estos comandos operan sobre archivos locales; no llaman a APIs de modelos ni deciden aprobaciones.
 
-El registro de runtimes genera una entrada mediante archivo de instrucciones o regla de proyecto y, donde el proveedor lo documenta, un skill nativo `field` y un agente `field-evaluator`. Los formatos nativos se verificaron contra la documentación oficial (ver la [guía de instalación](instalacion.md#modos-de-integración-por-runtime)); Cursor queda solo con instrucciones hasta verificar su documentación. Todo archivo nativo apunta al mismo método y registros de `.field/`. Los archivos generados no certifican compatibilidad: cada runtime sigue marcado para prueba manual.
+El registro de runtimes genera una entrada mediante archivo de instrucciones o regla de proyecto y, donde el proveedor lo documenta, un skill nativo `field` y un agente `field-evaluator`. Los formatos nativos se verificaron contra la documentación oficial (ver la [guía de instalación](instalacion.md#modos-de-integración-por-runtime)); Cursor queda solo con instrucciones hasta verificar su documentación. Todo archivo nativo apunta al mismo método y registros de `.field/`. Los archivos generados no certifican compatibilidad: un runtime pasa de `manual_smoke_required` a `smoke_reviewed` solo cuando una persona revisa una prueba registrada, y la afirmación cubre solo las versiones de ese registro.
 
 ## Límites para fallas, pausa, detención y reversión
 

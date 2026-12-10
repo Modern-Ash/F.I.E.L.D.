@@ -27,6 +27,8 @@ class WorkspaceGenerationTest(unittest.TestCase):
                         text = (target / item["path"]).read_text(encoding="utf-8")
                         self.assertTrue(text.startswith("---\n"), item["path"])
                         self.assertIn("description:", text)
+                        for key, value in item.get("frontmatter", {}).items():
+                            self.assertIn(f'{key}: "{value}"', text)
                     self.assertTrue((target / ".field/contracts/evaluation-criteria.json").is_file())
                     self.assertTrue((target / ".field/evaluator.md").is_file())
 

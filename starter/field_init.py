@@ -52,6 +52,7 @@ def runtime_summary(agent, language):
         }
         compatibility_labels = {
             "manual_smoke_required": "prueba manual pendiente",
+            "smoke_reviewed": "prueba manual revisada (ver registro de prueba)",
         }
     else:
         integration_labels = {
@@ -67,6 +68,7 @@ def runtime_summary(agent, language):
         }
         compatibility_labels = {
             "manual_smoke_required": "manual smoke pending",
+            "smoke_reviewed": "manual smoke reviewed (see the smoke-test record)",
         }
 
     integration_label = integration_labels.get(integration, integration)

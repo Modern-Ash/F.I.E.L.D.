@@ -11,7 +11,7 @@ Contributors can run `python3 starter/field.py init` from a source checkout. The
 
 The wizard asks for language (English default, Spanish available), agent runtime, engagement name, and destination. The runtime choices show the generated integration type, native capability assessment, and smoke-test status. It creates one runtime-specific instruction entrypoint, the runtime's documented native skill/agent files, FIELD.md, .field/ records, an initial session state using schema 0.1, a manifest, a localized coordinator and evaluator protocol, the contracts under .field/contracts/, and all artifact and ceremony templates under .field/templates/. It checks all output paths before writing and rolls back files created by a failed write.
 
-Instruction-file and native targets are listed in the [agent registry](agents.json). Native capability is `documented` where the format was checked against official vendor documentation (`unassessed` for Cursor); compatibility remains `manual_smoke_required` until a manual smoke result is recorded.
+Instruction-file and native targets are listed in the [agent registry](agents.json). Native capability is `documented` where the format was checked against official vendor documentation (`unassessed` for Cursor); compatibility remains `manual_smoke_required` until a manual smoke result is recorded and reviewed by a human, then becomes `smoke_reviewed` (Claude Code, Codex, OpenCode, and GitHub Copilot as of 2026-12-10).
 
 ## Manual runtime smoke procedure
 

@@ -48,7 +48,7 @@ Cuando el comando `field` esté disponible, ejecútalo desde la raíz del worksp
 
 - `field resume .` — lee estado, decisiones, evidencia y último handoff; no cambia nada.
 - `field status .` — muestra el registro de sesión.
-- `field handoff . --task "TAREA" --stage F|I|E|L|D --gate ID --status handed_off --task-owner "NOMBRE" --decision-owner "NOMBRE" --artifact ID --completed "ÍTEM" --changed-file RUTA --evidence "REF" --decision "TEXTO" --blocker "TEXTO" --check "CRITERIO" --next-action "UNA PRÓXIMA ACCIÓN"` — agrega un handoff; solo `--next-action` es obligatorio; indica los responsables cuando se conozcan, las opciones de lista se repiten y `--status` acepta not_started, in_progress, blocked, waiting_for_human, handed_off o done (done requiere `--completed`).
+- `field handoff . --task "TAREA" --stage F|I|E|L|D --gate ID --status handed_off --task-owner "NOMBRE" --decision-owner "NOMBRE" --artifact ID --completed "ÍTEM" --changed-file RUTA --evidence "REF" --decision "TEXTO" --blocker "TEXTO" --check "CRITERIO" --next-action "UNA PRÓXIMA ACCIÓN"` — agrega un handoff; solo `--next-action` es obligatorio; indica los responsables cuando se conozcan, las opciones de lista se repiten y `--status` acepta not_started, in_progress, blocked, waiting_for_human, handed_off o done (done requiere `--completed`). Usa `waiting_for_human` con `--decision-owner` cuando el próximo paso sea una decisión humana con responsable, como un gate; usa `handed_off` solo cuando otra sesión pueda continuar sin ella.
 - `field evaluate PAQUETE.json --workspace .` — registra una evaluación vinculada a evidencia (ver .field/evaluator.md); nunca aprueba trabajo.
 - `field doctor .` — revisa manifiesto, entrada del runtime y archivos gestionados.
 
