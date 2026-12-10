@@ -136,7 +136,7 @@ def run_doctor(workspace):
     print(f"{labels['locale']}: {display(locale)}")
     print(f"{labels['integration']}: {display(manifest.get('integration_type'))}")
     print(f"{labels['compatibility']}: {display(manifest.get('compatibility_status'))}")
-    print(f"{labels['native_capability']}: {display(manifest.get('native_capability_status', 'unassessed'))}")
+    print(f"{labels['native_capability']}: {display(manifest.get('native_capability_status', 'not_applicable' if manifest.get('runtime_id') == 'generic' else 'unassessed'))}")
 
     instruction = manifest.get("instruction_file")
     if not isinstance(instruction, str) or not instruction or Path(instruction).is_absolute() or ".." in Path(instruction).parts:
