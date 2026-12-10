@@ -22,6 +22,22 @@ field init .
 
 The initializer asks for the documentation language and agent runtime. It writes the stage guidance, artifact and ceremony templates, records, manifest, and the selected runtime's instruction entrypoint and native skill/agent files into the destination. It does not install skills for other runtimes. The generated skill uses the installed `field` command for local session operations.
 
+```mermaid
+flowchart TD
+    A["Install F.I.E.L.D. CLI on the computer"] --> B["Run field init for a workspace"]
+    B --> C["Choose language and agent runtime"]
+    C --> D["Generate F.I.E.L.D. records and selected runtime files"]
+    D --> E["Open that agent in the workspace"]
+```
+
+| Installed on the computer | Generated in the workspace |
+|---|---|
+| The `field` CLI and its local session commands | `FIELD.md`, `.field/` records, contracts, templates, and manifest |
+| Versioned F.I.E.L.D. initializer and asset bundle | One runtime-specific instruction entrypoint |
+| No model/provider credentials | Native F.I.E.L.D. skill and evaluator agent only where that runtime supports them |
+
+The runtime choice is a setup decision recorded in `.field/manifest.json`. It controls which adapter files `init` generates. The agent reads the workspace files; it does not install another runtime or change the model configured inside that runtime. Upgrading the computer-level CLI does not silently overwrite files in existing workspaces.
+
 The CLI requires Python 3.10 or newer. It does not request model credentials or call model APIs. Configure the model and provider in the selected runtime.
 
 ### Source checkout for contributors
