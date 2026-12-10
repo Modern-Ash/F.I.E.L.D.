@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
-REPO=HERE.parent
+ASSET_ROOT=HERE / "core_pack" if (HERE / "core_pack").is_dir() else HERE.parent
 STATUSES={"Draft","Evidence-backed","Proposed","Unresolved","Owner-validated","Approved"}
 LABELS={"id":("ID","Identificador"),"language":("Language","Idioma"),"status":("Status","Estado"),
 "owner":("Owner","Responsable"),"created_at":("Created at","Fecha de creación"),
@@ -33,7 +33,7 @@ def evaluate(packet_path,workspace,previous=None):
     packet=read_json(packet_path); root=Path(workspace).expanduser().resolve()
     if not isinstance(packet,dict):raise ValueError("Packet must be a JSON object / El paquete debe ser objeto JSON.")
     manifest=read_json(root/".field/manifest.json")
-    contracts=read_json(REPO/"contracts/artifacts.json"); stages=read_json(REPO/"contracts/stages.json")
+    contracts=read_json(ASSET_ROOT/"contracts/artifacts.json"); stages=read_json(REPO/"contracts/stages.json")
     registry=read_json(REPO/"contracts/evaluation-criteria.json")
     locale=packet.get("locale")
     if locale not in ("en","es") or locale!=manifest.get("locale"):raise ValueError("Packet locale must match workspace locale / El idioma debe coincidir con el workspace.")
