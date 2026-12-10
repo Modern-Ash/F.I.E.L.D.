@@ -1,6 +1,6 @@
 # F.I.E.L.D. harness architecture
 
-**Status: Proposed.** This document defines the intended cross-runtime lifecycle. It does not claim that the CLI, session store, or adapters are implemented yet. Stage and artifact contracts remain proposed until reviewed.
+**Status: Implemented local CLI and checkout installer; runtime-native integrations still require manual smoke checks.** The CLI provides `init`, `status`, `doctor`, `resume`, `handoff`, `evaluate`, and `validate`. Stage and artifact contracts remain proposals until explicitly reviewed.
 
 ## Design goals
 
@@ -21,7 +21,7 @@
 | Human owners | Supply context, validate work, accept operational responsibility, and make decisions within their authority | Automated completion inferred by the harness |
 | Optional planner/evaluator | Break down complex work or independently assess evidence against explicit criteria | Approval, owner acceptance, or a required multi-agent pattern |
 
-The workspace under `.field/` is the durable source of engagement state. The agent conversation is temporary working context. A runtime adapter points the agent to F.I.E.L.D. instructions and workspace records; it should remain thin and should not fork the method.
+The workspace under `.field/` is the durable source of engagement state. The agent conversation is temporary working context. A runtime entrypoint points the agent to F.I.E.L.D. instructions and workspace records; it should remain thin and should not fork the method.
 
 ## Lifecycle
 
@@ -50,7 +50,7 @@ flowchart TD
 
 ## State model
 
-Session progress is separate from artifact status. The following machine values are **proposed** and must not replace the artifact statuses in `contracts/artifacts.json`.
+Session progress is separate from artifact status. The local CLI currently reads and writes `.field/session.json` with schema version `0.1`. This implemented schema is an initial format, not a reviewed or stable compatibility promise.
 
 | Session state | Meaning |
 |---|---|
@@ -61,7 +61,7 @@ Session progress is separate from artifact status. The following machine values 
 | `handed_off` | A session ended with a durable handoff and a next action |
 | `done` | The bounded task met its stated checks; this does not mean the engagement or a human approval is complete |
 
-A session record should identify the engagement and runtime, active stage/gate, bounded task, expected artifact IDs, task owner or decision owner when known, verification criteria, state, changed files, evidence references, decisions, blockers, and one next action. Unknown owners remain explicitly unresolved. The canonical file format and schema are implementation decisions to be recorded before #9 is built.
+The session record carries engagement/runtime and locale, active stage/gate and task, owners when known, verification criteria, status, evidence and decisions, blockers, changed files, next action, and handoff history. Unknown owners remain explicitly unresolved.
 
 ## Handoff contract
 
@@ -74,24 +74,51 @@ Every session handoff records:
 - blockers or unresolved questions;
 - one next action, its expected output, and the decision owner when relevant.
 
-A handoff describes progress; it does not approve the work. Resume reads the record, reports its status, and continues only within the recorded authority.
+A handoff describes progress; it does not approve the work. Resume reads the record, reports its status, and continues only within the recorded authority. A `done` handoff must list completed work.
 
 ## Commands and rollout
 
-The dependency-free starter script `python3 starter/field.py` currently provides `init`, `status`, `resume`, and `handoff`. The packaged `field` command and `validate` operation remain planned for issue #11 and issue #5.
+Install the checkout-based `field` command with `./scripts/install.sh`; it registers a symlink and does not overwrite an existing command. `./scripts/uninstall.sh` removes only that symlink. See the [installation guide](installation.md) for the supported setup and runtime entrypoint registry.
 
-The current session record is `.field/session.json` with proposed schema version `0.1`; `.field/session-handoff.md` appends human-readable handoff entries. The CLI initializes without overwriting, reports status, summarizes the latest state, and records a handoff. These local operations do not call a model API or approve work. The schema may change before review.
+The local command supports:
 
-Keep runtime adapters and command operations provider-independent. Add update/remove and optional planner/evaluator support only after the core lifecycle and file ownership are defined.
+| Command | Purpose |
+|---|---|
+| `field init` | Select locale/runtime and create a workspace without overwriting user files |
+| `field status PATH` | Show durable session state |
+| `field doctor PATH` | Check manifest, selected entrypoint, and managed files |
+| `field resume PATH` | Read project context, decisions, evidence, and latest handoff; make no state change |
+| `field handoff PATH ...` | Append a handoff and update session state |
+| `field evaluate PACKET.json --workspace PATH` | Record evidence-linked evaluation findings without approving work |
+| `field validate` | Check repository contracts, bilingual documents, links, and runtime registry |
+
+Run `scripts/session-demo.sh` for a synthetic initialize → handoff → resume walkthrough. Run `field validate` for deterministic repository checks. These commands use local files; they do not call model APIs or decide approvals.
+
+The runtime registry currently generates instruction-file or project-rule entrypoints. Those generated files are integration targets, not native skill/agent packaging or compatibility certification. Each runtime remains marked for manual smoke testing. Native adapters should be added only against verified runtime formats and must point to the same F.I.E.L.D. method and project records.
+
+## Failure, pause, stop, and rollback boundaries
+
+- **Pause** when essential context, evidence, access, or a required human decision is missing. Record the blocker and the condition needed to resume.
+- **Stop** when an accountable owner rejects the work, a required safeguard cannot be met, or the authorized scope no longer applies. Preserve the record and do not present incomplete work as successful.
+- **Revise** when evidence identifies a fixable gap; capture the finding, affected artifact, and verification needed for another review.
+- **Rollback** is a human-owned operational decision. If a workflow change has been introduced, the accountable workflow/technical owner decides whether to restore the prior approved process and verifies the result. F.I.E.L.D. records the decision and evidence; the local CLI does not deploy, revert, or overwrite project files automatically.
+- Preserve prior records and identify changed files so an owner can choose a safe recovery path. Do not delete user work to simulate rollback.
+
+These are harness boundaries, not an automated rollback capability or organizational policy. Confirm the accountable owner and recovery procedure for each engagement before relying on them.
 
 ## Related contracts and implementation issues
 
 - [Stages and gates](../../contracts/stages.json)
 - [Artifact contract](../../contracts/artifacts.json)
 - [Starter and agent selection](../../starter/README.md)
+- [Installation guide](installation.md)
+- [Evidence-based evaluation](evaluation.md)
+- [Repository validation](validation.md)
+- [Coordinator protocol](../../agent/coordinator.en.md)
 - [Issue #5 — deterministic validation](https://github.com/Modern-Ash/field/issues/5)
 - [Issue #6 — engagement workspace generation](https://github.com/Modern-Ash/field/issues/6)
 - [Issue #7 — coordinator behavior](https://github.com/Modern-Ash/field/issues/7)
 - [Issue #9 — durable session lifecycle](https://github.com/Modern-Ash/field/issues/9)
+- [Issue #10 — harness architecture](https://github.com/Modern-Ash/field/issues/10)
 - [Issue #11 — installer and native runtime integration](https://github.com/Modern-Ash/field/issues/11)
 - [Spanish version](../es/harness.md)

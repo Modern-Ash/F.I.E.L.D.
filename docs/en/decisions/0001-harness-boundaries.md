@@ -11,19 +11,19 @@
 
 ## Context
 
-F.I.E.L.D. must work through a user-selected agent runtime and continue across fresh sessions. The current starter creates a few Markdown records and a runtime instruction file, but the repository does not yet define a common session schema or a complete install lifecycle.
+F.I.E.L.D. must work through a user-selected agent runtime and continue across fresh sessions. The starter now includes a local session CLI and a checkout-based installer; native runtime integrations still need manual smoke checks.
 
-The design must avoid coupling F.I.E.L.D. to a model provider, chat history, or implied human approvals. It should support an incremental CLI and thin native runtime integrations.
+The design must avoid coupling F.I.E.L.D. to a model provider, chat history, or implied human approvals. It should support an incremental CLI and thin runtime integrations.
 
 ## Decision
 
 1. Treat engagement files under `.field/` plus the root `FIELD.md` as the durable project source of truth. Chat history is not required for resume.
-2. Keep F.I.E.L.D. method content and contracts provider-independent. A runtime adapter only points the selected agent to the canonical instructions and project records.
-3. Let local F.I.E.L.D. scripts own file-oriented lifecycle operations. The starter currently implements init, status, resume, and handoff in starter/field.py; packaged installation and validation remain planned.
+2. Keep F.I.E.L.D. method content and contracts provider-independent. A runtime entrypoint only points the selected agent to the canonical instructions and project records.
+3. Let local F.I.E.L.D. scripts own file-oriented lifecycle operations. The CLI implements init, status, doctor, resume, handoff, evaluate, and validate; the checkout installer registers a `field` symlink.
 4. Keep model and provider configuration inside the selected runtime. F.I.E.L.D. makes no model API calls by default and stores no provider credentials.
 5. Allow one active bounded task by default. Optional planner/evaluator roles require a recorded reason such as task risk, complexity, or demonstrated quality benefit.
 6. Keep machine session state distinct from artifact review/approval statuses. Only a named human owner can confirm an approval or operational acceptance.
-7. Preserve user files: inspect all target paths before writing and report conflicts without partial or silent overwrites.
+7. Preserve user files: inspect target paths before writing and report conflicts rather than silently overwriting user content.
 
 ## Alternatives considered
 
@@ -34,18 +34,16 @@ The design must avoid coupling F.I.E.L.D. to a model provider, chat history, or 
 
 ## Consequences
 
-- The session file format and schema must be specified before implementing issue #9.
-- The installer must own its file manifest and distinguish created files from pre-existing user files before offering update or removal.
-- Native adapters can be added independently while pointing to the same F.I.E.L.D. method and state.
+- The session record uses `.field/session.json` schema `0.1`; this is implemented but not yet a reviewed compatibility contract.
+- The checkout installer writes a symlink under `~/.local/bin` by default and leaves the checkout and generated workspaces intact on uninstall.
+- Native runtime entrypoints are currently generated as instruction files or project rules; their behavior must be smoke-tested before compatibility is claimed.
 - Validation and evaluation remain separate: deterministic checks find structural gaps; optional evaluation provides evidence-linked suggestions; humans decide.
-- The CLI should start with local operations and remain dependency-light where practical.
+- The CLI uses local files and Python standard-library operations; it does not call model APIs or store credentials.
 
 ## Open questions
 
-- What exact session record format and versioning policy should issue #9 use?
-- Should `field init` be packaged as an installable Python command, a standalone script, or both?
-- Which native runtime integrations will be smoke-verified for the first release?
-- Which person or project role will review and approve the proposed contracts?
-- What update/uninstall behavior is safe once users edit generated files?
+- Which native runtime formats should receive first-party skill/agent packaging, and how will each be smoke-tested?
+- Which person or project role will review and approve the proposed stage and artifact contracts?
+- What compatibility/versioning policy should follow the initial session schema `0.1`?
 
 No answer above is an approval or compatibility claim. Resolve these questions in implementation issues and update this ADR when reviewed.

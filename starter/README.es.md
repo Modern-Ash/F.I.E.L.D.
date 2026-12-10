@@ -43,3 +43,6 @@ Validación: [Validación del repositorio](../docs/es/validacion.md).
 
 
 Instrucciones del evaluador: [español](../agent/evaluator.es.md) · [guía](../docs/es/evaluacion.md).
+
+
+Resume lee FIELD.md, el manifiesto, el estado de sesión, decisiones, evidencia y el último handoff antes de mostrar la siguiente acción registrada. Ejecuta el recorrido sintético init → handoff → resume con [session-demo.sh](../scripts/session-demo.sh). Un handoff `done` debe enumerar trabajo completado y no aprueba el engagement.
