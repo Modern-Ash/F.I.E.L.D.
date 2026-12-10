@@ -24,8 +24,6 @@ The initializer asks for the documentation language and agent runtime. It writes
 
 The CLI requires Python 3.10 or newer. It does not request model credentials or call model APIs. Configure the model and provider in the selected runtime.
 
-For a disposable one-time run, uv also supports `uvx --from "git+https://github.com/Modern-Ash/F.I.E.L.D..git" field init <workspace-path>`. The persistent `uv tool install` route is recommended when you want generated skills to call `field resume`, `field handoff`, and other local commands in later sessions.
-
 ### Source checkout for contributors
 
 The repository script `./scripts/install.sh` registers a symlink to the checkout and is intended for local development. The command follows that checkout as it changes. For an independent product installation, use `uv tool install` above.
