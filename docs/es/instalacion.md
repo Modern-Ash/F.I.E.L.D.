@@ -22,6 +22,22 @@ field init .
 
 El inicializador pregunta el idioma de la documentación y el runtime del agente. Escribe en el destino la guía de etapas, plantillas de artefactos y ceremonias, registros, manifiesto y la entrada de instrucciones y archivos nativos de skill/agente del runtime elegido. No instala skills para otros runtimes. La skill generada usa el comando `field` instalado para las operaciones locales de sesión.
 
+```mermaid
+flowchart TD
+    A["Instalar la CLI F.I.E.L.D. en la computadora"] --> B["Ejecutar field init para un workspace"]
+    B --> C["Elegir idioma y runtime del agente"]
+    C --> D["Generar registros F.I.E.L.D. y archivos del runtime elegido"]
+    D --> E["Abrir ese agente desde el workspace"]
+```
+
+| Instalado en la computadora | Generado en el workspace |
+|---|---|
+| La CLI `field` y sus comandos locales de sesión | Registros `FIELD.md`, `.field/`, contratos, plantillas y manifiesto |
+| Inicializador F.I.E.L.D. versionado y paquete de recursos | Una entrada de instrucciones específica del runtime |
+| Sin credenciales del modelo/proveedor | Skill nativa F.I.E.L.D. y agente evaluador solo cuando el runtime los soporta |
+
+La elección del runtime se registra en `.field/manifest.json` y controla qué archivos de integración genera `init`. El agente lee los archivos del workspace; no instala otro runtime ni cambia el modelo configurado allí. Actualizar la CLI en la computadora no sobrescribe silenciosamente archivos de workspaces existentes.
+
 La CLI requiere Python 3.10 o superior. No solicita credenciales del modelo ni llama APIs de modelos. Configurá el modelo y proveedor dentro del runtime elegido.
 
 ### Checkout para colaboradores
