@@ -412,7 +412,10 @@ def main():
         elif args.command == "doctor":
             raise SystemExit(run_doctor(args.workspace))
         elif args.command == "evaluate":
-            import field_evaluate
+            if __package__:
+                from . import field_evaluate
+            else:
+                import field_evaluate
             params = [args.packet, "--workspace", args.workspace]
             if args.previous:
                 params.extend(["--previous", args.previous])
@@ -423,7 +426,10 @@ def main():
         elif args.command == "handoff":
             run_handoff(args)
         elif args.command == "validate":
-            import field_validate
+            if __package__:
+                from . import field_validate
+            else:
+                import field_validate
             raise SystemExit(field_validate.main([args.root] if args.root else []))
     except (OSError, ValueError) as exc:
         print(f"F.I.E.L.D.: {exc}", file=sys.stderr)

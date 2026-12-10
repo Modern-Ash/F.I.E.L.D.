@@ -28,25 +28,24 @@ Este es el recorrido predeterminado, no una cascada obligatoria. Se puede volver
 
 ## Probar F.I.E.L.D.
 
-Desde un clon de este repositorio:
+Instalá la CLI una vez en tu computadora con uv:
 
 ```sh
-./scripts/install.sh
-field init
+uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git"
+field --help
 ```
 
-Elegí el idioma de documentación y el runtime del agente en las preguntas. Después ingresá al workspace cuya ruta muestra field init:
+Inicializá el workspace donde vas a trabajar:
 
 ```sh
-cd <ruta-del-workspace>
-field doctor .
-field resume .
+field init <ruta-del-workspace>
 ```
 
-Abrí el agente elegido desde ese workspace. Sus instrucciones o skill de F.I.E.L.D. lo dirigen al coordinador y a los registros de .field. Empezá con una tarea acotada y contexto suministrado; el agente debería preguntar por las brechas esenciales, redactar el artefacto pertinente y preparar un handoff para revisar.
+El asistente pregunta el idioma de la documentación y el runtime del agente. Después escribe allí el workflow, las plantillas, los registros y solo las instrucciones y skills nativas del runtime elegido. Para inicializar el directorio actual, ejecutá `field init .`.
+
+Abrí el agente elegido desde el workspace generado. Su skill o instrucciones de F.I.E.L.D. lo dirigen al coordinador y a los registros .field. Empezá con una tarea acotada y contexto suministrado; el agente debería preguntar por las brechas esenciales, redactar el artefacto pertinente y preparar un handoff para revisar.
 
 Para la configuración, detalles de cada runtime y procedimiento de smoke test, consulta la [guía del starter](starter/README.es.md), la [guía de instalación](docs/es/instalacion.md) y el [registro de pruebas manuales](docs/es/runtime-smoke-record.md).
-
 ## Qué hace el harness
 
 - Crea un workspace localizado con instrucciones, plantillas, contratos, manifiesto y registros de sesión.

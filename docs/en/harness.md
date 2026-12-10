@@ -1,6 +1,6 @@
 # F.I.E.L.D. harness architecture
 
-**Status: Implemented local CLI and checkout installer; runtime-native integrations still require manual smoke checks.** The CLI provides `init`, `status`, `doctor`, `resume`, `handoff`, `evaluate`, and `validate`. Stage and artifact contracts remain proposals until explicitly reviewed.
+**Status: The installable CLI package and workspace scaffold are implemented in the current branch; runtime-native integrations still require manual smoke checks.** The CLI provides `init`, `status`, `doctor`, `resume`, `handoff`, `evaluate`, and `validate`. Stage and artifact contracts remain proposals until explicitly reviewed.
 
 ## Design goals
 

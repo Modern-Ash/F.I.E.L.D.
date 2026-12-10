@@ -3,20 +3,46 @@
 <!-- language-link -->
 [Español](../es/instalacion.md)
 
-## Install from a checkout
+## Install the CLI on your computer
 
-Clone the repository, then register the `field` command:
+F.I.E.L.D. is installed as a command-line product, separately from the workspace it initializes. The supported installation uses [uv](https://docs.astral.sh/uv/) to create an isolated tool environment:
 
 ```sh
-git clone https://github.com/Modern-Ash/F.I.E.L.D.
-cd field
-./scripts/install.sh
-field init
+uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git"
+field --help
 ```
 
-The repository may require GitHub access. The installer uses Python 3 and POSIX shell, makes a symlink in `~/.local/bin`, and does not overwrite an existing command. Set `FIELD_BIN_DIR` to choose another directory. If `field` is not found, add that directory to `PATH`.
+Then initialize a new workspace or the current directory:
 
-The setup wizard asks for the project directory, language, and runtime before creating files. It preserves user files and reports conflicts. It does not request model credentials or call model APIs.
+```sh
+field init <workspace-path>
+# or, from the workspace directory:
+field init .
+```
+
+The initializer asks for the documentation language and agent runtime. It writes the stage guidance, artifact and ceremony templates, records, manifest, and the selected runtime's instruction entrypoint and native skill/agent files into the destination. It does not install skills for other runtimes. The generated skill uses the installed `field` command for local session operations.
+
+```mermaid
+flowchart TD
+    A["Install F.I.E.L.D. CLI on the computer"] --> B["Run field init for a workspace"]
+    B --> C["Choose language and agent runtime"]
+    C --> D["Generate F.I.E.L.D. records and selected runtime files"]
+    D --> E["Open that agent in the workspace"]
+```
+
+| Installed on the computer | Generated in the workspace |
+|---|---|
+| The `field` CLI and its local session commands | `FIELD.md`, `.field/` records, contracts, templates, and manifest |
+| Versioned F.I.E.L.D. initializer and asset bundle | One runtime-specific instruction entrypoint |
+| No model/provider credentials | Native F.I.E.L.D. skill and evaluator agent only where that runtime supports them |
+
+The runtime choice is a setup decision recorded in `.field/manifest.json`. It controls which adapter files `init` generates. The agent reads the workspace files; it does not install another runtime or change the model configured inside that runtime. Upgrading the computer-level CLI does not silently overwrite files in existing workspaces.
+
+The CLI requires Python 3.10 or newer. It does not request model credentials or call model APIs. Configure the model and provider in the selected runtime.
+
+### Source checkout for contributors
+
+The repository script `./scripts/install.sh` registers a symlink to the checkout and is intended for local development. The command follows that checkout as it changes. For an independent product installation, use `uv tool install` above.
 
 ## Runtime integration modes
 
@@ -38,6 +64,16 @@ All integrations remain marked `manual_smoke_required`. Use the manual procedure
 
 ## Update and uninstall
 
-Update the checkout with `git pull --ff-only`; the `field` symlink continues to use that checkout. Run `./scripts/install.sh` again to confirm the launcher. Remove the command with `./scripts/uninstall.sh`; this removes only the symlink and leaves both the checkout and generated workspaces intact.
+Upgrade the installed CLI with:
 
-The manifest records the F.I.E.L.D. version, selected runtime, locale, integration mode, entrypoint, and generated file list. Use `field doctor PATH` to report the version, selected entrypoint, native capability assessment, and missing managed files.
+```sh
+uv tool upgrade field-engagement-cli
+```
+
+Remove it with:
+
+```sh
+uv tool uninstall field-engagement-cli
+```
+
+Both operations affect the computer-level CLI installation. They do not remove generated workspaces. Each workspace records its generating F.I.E.L.D. version in `.field/manifest.json`; review and regenerate or update workspace files deliberately when adopting a newer release.

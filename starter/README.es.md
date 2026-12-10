@@ -1,8 +1,13 @@
 # Starter de F.I.E.L.D.
 
-Desde un clon de F.I.E.L.D., ejecutá:
+Instalá la CLI de F.I.E.L.D. en tu computadora y después inicializá un workspace:
 
-    python3 starter/field.py init
+    uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git"
+    field init <ruta-del-workspace>
+
+Para inicializar el directorio actual, ejecutá `field init .`. El asistente pregunta el idioma y el runtime del agente, y después escribe en el workspace las instrucciones de proyecto y los archivos nativos de skill/agente del runtime elegido, junto con las etapas, contratos, registros y plantillas localizadas de artefactos y ceremonias. Solo genera los archivos de integración del runtime seleccionado.
+
+Quienes contribuyen pueden ejecutar `python3 starter/field.py init` desde un checkout. El instalador que crea un enlace al checkout es para desarrollo local; consulta la [guía de instalación](../docs/es/instalacion.md) para instalar el producto.
 
 El asistente pregunta idioma (inglés predeterminado, español disponible), runtime de agente, nombre del engagement y destino. Cada opción muestra el tipo de integración generada, la evaluación de capacidad nativa y el estado de la prueba manual. Crea una entrada de instrucciones específica del runtime, los archivos nativos de skill/agente documentados para ese runtime, FIELD.md, registros .field/, estado de sesión inicial con esquema 0.1, manifiesto, protocolos coordinador y evaluador localizados, los contratos en .field/contracts/ y todas las plantillas de artefactos y ceremonias en .field/templates/. Revisa todas las rutas antes de escribir y elimina los archivos creados si falla una escritura.
 

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "field-engagement-cli"
+version = "0.1.0.dev0"
+description = "F.I.E.L.D. workspace initializer and engagement workflow CLI"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Modern-Ash" }]
+dependencies = []
+
+[project.scripts]
+field = "starter.field:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["starter"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"starter/agents.json" = "starter/agents.json"
+"starter/version.json" = "starter/version.json"
+"agent" = "starter/core_pack/agent"
+"templates" = "starter/core_pack/templates"
+"contracts" = "starter/core_pack/contracts"
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "starter/**",
+  "agent/**",
+  "templates/**",
+  "contracts/**",
+  "README.md",
+  "LICENSE",
+  "pyproject.toml",
+]

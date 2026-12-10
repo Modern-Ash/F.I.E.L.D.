@@ -28,25 +28,24 @@ This is the default route, not a mandatory waterfall. The work can loop back whe
 
 ## Try F.I.E.L.D.
 
-From a checkout of this repository:
+Install the CLI once on your computer with uv:
 
 ```sh
-./scripts/install.sh
-field init
+uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git"
+field --help
 ```
 
-Choose the documentation language and agent runtime in the prompts. Then enter the workspace path printed by field init:
+Initialize the workspace you want to use:
 
 ```sh
-cd <workspace-path>
-field doctor .
-field resume .
+field init <workspace-path>
 ```
 
-Open the selected agent from that workspace. Its F.I.E.L.D. instructions or skill point it to the coordinator and the .field records. Start with one bounded task and supplied context; the agent should ask about essential gaps, draft the relevant artifact, and prepare a handoff for review.
+The setup asks for the documentation language and agent runtime. It then writes the workflow, artifact templates, records, and only the instructions and native skills for the runtime you selected into that workspace. To initialize the current directory, run `field init .`.
+
+Open the selected agent from the generated workspace. Its F.I.E.L.D. skill or instructions point it to the coordinator and .field records. Start with one bounded task and supplied context; the agent should ask about essential gaps, draft the relevant artifact, and prepare a handoff for review.
 
 For setup, runtime-specific details, and a smoke-test procedure, see the [Starter guide](starter/README.md), [installation guide](docs/en/installation.md), and [runtime smoke-test record](docs/en/runtime-smoke-record.md).
-
 ## What the harness does
 
 - Creates a localized engagement workspace with instructions, templates, contracts, manifest, and session records.

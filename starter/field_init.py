@@ -11,7 +11,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-TEMPLATE_ROOT = HERE.parent / "templates"
+REPOSITORY_ROOT = HERE.parent
+ASSET_ROOT = HERE / "core_pack" if (HERE / "core_pack").is_dir() else REPOSITORY_ROOT
+TEMPLATE_ROOT = ASSET_ROOT / "templates"
 FIELD_VERSION = json.loads((HERE / "version.json").read_text(encoding="utf-8"))["version"]
 AGENTS = json.loads((HERE / "agents.json").read_text(encoding="utf-8"))["agents"]
 
@@ -303,7 +305,7 @@ def workspace_text(text):
 def installed_contracts():
     return {
         f".field/contracts/{item.name}": item.read_text(encoding="utf-8")
-        for item in sorted((HERE.parent / "contracts").glob("*.json"))
+        for item in sorted((ASSET_ROOT / "contracts").glob("*.json"))
     }
 
 def localized_templates(language):
@@ -321,8 +323,8 @@ def build_outputs(name, language, agent):
         agent["instruction_file"]: agent_instruction(language, agent),
         "FIELD.md": localized_field_doc(name, language, agent),
         ".field/README.md": localized_readme(language),
-        ".field/coordinator.md": workspace_text((HERE.parent / "agent" / f"coordinator.{language}.md").read_text(encoding="utf-8")),
-        ".field/evaluator.md": workspace_text((HERE.parent / "agent" / f"evaluator.{language}.md").read_text(encoding="utf-8")),
+        ".field/coordinator.md": workspace_text((ASSET_ROOT / "agent" / f"coordinator.{language}.md").read_text(encoding="utf-8")),
+        ".field/evaluator.md": workspace_text((ASSET_ROOT / "agent" / f"evaluator.{language}.md").read_text(encoding="utf-8")),
         **initial_records(language),
         **localized_templates(language),
         **installed_contracts(),

@@ -1,8 +1,13 @@
 # F.I.E.L.D. starter
 
-From a F.I.E.L.D. checkout, run:
+Install the F.I.E.L.D. CLI on your computer, then initialize a workspace:
 
-    python3 starter/field.py init
+    uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git"
+    field init <workspace-path>
+
+To initialize the current directory, run `field init .`. The wizard asks for language and agent runtime, then writes the selected runtime's project instructions and native skill/agent files into the workspace together with the F.I.E.L.D. stages, contracts, records, and localized artifact and ceremony templates. Only the selected runtime's integration files are generated.
+
+Contributors can run `python3 starter/field.py init` from a source checkout. The checkout symlink installer is for local development; see the [installation guide](../docs/en/installation.md) for the product installation.
 
 The wizard asks for language (English default, Spanish available), agent runtime, engagement name, and destination. The runtime choices show the generated integration type, native capability assessment, and smoke-test status. It creates one runtime-specific instruction entrypoint, the runtime's documented native skill/agent files, FIELD.md, .field/ records, an initial session state using schema 0.1, a manifest, a localized coordinator and evaluator protocol, the contracts under .field/contracts/, and all artifact and ceremony templates under .field/templates/. It checks all output paths before writing and rolls back files created by a failed write.
 
