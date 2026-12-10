@@ -295,7 +295,7 @@ def initial_records(language):
         ".field/decisions.md": "# Decisions\n\nStatus: Draft\n\n",
         ".field/handoffs.md": "# Handoffs\n\nStatus: Draft\n\n",
         ".field/session-handoff.md": "# Session handoff\n\nNo sessions recorded.\n",
-        ".field/artifacts/README.md": "# Engagement artifacts\n\nSave working artifact documents here as <artifact-id>.md, using stable IDs from .field/contracts/artifacts.json. For example: mission-brief.md. Start from the matching source in .field/templates/, then complete it with sourced information. Initialization creates templates, not completed artifacts. Update the same file as the work evolves; do not create a second file for the same artifact ID. field resume lists artifact paths, and the agent reads only files relevant to the current task.\n",
+        ".field/artifacts/README.md": "# Engagement artifacts\n\nSave working artifact documents here as <artifact-id>.md, using stable IDs from .field/contracts/artifacts.json. For example: mission-brief.md. Find the matching `## <artifact-id>` section in the source template under .field/templates/, copy only that section into this directory, then complete it with sourced information. Initialization creates templates, not completed artifacts. Update the same file as the work evolves; do not create a second file for the same artifact ID. field resume lists artifact paths, and the agent reads only files relevant to the current task.\n",
     }
 
 # Only one locale is installed, so cross-locale links would dangle.
