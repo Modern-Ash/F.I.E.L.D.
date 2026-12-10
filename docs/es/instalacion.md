@@ -24,8 +24,6 @@ El inicializador pregunta el idioma de la documentación y el runtime del agente
 
 La CLI requiere Python 3.10 o superior. No solicita credenciales del modelo ni llama APIs de modelos. Configurá el modelo y proveedor dentro del runtime elegido.
 
-Para una ejecución descartable, uv también permite `uvx --from "git+https://github.com/Modern-Ash/F.I.E.L.D..git" field init <ruta-del-workspace>`. Se recomienda la instalación persistente con `uv tool install` para que las skills generadas puedan ejecutar `field resume`, `field handoff` y otros comandos locales en sesiones posteriores.
-
 ### Checkout para colaboradores
 
 El script del repositorio `./scripts/install.sh` registra un enlace simbólico al checkout y está pensado para desarrollo local. El comando sigue usando ese checkout a medida que cambia. Para instalar el producto de forma independiente, usa `uv tool install`.
