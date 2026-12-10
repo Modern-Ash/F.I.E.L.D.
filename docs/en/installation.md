@@ -8,7 +8,7 @@
 Clone the repository, then register the `field` command:
 
 ```sh
-git clone https://github.com/Modern-Ash/field.git
+git clone https://github.com/Modern-Ash/F.I.E.L.D..git field
 cd field
 ./scripts/install.sh
 field init

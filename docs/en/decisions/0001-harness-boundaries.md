@@ -7,7 +7,7 @@
 - **Status:** Proposed
 - **Date:** 2026-12-09
 - **Decision owners:** Unresolved
-- **Related:** [Harness architecture](../harness.md), issues [#9](https://github.com/Modern-Ash/field/issues/9), [#10](https://github.com/Modern-Ash/field/issues/10), [#11](https://github.com/Modern-Ash/field/issues/11)
+- **Related:** [Harness architecture](../harness.md), issues [#9](https://github.com/Modern-Ash/F.I.E.L.D./issues/9), [#10](https://github.com/Modern-Ash/F.I.E.L.D./issues/10), [#11](https://github.com/Modern-Ash/F.I.E.L.D./issues/11)
 
 ## Context
 
