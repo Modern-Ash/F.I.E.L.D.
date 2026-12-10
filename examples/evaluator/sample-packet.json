@@ -1,0 +1,86 @@
+{
+  "schema_version": "0.1",
+  "locale": "en",
+  "evaluator": {
+    "mode": "independent",
+    "name": "Synthetic evaluator",
+    "runtime": "generic"
+  },
+  "decision_owner": "Workflow owner",
+  "revision_cycle": 1,
+  "artifact": {
+    "id": "ai-human-boundary",
+    "version": "0.1",
+    "path": "examples/evaluator/sample-artifact.md"
+  },
+  "evidence": [
+    {
+      "id": "E-001",
+      "source": "Synthetic requirement: human review before sending.",
+      "claim": "A human approves the final message.",
+      "classification": "Proposed"
+    },
+    {
+      "id": "E-002",
+      "source": "Synthetic safeguard proposal.",
+      "claim": "Missing source data stops drafting for clarification.",
+      "classification": "Proposed"
+    }
+  ],
+  "findings": [
+    {
+      "criterion_id": "workflow-fit",
+      "result": "pass",
+      "finding": "The draft supports the stated communication step.",
+      "requirement_ref": "contracts/stages.json#/stages",
+      "evidence_refs": [
+        "E-001"
+      ]
+    },
+    {
+      "criterion_id": "evidence-sufficiency",
+      "result": "unknown",
+      "finding": "No baseline or before-and-after evidence is present.",
+      "requirement_ref": "contracts/artifacts.json#/claim_traceability_required",
+      "evidence_refs": [
+        "E-001"
+      ]
+    },
+    {
+      "criterion_id": "ai-human-boundary",
+      "result": "pass",
+      "finding": "Human review and approval remain explicit.",
+      "requirement_ref": "contracts/artifacts.json#/required_metadata",
+      "evidence_refs": [
+        "E-001"
+      ]
+    },
+    {
+      "criterion_id": "exception-handling",
+      "result": "fail",
+      "finding": "The unusual-case escalation route is unresolved.",
+      "requirement_ref": "contracts/stages.json#/stages",
+      "evidence_refs": [
+        "E-001"
+      ]
+    },
+    {
+      "criterion_id": "safeguard-coverage",
+      "result": "pass",
+      "finding": "A missing-source-data stop is documented as a proposed safeguard.",
+      "requirement_ref": "contracts/artifacts.json#/required_metadata",
+      "evidence_refs": [
+        "E-002"
+      ]
+    },
+    {
+      "criterion_id": "no-go-condition",
+      "result": "pass",
+      "finding": "No explicit no-go condition was identified in the supplied synthetic source.",
+      "requirement_ref": "contracts/stages.json#/stages",
+      "evidence_refs": [
+        "E-001"
+      ]
+    }
+  ]
+}

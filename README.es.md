@@ -8,6 +8,8 @@ F.I.E.L.D. es un kit modular de delivery para equipos forward-deployed que traba
 
 ## Documentación
 
+- [Instalar el comando](docs/es/instalacion.md)
+
 El inglés es canónico; el español se mantiene en paralelo.
 
 - [Documentación en español](docs/es/README.md)

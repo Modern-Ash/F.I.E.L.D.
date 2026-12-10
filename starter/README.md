@@ -28,7 +28,18 @@ Choose the agent runtime here. Configure its model and provider in that runtime.
 
 Template catalogs: [English](../templates/en/index.md) · [Español](../templates/es/index.md).
 
-Canonical coordinator: [English](../agent/coordinator.en.md) · [Español](../agent/coordinator.es.md).\n\nSee [Spanish guide](README.es.md) and [agent registry](agents.json).
+Canonical coordinator: [English](../agent/coordinator.en.md) · [Español](../agent/coordinator.es.md).
 
+See [Spanish guide](README.es.md) and [agent registry](agents.json).
+
+
+
+
+## Install the command
+
+For the checkout-based `field init` command, see the [installation guide](../docs/en/installation.md).
 
 Validation: [Repository validation](../docs/en/validation.md).
+
+
+Evaluator instructions: [English](../agent/evaluator.en.md) · [Guide](../docs/en/evaluation.md).

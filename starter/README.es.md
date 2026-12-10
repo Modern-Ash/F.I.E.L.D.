@@ -28,7 +28,18 @@ Acá elegís el runtime del agente. Configurá modelo y proveedor dentro de ese 
 
 Catálogos de plantillas: [English](../templates/en/index.md) · [Español](../templates/es/index.md).
 
-Protocolo coordinador canónico: [English](../agent/coordinator.en.md) · [Español](../agent/coordinator.es.md).\n\nVer [guía en inglés](README.md) y [registro de agentes](agents.json).
+Protocolo coordinador canónico: [English](../agent/coordinator.en.md) · [Español](../agent/coordinator.es.md).
 
+Ver [guía en inglés](README.md) y [registro de agentes](agents.json).
+
+
+
+
+## Instalar el comando
+
+Para instalar el comando `field init` desde el checkout, consulta la [guía de instalación](../docs/es/instalacion.md).
 
 Validación: [Validación del repositorio](../docs/es/validacion.md).
+
+
+Instrucciones del evaluador: [español](../agent/evaluator.es.md) · [guía](../docs/es/evaluacion.md).

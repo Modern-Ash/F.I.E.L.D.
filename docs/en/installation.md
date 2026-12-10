@@ -1,0 +1,41 @@
+# Install the F.I.E.L.D. command
+
+<!-- language-link -->
+[Español](../es/instalacion.md)
+
+## Install from a checkout
+
+Clone the repository, then register the `field` command:
+
+```sh
+git clone https://github.com/Modern-Ash/field.git
+cd field
+./scripts/install.sh
+field init
+```
+
+The repository may require GitHub access. The installer uses Python 3 and POSIX shell, makes a symlink in `~/.local/bin`, and does not overwrite an existing command. Set `FIELD_BIN_DIR` to choose another directory. If `field` is not found, add that directory to `PATH`.
+
+The setup wizard asks for the project directory, language, and runtime before creating files. It preserves user files and reports conflicts. It does not request model credentials or call model APIs.
+
+## Runtime integration modes
+
+The registry in [agents.json](../../starter/agents.json) records the entrypoint and integration mode written by the initializer. These modes describe generated files; they are not a compatibility certification.
+
+| Runtime | Generated entrypoint | Mode |
+| --- | --- | --- |
+| Codex | `AGENTS.md` | Instruction-file integration |
+| Claude Code | `CLAUDE.md` | Instruction-file integration |
+| OpenCode | `AGENTS.md` | Instruction-file integration |
+| Cursor | `.cursor/rules/field.mdc` | Cursor project rule |
+| GitHub Copilot | `.github/copilot-instructions.md` | Repository instructions |
+| Gemini CLI | `GEMINI.md` | Instruction-file integration |
+| Generic / manual | `FIELD-AGENT-INSTRUCTIONS.md` | Manual fallback |
+
+Each integration remains marked `manual_smoke_required` in the generated manifest. Follow the manual smoke procedure in the [starter guide](../../starter/README.md) before claiming runtime compatibility.
+
+## Update and uninstall
+
+Update the checkout with `git pull --ff-only`; the `field` symlink continues to use that checkout. Run `./scripts/install.sh` again to confirm the launcher. Remove the command with `./scripts/uninstall.sh`; this removes only the symlink and leaves both the checkout and generated workspaces intact.
+
+The manifest records the F.I.E.L.D. version, selected runtime, locale, integration mode, entrypoint, and generated file list. Use `field doctor PATH` to report the version, adapter state, and missing managed files.
