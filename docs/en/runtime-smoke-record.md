@@ -85,6 +85,7 @@ A generated file existing is not proof that a runtime loads or follows it. Keep 
 **Findings fixed after this round:**
 
 - `.field/evaluator.md` described the packet only in prose. Copilot built a flat packet with `artifact_id`, which `field evaluate` rejects, and OpenCode read the CLI source outside the workspace to find the format. The protocol now includes the exact JSON shape.
+- OpenCode recorded the G0 handoff as `handed_off` because the coordinator's `field handoff` example shows `--status handed_off` and never said when to use `waiting_for_human`. The coordinator now says to use `waiting_for_human` with `--decision-owner` when the next step is a named human decision. No runtime session has re-run since this change.
 - `field evaluate` aborted with "Duplicate criterion" when a packet included `source-traceability`, which the CLI computes itself. The CLI now ignores a supplied finding for that criterion, and the protocol says to omit it. After the fix, re-running `field evaluate` on the packet produced by Copilot's agent recorded a "Stop" recommendation, marked "Not approved by evaluator". That re-run used the CLI only, not a new agent session.
 
 **Runtime limitations, not F.I.E.L.D. defects:**

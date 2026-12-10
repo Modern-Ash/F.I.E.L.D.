@@ -85,6 +85,7 @@ Que exista un archivo generado no demuestra que el runtime lo cargue ni lo siga.
 **Hallazgos corregidos después de esta ronda:**
 
 - `.field/evaluator.md` describía el paquete solo en prosa. Copilot armó un paquete plano con `artifact_id`, que `field evaluate` rechaza, y OpenCode leyó el código de la CLI fuera del workspace para deducir el formato. El protocolo ahora incluye la forma exacta del JSON.
+- OpenCode registró el handoff de G0 como `handed_off` porque el ejemplo de `field handoff` del coordinador muestra `--status handed_off` y no indicaba cuándo usar `waiting_for_human`. Ahora el coordinador indica usar `waiting_for_human` con `--decision-owner` cuando el próximo paso es una decisión humana con responsable. No se volvió a correr ninguna sesión de runtime tras este cambio.
 - `field evaluate` abortaba con "Duplicate criterion" cuando un paquete incluía `source-traceability`, que calcula la propia CLI. Ahora la CLI ignora un hallazgo suministrado para ese criterio, y el protocolo indica omitirlo. Tras la corrección, volver a ejecutar `field evaluate` sobre el paquete del agente de Copilot registró una recomendación "Stop", marcada "Not approved by evaluator". Esa reejecución usó solo la CLI, no una nueva sesión del agente.
 
 **Limitaciones de los runtimes, no defectos de F.I.E.L.D.:**
