@@ -96,7 +96,7 @@ A generated file existing is not proof that a runtime loads or follows it. Keep 
 
 **Not run:**
 
-- Gemini CLI: not installed. The generated skill and evaluator agent (added 2026-12-10) are unverified in a runtime. The Gemini CLI site says Antigravity CLI replaced it on 2026-06-18.
+- Gemini CLI: excluded by the maintainer. The generated skill and evaluator agent are unverified in a runtime. The Gemini CLI site says Antigravity CLI replaced it on 2026-06-18.
 - Cursor: excluded by the maintainer.
 
 **Round 1: 2026-12-09.** Claude Code and Codex passed the task and resume sessions. That round found and fixed two defects: `field handoff` stored the task under `task` instead of `active_task`, and the coordinator omitted the owner flags. OpenCode was blocked because its free model hit the usage limit.

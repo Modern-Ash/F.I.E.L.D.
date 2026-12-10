@@ -96,7 +96,7 @@ Que exista un archivo generado no demuestra que el runtime lo cargue ni lo siga.
 
 **No probados:**
 
-- Gemini CLI: no está instalado. El skill y el agente evaluador generados (agregado el 2026-12-10) no se verificaron en un runtime. El sitio de Gemini CLI indica que Antigravity CLI lo reemplazó el 2026-06-18.
+- Gemini CLI: excluido por el mantenedor. El skill y el agente evaluador generados no se verificaron en un runtime. El sitio de Gemini CLI indica que Antigravity CLI lo reemplazó el 2026-06-18.
 - Cursor: excluido por el mantenedor.
 
 **Ronda 1: 2026-12-09.** Claude Code y Codex aprobaron las sesiones de tarea y reanudación. En esa ronda se encontraron y corrigieron dos defectos: `field handoff` guardaba la tarea en `task` en lugar de `active_task`, y el coordinador omitía los flags de responsables. OpenCode quedó bloqueado porque su modelo gratuito agotó la cuota.
