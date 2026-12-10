@@ -6,6 +6,14 @@
 
 F.I.E.L.D. is an independent project, not affiliated with or endorsed by the sources below. It adapts concepts and public examples; it does not claim their code, names, or methods.
 
+## OpenAI Academy AI Leadership — methodology source
+
+The F.I.E.L.D. workflow adapts concepts from the **OpenAI Academy AI Leadership** course material supplied by the project owner. The material informs the leadership and delivery practices in this repository; F.I.E.L.D.'s F–I–E–L–D stages are its own forward-deployed workflow, not the course's official module names or sequence.
+
+Concepts carried into the framework include opportunity prioritization; outcome and baseline definition; evidence levels and value claims; evidence-led Continue/Revise/Pause/Stop/Expand decisions; role ownership, governance, handoffs and escalation; adoption barriers and 30/60/90 planning; current-workflow mapping; AI–human responsibility boundaries; build readiness; and a concrete next action.
+
+The implementation reorganizes these concepts into F.I.E.L.D. stages, artifact IDs, templates, gates, and runtime-specific agent instructions. The course is a methodology source, not an affiliation, endorsement, or claim that OpenAI authored or maintains F.I.E.L.D. See the [artifact flow](artifact-flow.md) for how the artifacts connect and live in a workspace.
+
 ## Spec Kit as an installer and workflow reference
 
 [GitHub Spec Kit](https://github.com/github/spec-kit) is a reference for the product shape of F.I.E.L.D.: a CLI initializes a project, lets the user choose an agent integration, and installs project structure, templates, scripts, and agent-facing files. Its documentation also separates terminal installation from agent-side skills and workflows.
