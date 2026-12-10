@@ -7,6 +7,40 @@
 
 F.I.E.L.D. is non-linear. A stage may be skipped only with a recorded rationale and evidence that its exit conditions are already met. When a stage is skipped, the inputs it would have produced must still exist, or remain explicitly Unresolved.
 
+## Where artifacts live and how the agent reads them
+
+Initialization creates **templates and workspace records**, not completed stage artifacts.
+
+| Path in the initialized workspace | What it contains | How it is used |
+|---|---|---|
+| `.field/templates/<stage-template>.md` | Reusable blank templates, grouped by F.I.E.L.D. stage | The agent reads the relevant template when drafting an artifact |
+| `.field/contracts/artifacts.json` and `.field/contracts/stages.json` | Stable artifact IDs, stage mapping, and proposed contracts | The agent checks the artifact ID and which stage owns it |
+| `.field/artifacts/<artifact-id>.md` | The engagement's working artifact documents | The agent creates a file from the relevant template, then revises that file as evidence changes |
+| `.field/evidence.md`, `.field/decisions.md`, `.field/handoffs.md` | Cross-cutting evidence, decisions, and handoff records | The agent reads relevant entries and adds traceable updates |
+| `.field/session.json` and `.field/session-handoff.md` | Current bounded task and session history | `field resume .` reconstructs the session and points to the latest handoff |
+
+Use the stable contract ID as the filename, for example `.field/artifacts/mission-brief.md` or `.field/artifacts/workflow-baseline.md`. Keep one current working document per artifact ID; update it in place and preserve its version and status metadata. The artifact's status does not imply human validation or approval.
+
+### Read and write cycle
+
+1. The runtime-specific instruction file or skill directs the agent to the F.I.E.L.D. coordinator in `.field/coordinator.md`.
+2. The agent runs `field resume .` from the workspace root. The CLI prints the engagement/session context, shared records, latest handoff, and an inventory of artifact file paths. It does **not** inject every artifact's full text into the conversation.
+3. Based on the requested task and current stage, the agent opens the relevant existing artifact files, plus the needed template and contract. It should not read or regenerate unrelated artifacts.
+4. The agent drafts or updates `.field/artifacts/<artifact-id>.md`, using sourced claims and the template metadata. If essential input is missing, it asks and waits instead of fabricating content.
+5. The agent records changed artifact paths, evidence references, decisions, blockers, and one next action in the session handoff. On the next session, the agent repeats the read cycle and opens the artifacts relevant to that next task.
+
+```mermaid
+flowchart TD
+    A["Runtime skill or instructions"] --> B["Coordinator and field resume"]
+    B --> C["Artifact path inventory"]
+    C --> D["Agent reads relevant artifact, evidence, contract, and template"]
+    D --> E["Create or update .field/artifacts/<id>.md"]
+    E --> F["Handoff records changed path and next action"]
+    F --> B
+```
+
+This convention clarifies storage for the current starter. The artifact-flow map below remains proposed until its contract is reviewed; it is guidance for routing and reading, not an automatic approval gate.
+
 ## Overview
 
 ```mermaid
@@ -157,4 +191,4 @@ sequenceDiagram
 
 Use `--status waiting_for_human` and `--decision-owner` when a gate decision is needed. Use `--artifact` with the contract IDs above so that the next session knows which outputs are in progress.
 
-[Method](method.md) · [Ceremonies](ceremonies.md) · [Governance guide](guides/governance.md) · [Harness](harness.md)
+[Method](method.md) · [Ceremonies](ceremonies.md) · [Governance guide](guides/governance.md) · [Harness](harness.md) · [Design references and methodology source](references.md)

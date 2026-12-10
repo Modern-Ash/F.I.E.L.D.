@@ -13,6 +13,14 @@ El asistente pregunta idioma (inglés predeterminado, español disponible), runt
 
 Las entradas de instrucciones y nativas están listadas en el [registro de agentes](agents.json). La capacidad nativa es `documented` donde el formato se verificó con la documentación oficial del proveedor (`unassessed` para Cursor); la compatibilidad permanece `manual_smoke_required` hasta registrar el resultado de la prueba manual y que una persona lo revise; luego pasa a `smoke_reviewed` (Claude Code, Codex, OpenCode y GitHub Copilot desde el 2026-12-10).
 
+## Dónde guardar los artefactos
+
+`field init` copia plantillas vacías en `.field/templates/` y crea `.field/artifacts/README.md`. No crea artefactos completados. Cuando trabaja en un artefacto, el agente toma la sección `## <artifact-id>` correspondiente de la plantilla de etapa y la guarda como `.field/artifacts/<artifact-id>.md` (por ejemplo, `.field/artifacts/mission-brief.md`). Actualiza ese archivo a medida que evoluciona el engagement.
+
+Al comenzar una sesión, la skill del runtime dirige al agente a `.field/coordinator.md`. El agente ejecuta `field resume .`, que muestra el contexto de sesión y un inventario de rutas de artefactos. Después abre solo los artefactos, la plantilla fuente, el contrato y los registros de evidencia/decisiones pertinentes a la tarea. La CLI no carga automáticamente todos los artefactos al contexto del modelo.
+
+Consulta la [guía del flujo de artefactos](../docs/es/flujo-artefactos.md) para ver el ciclo completo de lectura, escritura y handoff.
+
 ## Procedimiento manual de smoke test
 
 1. Inicializa un engagement sintético con el idioma y runtime elegidos.
