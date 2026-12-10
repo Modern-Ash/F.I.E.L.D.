@@ -1,34 +1,60 @@
-# Método F.I.E.L.D.
+# Método F.I.E.L.D. — cinco etapas
 
 <!-- language-link -->
 [English](../en/method.md)
 
+F.I.E.L.D. sigue un **recorrido predeterminado de cinco etapas**. Es modular, no una cascada obligatoria: vuelve a una etapa cuando cambia la evidencia u omítela solo si existe evidencia de salida y se registra el motivo.
 
-F.I.E.L.D. es modular, no una cascada obligatoria. Usa el proceso útil más pequeño. Para saltar una etapa, debe haber evidencia de que ya se cumplen sus condiciones de salida y registrarse el motivo.
+| Etapa | Nombre | Gate de salida |
+|---|---|---|
+| **1 de 5 · F** | Frame the mission / Enmarcar la misión | **G0 · Encaje de misión** |
+| **2 de 5 · I** | Investigate the work / Investigar el trabajo | **G1 · Suficiencia de realidad** |
+| **3 de 5 · E** | Engineer the intervention / Diseñar la intervención | **G2 · Listo para construir** |
+| **4 de 5 · L** | Launch a bounded loop / Lanzar un ciclo acotado | **G3 · Decisión del piloto** |
+| **5 de 5 · D** | Deliver, operate and learn / Entregar, operar y aprender | **G4 · Aceptación operativa** |
 
-## F — Frame the mission / Enmarcar la misión
-Aclarar problema de negocio, resultado, operadores afectados, responsable de decisión e hipótesis de oportunidad.
-Artefactos: Mission Brief; mapa de interesados y decisiones; Opportunity Portfolio; hipótesis de valor.
-Gate G0 — Encaje de misión: existe una oportunidad concreta, un responsable del negocio y una pregunta que la evidencia puede responder.
+## Etapa 1 de 5 — F · Enmarcar la misión
 
-## I — Investigate the work / Investigar el trabajo
-Reconstruir el trabajo real con operadores: disparador, entradas, pasos, handoffs, excepciones, fricción, juicios humanos, sistemas y línea base.
-Artefactos: Operational Reality Map; Workflow Baseline; Evidence Ledger; mapa de sistemas y datos.
-Gate G1 — Suficiencia de realidad: alcance y afirmaciones importantes tienen sustento; las brechas relevantes son visibles.
+Aclarar prioridad del negocio, problema de trabajo, resultado esperado, operadores afectados, responsable de decisión e hipótesis de oportunidad. Comparar impacto, esfuerzo y confianza; ordenar hasta tres oportunidades como First, Next y Later.
 
-## E — Engineer the intervention / Diseñar la intervención
-Diseñar a partir del resultado y flujo observados. Definir responsabilidades de IA y personas, solución, controles, requisitos y evaluaciones representativas.
-Artefactos: System Problem Frame; AI–Human Boundary; State, Action & Evidence Model; Governance & Risk Overlay; Architecture Decision Record; Eval Pack; POC Acceptance Contract.
-Gate G2 — Listo para construir: alcance, responsables, salvaguardas, pruebas, criterios de aceptación y condiciones pendientes están explícitos.
+**Artefactos:** `mission-brief`, `stakeholder-decision-map`, `opportunity-portfolio`, `value-hypothesis`.
 
-## L — Launch a bounded loop / Lanzar un ciclo acotado
-Construir y probar un flujo acotado con casos representativos, revisión humana, orientación y soporte. Comparar evidencia con la línea base.
-Artefactos: Minimum Viable Loop; Case Replay Pack; resultados de evaluación; Registro de señales operativas; plan de adopción; decisión del piloto.
-Gate G3 — Decisión del piloto: el responsable del flujo revisa evidencia y recomienda Revise, Pause, Stop, Continue o Expand. Expandir requiere aprobación.
+**G0:** son visibles una oportunidad específica, responsable del negocio o brecha de propiedad explícita, alcance acotado y pregunta que pueda responder la evidencia.
 
-## D — Deliver, operate & learn / Entregar, operar y aprender
-Preparar despliegue, monitoreo, incidentes, reversión, soporte, mantenimiento y transferencia. Convertir aprendizajes en activos mantenidos.
-Artefactos: Production Readiness Review; Day-2 Operations Plan; Runbook; Handoff Record; Expansion Roadmap; Asset Distillation Log.
-Gate G4 — Aceptación operativa: el responsable acepta responsabilidades, soporte, monitoreo y escalamiento.
+## Etapa 2 de 5 — I · Investigar el trabajo
 
-Ciclos de control entre etapas: valor para el cliente; calidad del sistema; confiabilidad operativa; aprendizaje de campo. Cada handoff registra disparador, entradas, receptor, siguiente acción y autoridad de decisión.
+Reconstruir el trabajo real con operadores: disparador, entradas, pasos, handoffs, excepciones, fricción, juicio humano, sistemas, datos y línea base. Clasificar la evidencia según el nivel más alto que respalde.
+
+**Artefactos:** `operational-reality-map`, `workflow-baseline`, `evidence-ledger`, `system-data-terrain`.
+
+**G1:** las afirmaciones del workflow tienen respaldo de operadores; la línea base y sus límites están visibles; dependencias y brechas de evidencia están registradas.
+
+## Etapa 3 de 5 — E · Diseñar la intervención
+
+Diseñar desde el resultado y el workflow observados. Definir responsabilidades IA/personas, salvaguardas, permisos, requisitos, arquitectura, evaluaciones representativas y condiciones de readiness.
+
+**Artefactos:** `system-problem-frame`, `ai-human-boundary`, `state-action-evidence-model`, `governance-risk-overlay`, `architecture-decision-record`, `eval-pack`, `poc-acceptance-contract`.
+
+**G2:** alcance, responsables, salvaguardas, pruebas, criterios de aceptación, evidencia requerida y decisiones abiertas están explícitos. Readiness no es autorización para desplegar.
+
+## Etapa 4 de 5 — L · Lanzar un ciclo acotado
+
+Construir y evaluar el workflow autorizado más pequeño. Mantener revisión humana, registrar señales de operadores, diagnosticar barreras de adopción, planear soporte y comparar resultados con la línea base.
+
+**Artefactos:** `minimum-viable-loop`, `case-replay-pack`, `evaluation-results`, `field-signal-log`, `adoption-plan`, `pilot-decision`.
+
+**G3:** el propietario del workflow revisa evidencia y recomienda Revise, Pause, Stop, Continue dentro de la autoridad vigente, o solicita aprobación separada para Expand.
+
+## Etapa 5 de 5 — D · Entregar, operar y aprender
+
+Preparar propiedad operativa, monitoreo, incidentes, reversión, soporte, mantenimiento y transferencia. Registrar aprendizaje reutilizable respetando los límites de uso.
+
+**Artefactos:** `production-readiness-review`, `day-2-operations-plan`, `runbook`, `handoff-record`, `expansion-roadmap`, `asset-distillation-log`.
+
+**G4:** el responsable operativo receptor acepta responsabilidades, rutas de soporte, monitoreo, mantenimiento y condiciones abiertas.
+
+## Regla de handoff
+
+Cada transición registra disparador, entradas y límites de evidencia, destinatario, próxima acción y autoridad de decisión. Coordinar no equivale a aprobar; recomendar no equivale a autorizar.
+
+Para el procedimiento detallado, roles y ejemplos, consulta el [playbook operativo de principio a fin](guides/playbook-fin-a-fin.md). Para el mapa de entradas/salidas por artefacto, consulta el [flujo de artefactos](flujo-artefactos.md).
