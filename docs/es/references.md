@@ -8,7 +8,7 @@ F.I.E.L.D. es un proyecto independiente, sin afiliación ni respaldo de las fuen
 
 ## OpenAI Academy AI Leadership — fuente metodológica
 
-El workflow de F.I.E.L.D. adapta conceptos del material del curso **OpenAI Academy AI Leadership** que compartió el responsable del proyecto. Ese material informa las prácticas de liderazgo y entrega de este repositorio; las etapas F–I–E–L–D son el workflow forward-deployed propio de F.I.E.L.D., no los nombres ni la secuencia oficial de módulos del curso.
+El workflow de F.I.E.L.D. adapta conceptos del material del curso **OpenAI Academy AI Leadership** que compartió el responsable del proyecto. Ese material informa las prácticas de liderazgo y entrega de este repositorio; las etapas F–I–E–L–D son el workflow forward-deployed propio de F.I.E.L.D., no los nombres ni la secuencia oficial de módulos del curso. Los extractos suministrados para esta adaptación abarcan las secciones 1.1 y 1.4, 2.1, 3.2–3.3, 4.1–4.4, 5.2–5.5, 6.1–6.3, 7.1–7.5 y 10.6. No se suministró una URL pública canónica del curso junto con esos extractos.
 
 Entre los conceptos incorporados están la priorización de oportunidades; la definición de resultados y líneas base; los niveles de evidencia y las afirmaciones de valor; las decisiones basadas en evidencia de Continuar/Revisar/Pausar/Detener/Expandir; los roles, la gobernanza, los handoffs y el escalamiento; las barreras de adopción y la planificación 30/60/90; el mapeo del trabajo actual; los límites de responsabilidad entre IA y personas; la preparación para construir; y la definición de una próxima acción concreta.
 
