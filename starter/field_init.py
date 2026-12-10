@@ -227,11 +227,10 @@ def localized_readme(language):
     if language == "es":
         return (
             "# Workspace F.I.E.L.D.\n\n"
-            "Este workspace contiene FIELD.md, .field/coordinator.md, los registros de .field/, "
-            "las plantillas localizadas en .field/templates/ y el manifiesto de archivos gestionados. "
-            "Los IDs de artefactos "
-            "son estables. Completa las plantillas con información respaldada por fuentes; no son "
-            "aprobaciones ni evidencia.\n\n"
+            "Este workspace contiene FIELD.md, .field/coordinator.md, registros de .field/, artefactos de trabajo "
+            "en .field/artifacts/, plantillas fuente localizadas en .field/templates/ y el manifiesto de archivos "
+            "gestionados. Las plantillas no son artefactos completados, evidencia ni aprobaciones. Usa el ID "
+            "del contrato como nombre; por ejemplo .field/artifacts/mission-brief.md.\n\n"
             "- session.json: estado durable inicial de la sesión, esquema 0.1; implementado por la CLI local, el formato puede evolucionar.\n"
             "- session-handoff.md: historial legible de handoffs.\n"
             "- manifest.json: idioma, runtime, versión de F.I.E.L.D. y archivos generados.\n"
@@ -242,9 +241,10 @@ def localized_readme(language):
         )
     return (
         "# F.I.E.L.D. workspace\n\n"
-        "This workspace contains FIELD.md, .field/coordinator.md, .field/ records, localized "
-        "templates in .field/templates/, and a manifest of managed files. Artifact IDs are stable. Complete "
-        "templates with sourced information; they are not approvals or evidence.\n\n"
+        "This workspace contains FIELD.md, .field/coordinator.md, .field/ records, working artifacts in "
+        ".field/artifacts/, localized source templates in .field/templates/, and a manifest of managed files. "
+        "Templates are not completed artifacts, evidence, or approvals. Use the contract ID as the artifact "
+        "filename, for example .field/artifacts/mission-brief.md.\n\n"
         "- session.json: initial durable session state, schema 0.1; implemented by the local CLI, format may evolve.\n"
         "- session-handoff.md: readable handoff history.\n"
         "- manifest.json: locale, runtime, F.I.E.L.D. version, and generated files.\n"
@@ -263,8 +263,9 @@ def localized_field_doc(name, language, agent):
             "- Modelo/proveedor: se configura en el agente; F.I.E.L.D. no lo gestiona\n"
             "- Etapa inicial: F — Enmarcar la misión\n"
             "- Estado: Draft\n\n"
-            "Completa .field/mission.md. Lee .field/coordinator.md y .field/README.md; usa las plantillas en "
-            ".field/templates/. Conserva evidencia, decisiones y handoffs en sus registros.\n"
+            "Completa .field/mission.md como contexto del engagement. Lee .field/coordinator.md y .field/README.md; "
+            "usa .field/templates/ como fuente y guarda cada artefacto de trabajo en .field/artifacts/<artifact-id>.md. "
+            "Conserva evidencia, decisiones y handoffs en sus registros.\n"
         )
     return (
         f"# F.I.E.L.D. engagement: {name}\n\n"
@@ -273,8 +274,9 @@ def localized_field_doc(name, language, agent):
         "- Model/provider: configured in the selected agent; not managed by F.I.E.L.D.\n"
         "- Initial stage: F — Frame the mission\n"
         "- Status: Draft\n\n"
-        "Complete .field/mission.md. Read .field/coordinator.md and .field/README.md; use the templates in "
-        ".field/templates/. Keep evidence, decisions, and handoffs in their records.\n"
+        "Complete .field/mission.md as engagement context. Read .field/coordinator.md and .field/README.md; "
+        "use .field/templates/ as source and save each working artifact in .field/artifacts/<artifact-id>.md. "
+        "Keep evidence, decisions, and handoffs in their records.\n"
     )
 
 def initial_records(language):
@@ -285,6 +287,7 @@ def initial_records(language):
             ".field/decisions.md": "# Decisiones\n\nEstado: Draft\n\n",
             ".field/handoffs.md": "# Handoffs\n\nEstado: Draft\n\n",
             ".field/session-handoff.md": "# Handoff de sesión\n\nSin sesiones registradas.\n",
+            ".field/artifacts/README.md": "# Artefactos del engagement\n\nGuarda aquí los documentos de trabajo con el nombre <artifact-id>.md, usando los IDs estables de .field/contracts/artifacts.json. Ejemplo: mission-brief.md. Parte de la plantilla correspondiente en .field/templates/ y complétala con información respaldada por fuentes. La inicialización crea plantillas, no artefactos completados. Actualiza el mismo archivo a medida que evoluciona el trabajo; no crees otro archivo para el mismo ID. field resume lista las rutas y el agente lee solo las que corresponden a la tarea actual.\n",
         }
     return {
         ".field/mission.md": "# Mission\n\nStatus: Draft\n\n",
@@ -292,6 +295,7 @@ def initial_records(language):
         ".field/decisions.md": "# Decisions\n\nStatus: Draft\n\n",
         ".field/handoffs.md": "# Handoffs\n\nStatus: Draft\n\n",
         ".field/session-handoff.md": "# Session handoff\n\nNo sessions recorded.\n",
+        ".field/artifacts/README.md": "# Engagement artifacts\n\nSave working artifact documents here as <artifact-id>.md, using stable IDs from .field/contracts/artifacts.json. For example: mission-brief.md. Start from the matching source in .field/templates/, then complete it with sourced information. Initialization creates templates, not completed artifacts. Update the same file as the work evolves; do not create a second file for the same artifact ID. field resume lists artifact paths, and the agent reads only files relevant to the current task.\n",
     }
 
 # Only one locale is installed, so cross-locale links would dangle.
