@@ -5,7 +5,7 @@ ROOT=$(CDPATH= cd -P "$(dirname "$0")/.." >/dev/null 2>&1 && pwd)
 WORKSPACE=$(mktemp -d "${TMPDIR:-/tmp}/field-session-demo.XXXXXX")
 trap 'rm -rf "$WORKSPACE"' EXIT HUP INT TERM
 
-printf '\n1\nSynthetic F.I.E.L.D. session\n' | python3 "$ROOT/starter/field.py" init "$WORKSPACE"
+printf '\ncodex\nSynthetic F.I.E.L.D. session\n' | python3 "$ROOT/starter/field.py" init "$WORKSPACE"
 python3 "$ROOT/starter/field.py" handoff "$WORKSPACE" \
   --task "Map one routine workflow" \
   --stage I \
