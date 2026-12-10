@@ -125,6 +125,7 @@ def run_doctor(workspace):
         "locale": "Idioma" if es else "Locale",
         "integration": "Tipo de integración" if es else "Integration type",
         "compatibility": "Compatibilidad" if es else "Compatibility",
+        "native_capability": "Capacidad nativa (evaluación)" if es else "Native capability assessment",
         "adapter": "Entrada del runtime" if es else "Runtime entrypoint",
         "missing": "Archivos faltantes" if es else "Missing files",
         "ok": "Completo" if es else "Complete",
@@ -135,6 +136,7 @@ def run_doctor(workspace):
     print(f"{labels['locale']}: {display(locale)}")
     print(f"{labels['integration']}: {display(manifest.get('integration_type'))}")
     print(f"{labels['compatibility']}: {display(manifest.get('compatibility_status'))}")
+    print(f"{labels['native_capability']}: {display(manifest.get('native_capability_status', 'not_applicable' if manifest.get('runtime_id') == 'generic' else 'unassessed'))}")
 
     instruction = manifest.get("instruction_file")
     if not isinstance(instruction, str) or not instruction or Path(instruction).is_absolute() or ".." in Path(instruction).parts:

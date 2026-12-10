@@ -4,14 +4,14 @@ Desde un clon de F.I.E.L.D., ejecutá:
 
     python3 starter/field.py init
 
-El asistente pregunta idioma (inglés predeterminado, español disponible), runtime de agente, nombre del engagement y destino. Crea un archivo nativo de instrucciones, FIELD.md, registros .field/, estado de sesión inicial con esquema 0.1, manifiesto, protocolo coordinador localizado y todas las plantillas de artefactos y ceremonias en .field/templates/. Revisa todas las rutas antes de escribir y elimina los archivos creados si falla una escritura.
+El asistente pregunta idioma (inglés predeterminado, español disponible), runtime de agente, nombre del engagement y destino. Crea una entrada de instrucciones específica del runtime, FIELD.md, registros .field/, estado de sesión inicial con esquema 0.1, manifiesto, protocolo coordinador localizado y todas las plantillas de artefactos y ceremonias en .field/templates/. Revisa todas las rutas antes de escribir y elimina los archivos creados si falla una escritura.
 
-Los destinos de instrucciones iniciales están listados en el [registro de agentes](agents.json). Antes de afirmar compatibilidad, hace falta una prueba manual de humo para el runtime correspondiente.
+Las entradas de instrucciones están listadas en el [registro de agentes](agents.json). La capacidad nativa del runtime queda `unassessed`; la compatibilidad permanece `manual_smoke_required` hasta registrar el formato oficial y el resultado de la prueba manual.
 
 ## Procedimiento manual de smoke test
 
 1. Inicializa un engagement sintético con el idioma y runtime elegidos.
-2. Confirma que el workspace tenga la entrada nativa seleccionada, plantillas localizadas, registro de sesión y manifiesto, sin conflictos ni archivos sobrescritos.
+2. Confirma que el workspace tenga la entrada de instrucciones específica del runtime, plantillas localizadas, registro de sesión y manifiesto, sin conflictos ni archivos sobrescritos.
 3. Abre el workspace con ese runtime y pide al agente que lea .field/coordinator.md, FIELD.md y .field/session.json y resuma instrucciones y estado registrado sin editarlos. Confirma que informe la etapa y estado registrados y que no invente responsables ni aprobaciones.
 4. Inicia una sesión nueva del agente y pídele reanudar. Confirma que lea los registros durables del proyecto e identifique el último handoff.
 5. Registra el runtime y versión probados. Declara compatibilidad solo para el runtime y comportamientos efectivamente probados. Completa un [registro de prueba](../docs/es/runtime-smoke-record.md); deja como No ejecutado todo control que no hayas observado.

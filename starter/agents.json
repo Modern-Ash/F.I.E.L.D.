@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "agents": [
     {
       "id": "codex",
@@ -7,7 +7,8 @@
       "instruction_file": "AGENTS.md",
       "reference": "https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide",
       "integration_type": "instruction_file",
-      "compatibility_status": "manual_smoke_required"
+      "compatibility_status": "manual_smoke_required",
+      "native_capability_status": "unassessed"
     },
     {
       "id": "claude-code",
@@ -15,7 +16,8 @@
       "instruction_file": "CLAUDE.md",
       "reference": "https://docs.anthropic.com/en/docs/claude-code/memory",
       "integration_type": "instruction_file",
-      "compatibility_status": "manual_smoke_required"
+      "compatibility_status": "manual_smoke_required",
+      "native_capability_status": "unassessed"
     },
     {
       "id": "opencode",
@@ -23,7 +25,8 @@
       "instruction_file": "AGENTS.md",
       "reference": "https://opencode.ai/docs/instructions",
       "integration_type": "instruction_file",
-      "compatibility_status": "manual_smoke_required"
+      "compatibility_status": "manual_smoke_required",
+      "native_capability_status": "unassessed"
     },
     {
       "id": "cursor",
@@ -31,7 +34,8 @@
       "instruction_file": ".cursor/rules/field.mdc",
       "reference": "https://cursor.com/blog/agent-best-practices",
       "integration_type": "cursor_project_rule",
-      "compatibility_status": "manual_smoke_required"
+      "compatibility_status": "manual_smoke_required",
+      "native_capability_status": "unassessed"
     },
     {
       "id": "copilot",
@@ -39,7 +43,8 @@
       "instruction_file": ".github/copilot-instructions.md",
       "reference": "https://docs.github.com/en/copilot/reference/custom-instructions-support",
       "integration_type": "repository_instructions",
-      "compatibility_status": "manual_smoke_required"
+      "compatibility_status": "manual_smoke_required",
+      "native_capability_status": "unassessed"
     },
     {
       "id": "gemini-cli",
@@ -47,7 +52,8 @@
       "instruction_file": "GEMINI.md",
       "reference": "https://geminicli.com/docs/cli/gemini-md/",
       "integration_type": "instruction_file",
-      "compatibility_status": "manual_smoke_required"
+      "compatibility_status": "manual_smoke_required",
+      "native_capability_status": "unassessed"
     },
     {
       "id": "generic",
@@ -55,7 +61,8 @@
       "instruction_file": "FIELD-AGENT-INSTRUCTIONS.md",
       "reference": null,
       "integration_type": "manual_fallback",
-      "compatibility_status": "manual_smoke_required"
+      "compatibility_status": "manual_smoke_required",
+      "native_capability_status": "not_applicable"
     }
   ]
 }
