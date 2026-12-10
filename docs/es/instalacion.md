@@ -32,7 +32,7 @@ El registro [agents.json](../../starter/agents.json) documenta la entrada y el m
 | Gemini CLI | `GEMINI.md` | Integración mediante archivo de instrucciones |
 | Genérico / manual | `FIELD-AGENT-INSTRUCTIONS.md` | Fallback manual |
 
-Cada integración queda marcada como `manual_smoke_required` en el manifiesto generado. Sigue el procedimiento de prueba manual de la [guía del starter](../../starter/README.es.md) antes de afirmar compatibilidad con un runtime.
+Todas las integraciones listadas siguen marcadas `manual_smoke_required`; ninguna tiene compatibilidad certificada y todavía no se evaluaron las capacidades nativas de cada runtime. Sigue el procedimiento manual de la [guía del starter](../../starter/README.es.md) y completa el [registro de prueba](runtime-smoke-record.md) antes de hacer una afirmación.
 
 ## Actualización y desinstalación
 
