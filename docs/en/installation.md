@@ -32,7 +32,7 @@ The registry in [agents.json](../../starter/agents.json) records the entrypoint 
 | Gemini CLI | `GEMINI.md` | Instruction-file integration |
 | Generic / manual | `FIELD-AGENT-INSTRUCTIONS.md` | Manual fallback |
 
-Each integration remains marked `manual_smoke_required` in the generated manifest. Follow the manual smoke procedure in the [starter guide](../../starter/README.md) before claiming runtime compatibility.
+All listed integrations remain marked `manual_smoke_required`; none is certified for compatibility, and native runtime capabilities have not yet been assessed. Use the manual procedure in the [starter guide](../../starter/README.md) and complete the [smoke-test record](runtime-smoke-record.md) before making a claim.
 
 ## Update and uninstall
 
