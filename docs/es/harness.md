@@ -1,6 +1,6 @@
 # Arquitectura del harness F.I.E.L.D.
 
-**Estado: Propuesta.** Este documento define el ciclo previsto entre runtimes. No afirma que la CLI, el almacenamiento de sesiones o los adaptadores ya estén implementados. Los contratos de etapas y artefactos siguen siendo propuestas hasta su revisión.
+**Estado: CLI local e instalador para checkout implementados; las integraciones con runtimes todavía requieren pruebas manuales.** La CLI ofrece `init`, `status`, `doctor`, `resume`, `handoff`, `evaluate` y `validate`. Los contratos de etapas y artefactos siguen siendo propuestas hasta que se revisen explícitamente.
 
 ## Objetivos de diseño
 
@@ -21,7 +21,7 @@
 | Responsables humanos | Aportar contexto, validar el trabajo, aceptar responsabilidades operativas y decidir dentro de su autoridad | Completar automáticamente decisiones mediante el harness |
 | Planificador/evaluador opcional | Descomponer trabajo complejo o evaluar evidencia de forma independiente contra criterios explícitos | Aprobar, aceptar el trabajo operativo o exigir un patrón multiagente |
 
-El workspace dentro de `.field/` es la fuente durable del estado del engagement. La conversación con el agente es contexto temporal de trabajo. Un adaptador de runtime dirige al agente a las instrucciones F.I.E.L.D. y los registros del workspace; debe ser delgado y no bifurcar el método.
+El workspace dentro de `.field/` es la fuente durable del estado del engagement. La conversación con el agente es contexto temporal de trabajo. Una entrada de runtime dirige al agente a las instrucciones F.I.E.L.D. y los registros del workspace; debe ser delgada y no bifurcar el método.
 
 ## Ciclo de vida
 
@@ -50,7 +50,7 @@ flowchart TD
 
 ## Modelo de estado
 
-El progreso de sesión es distinto del estado de un artefacto. Los siguientes valores de máquina son **propuestos** y no deben reemplazar los estados de artefacto en `contracts/artifacts.json`.
+El progreso de sesión es distinto del estado de un artefacto. La CLI local lee y escribe `.field/session.json` con la versión de esquema `0.1`. Este esquema implementado es un formato inicial; no es una promesa de compatibilidad estable ni fue revisado como contrato.
 
 | Estado de sesión | Significado |
 |---|---|
@@ -61,7 +61,7 @@ El progreso de sesión es distinto del estado de un artefacto. Los siguientes va
 | `handed_off` | La sesión terminó con un handoff durable y una próxima acción |
 | `done` | La tarea acotada cumplió sus verificaciones; esto no significa que el engagement o una aprobación humana estén completos |
 
-Un registro de sesión debería identificar el engagement y runtime, etapa/gate activos, tarea acotada, IDs de artefactos esperados, responsable de la tarea o de la decisión cuando se conozca, criterios de verificación, estado, archivos modificados, referencias de evidencia, decisiones, bloqueos y una próxima acción. Los responsables desconocidos deben quedar explícitamente sin resolver. El formato y esquema canónicos del archivo son decisiones de implementación que se deben registrar antes de desarrollar el issue #9.
+El registro de sesión guarda engagement/runtime e idioma, etapa/gate y tarea activos, responsables cuando se conocen, criterios de verificación, estado, evidencia y decisiones, bloqueos, archivos modificados, próxima acción e historial de handoffs. Los responsables desconocidos quedan explícitamente sin resolver.
 
 ## Contrato de handoff
 
@@ -74,24 +74,41 @@ Cada handoff de sesión registra:
 - bloqueos o preguntas sin resolver;
 - una próxima acción, su resultado esperado y el responsable de decisión cuando corresponda.
 
-Un handoff describe progreso; no aprueba el trabajo. La reanudación lee el registro, informa su estado y continúa únicamente dentro de la autoridad registrada.
+Un handoff describe progreso; no aprueba el trabajo. La reanudación lee el registro, informa su estado y continúa únicamente dentro de la autoridad registrada. Un handoff `done` debe enumerar el trabajo completado.
 
 ## Comandos y etapas de entrega
 
-El script del starter sin dependencias externas, `python3 starter/field.py`, ya ofrece `init`, `status`, `resume` y `handoff`. El comando empaquetado `field` y la operación `validate` siguen planificados para los issues #11 y #5.
+Instala el comando `field` basado en el checkout con `./scripts/install.sh`; registra un enlace simbólico y no sobrescribe comandos existentes. `./scripts/uninstall.sh` elimina solo ese enlace. Consulta la [guía de instalación](instalacion.md) para los pasos y el registro de entradas de runtime.
 
-El registro actual de sesión es `.field/session.json`, con esquema propuesto versión `0.1`; `.field/session-handoff.md` agrega entradas de handoff legibles por personas. La CLI inicializa sin sobrescribir, muestra el estado, resume el último estado y registra un handoff. Estas operaciones locales no llaman a APIs de modelos ni aprueban trabajo. El esquema puede cambiar antes de su revisión.
+La CLI local ofrece:
 
-Mantener los adaptadores y comandos independientes del proveedor. Agregar actualización/desinstalación y soporte opcional de planificador/evaluador cuando estén definidos el ciclo central y la propiedad de los archivos.
+| Comando | Propósito |
+|---|---|
+| `field init` | Elegir idioma/runtime y crear un workspace sin sobrescribir archivos |
+| `field status RUTA` | Mostrar el estado durable de la sesión |
+| `field doctor RUTA` | Revisar manifiesto, entrada seleccionada y archivos administrados |
+| `field resume RUTA` | Leer contexto, decisiones, evidencia y último handoff sin cambiar el estado |
+| `field handoff RUTA ...` | Agregar un handoff y actualizar el estado de sesión |
+| `field evaluate PAQUETE.json --workspace RUTA` | Registrar hallazgos de evaluación vinculados con evidencia, sin aprobar el trabajo |
+| `field validate` | Revisar contratos, documentación bilingüe, enlaces y registro de runtimes |
+
+Ejecuta `scripts/session-demo.sh` para el recorrido sintético inicializar → handoff → reanudar. Ejecuta `field validate` para controles determinísticos del repositorio. Estos comandos operan sobre archivos locales; no llaman a APIs de modelos ni deciden aprobaciones.
+
+El registro de runtimes genera entradas mediante archivos de instrucciones o reglas de proyecto. Son puntos de integración generados, no paquetes nativos de skills/agentes ni certificaciones de compatibilidad. Cada runtime requiere una prueba manual. Los adaptadores nativos se agregarán solo contra formatos verificados y deben apuntar al mismo método F.I.E.L.D. y a los mismos registros del proyecto.
 
 ## Contratos e issues relacionados
 
 - [Etapas y gates](../../contracts/stages.json)
 - [Contrato de artefactos](../../contracts/artifacts.json)
 - [Starter y selección de agente](../../starter/README.es.md)
+- [Guía de instalación](instalacion.md)
+- [Evaluación basada en evidencia](evaluacion.md)
+- [Validación del repositorio](validacion.md)
+- [Protocolo del coordinador](../../agent/coordinator.es.md)
 - [Issue #5 — validación determinística](https://github.com/Modern-Ash/field/issues/5)
 - [Issue #6 — generación del workspace](https://github.com/Modern-Ash/field/issues/6)
 - [Issue #7 — comportamiento del coordinador](https://github.com/Modern-Ash/field/issues/7)
 - [Issue #9 — ciclo durable de sesión](https://github.com/Modern-Ash/field/issues/9)
+- [Issue #10 — arquitectura del harness](https://github.com/Modern-Ash/field/issues/10)
 - [Issue #11 — instalador e integración nativa](https://github.com/Modern-Ash/field/issues/11)
 - [English version](../en/harness.md)
