@@ -36,4 +36,4 @@ Ver [referencias de diseño](docs/es/references.md) para la atribución y los co
 
 ## Estado
 
-Scaffold inicial. Los contratos de etapas y artefactos son propuestas y pueden cambiar mientras evoluciona el starter y su validación.
+Scaffold funcional. La CLI local permite inicializar workspaces, consultar estado, ejecutar doctor, reanudar, registrar handoffs, evaluar evidencia y validar el repositorio. Los contratos de etapas y artefactos siguen siendo propuestas. Las entradas de instrucciones/reglas por runtime aún requieren pruebas manuales; el empaquetado nativo de skills/agentes se gestiona por separado.
