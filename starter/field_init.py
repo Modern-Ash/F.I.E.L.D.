@@ -287,7 +287,7 @@ def initial_records(language):
             ".field/decisions.md": "# Decisiones\n\nEstado: Draft\n\n",
             ".field/handoffs.md": "# Handoffs\n\nEstado: Draft\n\n",
             ".field/session-handoff.md": "# Handoff de sesión\n\nSin sesiones registradas.\n",
-            ".field/artifacts/README.md": "# Artefactos del engagement\n\nGuarda aquí los documentos de trabajo con el nombre <artifact-id>.md, usando los IDs estables de .field/contracts/artifacts.json. Ejemplo: mission-brief.md. Parte de la plantilla correspondiente en .field/templates/ y complétala con información respaldada por fuentes. La inicialización crea plantillas, no artefactos completados. Actualiza el mismo archivo a medida que evoluciona el trabajo; no crees otro archivo para el mismo ID. field resume lista las rutas y el agente lee solo las que corresponden a la tarea actual.\n",
+            ".field/artifacts/README.md": "# Artefactos del engagement\n\nGuarda aquí los documentos de trabajo con el nombre <artifact-id>.md, usando los IDs estables de .field/contracts/artifacts.json. Ejemplo: mission-brief.md. Busca la sección `## <artifact-id>` en la plantilla fuente de .field/templates/, copia solo esa sección a este directorio y complétala con información respaldada por fuentes. La inicialización crea plantillas, no artefactos completados. Actualiza el mismo archivo a medida que evoluciona el trabajo; no crees otro archivo para el mismo ID. field resume lista las rutas y el agente lee solo las que corresponden a la tarea actual.\n",
         }
     return {
         ".field/mission.md": "# Mission\n\nStatus: Draft\n\n",
