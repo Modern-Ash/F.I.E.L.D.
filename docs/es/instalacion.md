@@ -23,7 +23,7 @@ El asistente pregunta el directorio del proyecto, el idioma y el runtime antes d
 El registro [agents.json](../../starter/agents.json) documenta la entrada y el modo de integración que genera el inicializador. Estos modos describen los archivos generados; no certifican compatibilidad.
 
 | Runtime | Entrada generada | Modo | Evaluación de capacidad nativa |
-| --- | --- | --- |
+| --- | --- | --- | --- |
 | Codex | `AGENTS.md` | Integración mediante archivo de instrucciones | No evaluada |
 | Claude Code | `CLAUDE.md` | Integración mediante archivo de instrucciones | No evaluada |
 | OpenCode | `AGENTS.md` | Integración mediante archivo de instrucciones | No evaluada |
@@ -38,4 +38,4 @@ Todas las integraciones listadas siguen marcadas `manual_smoke_required`; ningun
 
 Actualiza el checkout con `git pull --ff-only`; el enlace simbólico seguirá usando ese checkout. Ejecuta otra vez `./scripts/install.sh` para confirmar el lanzador. Para quitar el comando, usa `./scripts/uninstall.sh`; elimina solo el enlace simbólico y conserva el checkout y los workspaces generados.
 
-El manifiesto registra la versión de F.I.E.L.D., runtime, idioma, modo de integración, archivo de entrada y lista de archivos generados. Ejecuta `field doctor RUTA` para consultar versión, estado del adaptador y archivos administrados faltantes.
+El manifiesto registra la versión de F.I.E.L.D., runtime, idioma, modo de integración, archivo de entrada y lista de archivos generados. Ejecuta `field doctor RUTA` para consultar versión, entrada seleccionada, evaluación de capacidad nativa y archivos administrados faltantes.
