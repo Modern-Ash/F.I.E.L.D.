@@ -7,6 +7,7 @@ English is canonical. Spanish is maintained in parallel under docs/es/. Human-fa
 - [Method and stages](method.md)
 - [Artifact flow: inputs, outputs, and handoffs](artifact-flow.md)
 - [Operating guides](guides/index.md)
+- [End-to-end operating playbook](guides/end-to-end-playbook.md)
 - [Harness architecture and lifecycle](harness.md)
 - [Architecture decision records](decisions/)
 - [Artifact template catalog](../../templates/en/index.md)
@@ -22,6 +23,5 @@ English is canonical. Spanish is maintained in parallel under docs/es/. Human-fa
 Artifact statuses: Draft, Evidence-backed, Proposed, Unresolved, Owner-validated, Approved. Never mark an artifact validated or approved without explicit confirmation from the accountable person.
 
 [Spanish documentation](../es/README.md)
-
 
 Validation: [Validation](validation.md).

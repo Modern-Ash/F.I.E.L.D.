@@ -2,6 +2,7 @@
 
 El inglés es canónico. Consulta el [índice de guías en inglés](../../en/guides/index.md).
 
+- [Playbook operativo de principio a fin](playbook-fin-a-fin.md)
 - [Oportunidad, valor y evidencia](oportunidad-valor.md)
 - [Responsabilidades, gobernanza y handoffs](gobernanza.md)
 - [Adopción y ritmo operativo](adopcion.md)

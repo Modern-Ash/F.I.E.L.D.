@@ -7,6 +7,7 @@ El inglés es canónico y el español se mantiene en paralelo en docs/es/. La do
 - [Método y etapas](method.md)
 - [Flujo de artefactos: entradas, salidas y handoffs](flujo-artefactos.md)
 - [Guías operativas](guides/index.md)
+- [Playbook operativo de principio a fin](guides/playbook-fin-a-fin.md)
 - [Arquitectura y ciclo del harness](harness.md)
 - [Registros de decisiones de arquitectura](decisions/)
 - [Catálogo de plantillas de artefactos](../../templates/es/index.md)
@@ -22,6 +23,5 @@ El inglés es canónico y el español se mantiene en paralelo en docs/es/. La do
 Estados de artefactos: Draft, Evidence-backed, Proposed, Unresolved, Owner-validated, Approved. Nunca marques un artefacto como validado o aprobado sin confirmación explícita de la persona responsable.
 
 [Documentación en inglés](../en/README.md)
-
 
 Validación: [Validación](validacion.md).
