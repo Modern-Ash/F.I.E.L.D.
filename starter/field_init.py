@@ -324,7 +324,7 @@ def build_outputs(name, language, agent):
         "FIELD.md": localized_field_doc(name, language, agent),
         ".field/README.md": localized_readme(language),
         ".field/coordinator.md": workspace_text((ASSET_ROOT / "agent" / f"coordinator.{language}.md").read_text(encoding="utf-8")),
-        ".field/evaluator.md": workspace_text((HERE.parent / "agent" / f"evaluator.{language}.md").read_text(encoding="utf-8")),
+        ".field/evaluator.md": workspace_text((ASSET_ROOT / "agent" / f"evaluator.{language}.md").read_text(encoding="utf-8")),
         **initial_records(language),
         **localized_templates(language),
         **installed_contracts(),
