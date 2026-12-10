@@ -7,6 +7,40 @@
 
 F.I.E.L.D. no es lineal. Una etapa solo puede omitirse con una justificación registrada y evidencia de que sus condiciones de salida ya se cumplen. Si se omite una etapa, las entradas que habría producido deben existir igual, o quedar explícitamente Sin resolver.
 
+## Dónde se guardan los artefactos y cómo los lee el agente
+
+La inicialización crea **plantillas y registros del workspace**, no artefactos de etapa ya completados.
+
+| Ruta dentro del workspace inicializado | Qué contiene | Cómo se usa |
+|---|---|---|
+| `.field/templates/<plantilla-de-etapa>.md` | Plantillas vacías reutilizables, agrupadas por etapa F.I.E.L.D. | El agente abre la plantilla pertinente al redactar un artefacto |
+| `.field/contracts/artifacts.json` y `.field/contracts/stages.json` | IDs estables, mapeo de artefactos a etapas y contratos propuestos | El agente verifica el ID y la etapa correspondiente |
+| `.field/artifacts/<artifact-id>.md` | Documentos de trabajo de artefactos del engagement | El agente crea el archivo desde la plantilla pertinente y luego lo actualiza cuando cambia la evidencia |
+| `.field/evidence.md`, `.field/decisions.md`, `.field/handoffs.md` | Registros transversales de evidencia, decisiones y handoffs | El agente lee las entradas relevantes y agrega actualizaciones trazables |
+| `.field/session.json` y `.field/session-handoff.md` | Tarea acotada actual e historial de sesiones | `field resume .` reconstruye la sesión y señala el último handoff |
+
+Usá el ID estable del contrato como nombre de archivo, por ejemplo `.field/artifacts/mission-brief.md` o `.field/artifacts/workflow-baseline.md`. Mantené un documento de trabajo vigente por ID; actualizalo en el mismo archivo y conserva sus metadatos de versión y estado. El estado del artefacto no implica validación humana ni aprobación.
+
+### Ciclo de lectura y escritura
+
+1. El archivo de instrucciones o skill del runtime dirige al agente al coordinador F.I.E.L.D. en `.field/coordinator.md`.
+2. El agente ejecuta `field resume .` desde la raíz del workspace. La CLI muestra contexto del engagement/sesión, registros compartidos, último handoff e inventario de rutas de artefactos. **No** inyecta el contenido completo de todos los artefactos en la conversación.
+3. Según la tarea y etapa activa, el agente abre los artefactos existentes pertinentes, además de la plantilla y el contrato necesarios. No debe leer ni regenerar artefactos que no correspondan.
+4. El agente redacta o actualiza `.field/artifacts/<artifact-id>.md`, con afirmaciones respaldadas por fuentes y metadatos de la plantilla. Si falta información esencial, pregunta y espera en vez de inventarla.
+5. El agente registra en el handoff las rutas modificadas, referencias de evidencia, decisiones, bloqueos y una próxima acción. En la siguiente sesión repite el ciclo y abre los artefactos pertinentes a la nueva tarea.
+
+```mermaid
+flowchart TD
+    A["Skill o instrucciones del runtime"] --> B["Coordinador y field resume"]
+    B --> C["Inventario de rutas de artefactos"]
+    C --> D["Agente lee artefacto, evidencia, contrato y plantilla pertinentes"]
+    D --> E["Crea o actualiza .field/artifacts/<id>.md"]
+    E --> F["Handoff registra ruta modificada y próxima acción"]
+    F --> B
+```
+
+Esta convención aclara el almacenamiento del starter actual. El mapa de flujo que sigue continúa siendo una propuesta hasta que se revise el contrato; orienta la derivación y lectura, no es una aprobación automática.
+
 ## Vista general
 
 ```mermaid
