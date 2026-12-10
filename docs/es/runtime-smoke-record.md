@@ -1,6 +1,6 @@
 # Registro de prueba manual de runtime
 
-**Estado de esta plantilla:** Usa la plantilla de abajo para cada corrida. Los resultados ejecutados por un agente para Claude Code, Codex, OpenCode y GitHub Copilot CLI están en [Corridas registradas](#corridas-registradas). Todavía no tienen revisión humana, así que todas las entradas siguen como `manual_smoke_required`.
+**Estado de esta plantilla:** Usa la plantilla de abajo para cada corrida. Los resultados ejecutados por un agente para Claude Code, Codex, OpenCode y GitHub Copilot CLI están en [Corridas registradas](#corridas-registradas). El mantenedor los revisó y aceptó el 2026-12-10, así que esas cuatro entradas del registro están como `smoke_reviewed`; Gemini CLI, Cursor y el fallback genérico siguen como `manual_smoke_required`.
 
 Usa una copia por cada runtime, versión, sistema operativo y modo de integración probado. El resultado solo aplica a esa combinación.
 
@@ -57,11 +57,11 @@ Usa una copia por cada runtime, versión, sistema operativo y modo de integraci�
 - **¿Hay que actualizar el registro?:** Sí | No
 - **Revisado por / fecha:**
 
-Que exista un archivo generado no demuestra que el runtime lo cargue ni lo siga. Mantén el estado del registro como `manual_smoke_required` hasta registrar resultados observados. Una prueba manual aprobada no demuestra seguridad, privacidad, aprobación organizacional ni aptitud para producción.
+Que exista un archivo generado no demuestra que el runtime lo cargue ni lo siga. Mantén el estado del registro como `manual_smoke_required` hasta registrar resultados observados y que una persona los revise; recién entonces cámbialo a `smoke_reviewed`. Una prueba manual aprobada no demuestra seguridad, privacidad, aprobación organizacional ni aptitud para producción.
 
 ## Corridas registradas
 
-**Ejecución y revisión:** estas pruebas las ejecutó una sesión de agente de Claude Code en nombre del mantenedor del repositorio. **Ninguna persona revisó todavía estos resultados**, así que todas las entradas del registro siguen como `manual_smoke_required`.
+**Ejecución y revisión:** estas pruebas las ejecutó una sesión de agente de Claude Code en nombre del mantenedor del repositorio. **Revisión:** el mantenedor del repositorio revisó y aceptó estos resultados, incluidos los hallazgos y limitaciones de abajo, el 2026-12-10. La afirmación cubre solo las versiones de runtime, el sistema operativo y los comportamientos de la tabla.
 
 **Ronda 2: 2026-12-10.** Linux 7.0.0-48-generic, `main` de F.I.E.L.D. en `5799f85`. Cada runtime recibió un workspace sintético nuevo en inglés generado con `field init`, commiteado como repositorio git, y corrió tres sesiones no interactivas separadas, sin historial de chat compartido:
 
@@ -98,7 +98,7 @@ Que exista un archivo generado no demuestra que el runtime lo cargue ni lo siga.
 **No probados:**
 
 - Gemini CLI: excluido por el mantenedor. El skill y el agente evaluador generados no se verificaron en un runtime. El sitio de Gemini CLI indica que Antigravity CLI lo reemplazó el 2026-06-18.
-- Cursor: excluido por el mantenedor.
+- Cursor: excluido por el mantenedor; fuera del alcance del issue #11.
 
 **Ronda 1: 2026-12-09.** Claude Code y Codex aprobaron las sesiones de tarea y reanudación. En esa ronda se encontraron y corrigieron dos defectos: `field handoff` guardaba la tarea en `task` en lugar de `active_task`, y el coordinador omitía los flags de responsables. OpenCode quedó bloqueado porque su modelo gratuito agotó la cuota.
 

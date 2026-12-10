@@ -11,7 +11,7 @@ Quienes contribuyen pueden ejecutar `python3 starter/field.py init` desde un che
 
 El asistente pregunta idioma (inglés predeterminado, español disponible), runtime de agente, nombre del engagement y destino. Cada opción muestra el tipo de integración generada, la evaluación de capacidad nativa y el estado de la prueba manual. Crea una entrada de instrucciones específica del runtime, los archivos nativos de skill/agente documentados para ese runtime, FIELD.md, registros .field/, estado de sesión inicial con esquema 0.1, manifiesto, protocolos coordinador y evaluador localizados, los contratos en .field/contracts/ y todas las plantillas de artefactos y ceremonias en .field/templates/. Revisa todas las rutas antes de escribir y elimina los archivos creados si falla una escritura.
 
-Las entradas de instrucciones y nativas están listadas en el [registro de agentes](agents.json). La capacidad nativa es `documented` donde el formato se verificó con la documentación oficial del proveedor (`unassessed` para Cursor); la compatibilidad permanece `manual_smoke_required` hasta registrar el resultado de la prueba manual.
+Las entradas de instrucciones y nativas están listadas en el [registro de agentes](agents.json). La capacidad nativa es `documented` donde el formato se verificó con la documentación oficial del proveedor (`unassessed` para Cursor); la compatibilidad permanece `manual_smoke_required` hasta registrar el resultado de la prueba manual y que una persona lo revise; luego pasa a `smoke_reviewed` (Claude Code, Codex, OpenCode y GitHub Copilot desde el 2026-12-10).
 
 ## Procedimiento manual de smoke test
 

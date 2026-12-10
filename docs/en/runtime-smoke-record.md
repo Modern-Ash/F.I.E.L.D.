@@ -1,6 +1,6 @@
 # Runtime smoke-test record
 
-**Template status:** Use the template below for each run. Agent-run results for Claude Code, Codex, OpenCode, and GitHub Copilot CLI are recorded under [Recorded runs](#recorded-runs). They are not yet human-reviewed, so every registry entry stays `manual_smoke_required`.
+**Template status:** Use the template below for each run. Agent-run results for Claude Code, Codex, OpenCode, and GitHub Copilot CLI are recorded under [Recorded runs](#recorded-runs). The maintainer reviewed and accepted them on 2026-12-10, so those four registry entries are `smoke_reviewed`; Gemini CLI, Cursor, and the generic fallback stay `manual_smoke_required`.
 
 Use one copy of this record for each runtime, version, operating system, and integration mode tested. A result applies only to that combination.
 
@@ -57,11 +57,11 @@ Use one copy of this record for each runtime, version, operating system, and int
 - **Registry update needed:** Yes | No
 - **Reviewed by / date:**
 
-A generated file existing is not proof that a runtime loads or follows it. Keep the registry status at `manual_smoke_required` until observed results are recorded. A passing smoke test does not establish security, privacy, organizational approval, or suitability for production.
+A generated file existing is not proof that a runtime loads or follows it. Keep the registry status at `manual_smoke_required` until observed results are recorded and a human has reviewed them; only then set it to `smoke_reviewed`. A passing smoke test does not establish security, privacy, organizational approval, or suitability for production.
 
 ## Recorded runs
 
-**Tester and review:** a Claude Code agent session ran these tests for the repository maintainer. **No human has reviewed these results yet**, so every registry entry stays `manual_smoke_required`.
+**Tester and review:** a Claude Code agent session ran these tests for the repository maintainer. **Reviewed by:** the repository maintainer, who accepted these results, including the findings and limitations below, on 2026-12-10. The claim covers only the runtime versions, operating system, and behaviors in the table.
 
 **Round 2: 2026-12-10.** Linux 7.0.0-48-generic, F.I.E.L.D. `main` at `5799f85`. Each runtime got a fresh synthetic English workspace from `field init`, committed as a git repository, and ran three separate non-interactive sessions with no shared chat history:
 
@@ -98,7 +98,7 @@ A generated file existing is not proof that a runtime loads or follows it. Keep 
 **Not run:**
 
 - Gemini CLI: excluded by the maintainer. The generated skill and evaluator agent are unverified in a runtime. The Gemini CLI site says Antigravity CLI replaced it on 2026-06-18.
-- Cursor: excluded by the maintainer.
+- Cursor: excluded by the maintainer; out of scope for issue #11.
 
 **Round 1: 2026-12-09.** Claude Code and Codex passed the task and resume sessions. That round found and fixed two defects: `field handoff` stored the task under `task` instead of `active_task`, and the coordinator omitted the owner flags. OpenCode was blocked because its free model hit the usage limit.
 

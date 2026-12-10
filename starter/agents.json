@@ -7,7 +7,7 @@
       "instruction_file": "AGENTS.md",
       "reference": "https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide",
       "integration_type": "instruction_file",
-      "compatibility_status": "manual_smoke_required",
+      "compatibility_status": "smoke_reviewed",
       "native_capability_status": "documented",
       "native_files": [
         {
@@ -26,7 +26,7 @@
       "instruction_file": "CLAUDE.md",
       "reference": "https://docs.anthropic.com/en/docs/claude-code/memory",
       "integration_type": "instruction_file",
-      "compatibility_status": "manual_smoke_required",
+      "compatibility_status": "smoke_reviewed",
       "native_capability_status": "documented",
       "native_files": [
         {
@@ -54,7 +54,7 @@
       "instruction_file": "AGENTS.md",
       "reference": "https://opencode.ai/docs/instructions",
       "integration_type": "instruction_file",
-      "compatibility_status": "manual_smoke_required",
+      "compatibility_status": "smoke_reviewed",
       "native_capability_status": "documented",
       "native_files": [
         {
@@ -90,7 +90,7 @@
       "instruction_file": ".github/copilot-instructions.md",
       "reference": "https://docs.github.com/en/copilot/reference/custom-instructions-support",
       "integration_type": "repository_instructions",
-      "compatibility_status": "manual_smoke_required",
+      "compatibility_status": "smoke_reviewed",
       "native_capability_status": "documented",
       "native_files": [
         {
