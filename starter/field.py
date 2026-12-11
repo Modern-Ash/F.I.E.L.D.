@@ -363,6 +363,8 @@ def build_parser():
     parser = argparse.ArgumentParser(
         description="Manage F.I.E.L.D. engagement sessions / Gestiona sesiones de engagement F.I.E.L.D."
     )
+    version = json.loads(Path(__file__).with_name("version.json").read_text(encoding="utf-8"))["version"]
+    parser.add_argument("--version", action="version", version=f"F.I.E.L.D. {version}")
     commands = parser.add_subparsers(dest="command", required=True)
 
     init = commands.add_parser("init", help="Create a F.I.E.L.D. workspace / Crear un workspace F.I.E.L.D.")

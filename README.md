@@ -79,4 +79,8 @@ The local CLI and workspace scaffold are implemented. Stage and artifact contrac
 
 F.I.E.L.D. is independent and is not affiliated with or endorsed by its design references.
 
+## License
+
+F.I.E.L.D. is released under the [MIT License](LICENSE). The OpenAI Academy AI Leadership course is a methodology source only: its text is not redistributed here (see [design references](docs/en/references.md)).
+
 **English is canonical.** [Read the Spanish overview](README.es.md) or the full [English documentation](docs/en/README.md).

@@ -20,6 +20,7 @@ KNOWN_ADAPTERS = {
     "gemini-cli": ("Gemini CLI", "geminicli.com"),
     "generic": ("Generic / manual", None),
 }
+RELEASE_VERSION = re.compile(r"^\d+\.\d+\.\d+(?:(?:a|b|rc)\d+)?(?:\.dev\d+)?$")
 PAIRED_DOCS = (
     ("README.md", "README.es.md"),
     ("docs/en/README.md", "docs/es/README.md"),
@@ -286,6 +287,22 @@ def check_agents(root, errors):
             if label.casefold() in content and identifier not in registry_ids:
                 errors.append(f"{doc.relative_to(root)}: advertises unsupported runtime {label!r}; remove it or add a verified registry entry.")
 
+def check_release_metadata(root, errors):
+    pyproject = root / "pyproject.toml"
+    if not pyproject.is_file():
+        return  # installed package: release metadata is checked in the source tree only
+    text = pyproject.read_text(encoding="utf-8")
+    for expected in ('license = "MIT"', 'license-files = ["LICENSE"]', 'dynamic = ["version"]', 'path = "starter/version.json"'):
+        if expected not in text:
+            errors.append(f"pyproject.toml: expected {expected!r}; keep license and version metadata in one place.")
+    license_file = root / "LICENSE"
+    if not license_file.is_file() or not license_file.read_text(encoding="utf-8").startswith("MIT License"):
+        errors.append("LICENSE: MIT license text is missing; restore it to match pyproject.toml.")
+    data = load_json(root / "starter" / "version.json", errors)
+    version = data.get("version") if isinstance(data, dict) else None
+    if not isinstance(version, str) or not RELEASE_VERSION.match(version):
+        errors.append(f"starter/version.json: version {version!r} must be a PEP 440 release such as 0.1.0 or 0.2.0.dev0.")
+
 def validate(root):
     errors = []
     artifacts = check_contracts(root, errors)
@@ -301,6 +318,7 @@ def validate(root):
     check_language_pairs(root, errors)
     check_markdown_links(root, errors)
     check_agents(root, errors)
+    check_release_metadata(root, errors)
     return errors
 
 def main(argv=None):

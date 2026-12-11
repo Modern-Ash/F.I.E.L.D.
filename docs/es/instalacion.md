@@ -77,3 +77,7 @@ uv tool uninstall field-engagement-cli
 ```
 
 Estas operaciones afectan la instalación de la CLI en tu computadora. No eliminan los workspaces generados. Cada workspace registra en `.field/manifest.json` la versión de F.I.E.L.D. que lo creó; revisá y actualizá sus archivos de forma deliberada al adoptar una versión más nueva.
+
+## Versiones
+
+`field --version` muestra la versión instalada. `starter/version.json` es la única fuente de versión: la leen los metadatos del paquete, `field --version` y el `.field/manifest.json` de cada workspace, y `field validate` rechaza una versión que no sea una release PEP 440. Una etiqueta de release es `v` más esa versión, por ejemplo `v0.1.0`. Las builds de desarrollo entre releases llevan el sufijo `.devN`, por ejemplo `0.2.0.dev0`.
