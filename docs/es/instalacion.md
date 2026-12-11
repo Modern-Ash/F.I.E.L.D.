@@ -81,3 +81,16 @@ Estas operaciones afectan la instalación de la CLI en tu computadora. No elimin
 ## Versiones
 
 `field --version` muestra la versión instalada. `starter/version.json` es la única fuente de versión: la leen los metadatos del paquete, `field --version` y el `.field/manifest.json` de cada workspace, y `field validate` rechaza una versión que no sea una release PEP 440. Una etiqueta de release es `v` más esa versión, por ejemplo `v0.1.0`. Las builds de desarrollo entre releases llevan el sufijo `.devN`, por ejemplo `0.2.0.dev0`.
+
+## Integración continua y releases
+
+Cada pull request y cada push a `main` ejecuta [`validate.yml`](../../.github/workflows/validate.yml) en Ubuntu y macOS con Python 3.10 y 3.14, la versión más antigua y la más nueva que admite `requires-python`. Ejecuta `field validate` y las pruebas unitarias, construye las distribuciones fuente y wheel, y ejecuta [`scripts/package-smoke.sh`](../../scripts/package-smoke.sh), que instala cada distribución en un entorno virtual limpio y prueba `field --help`, `field --version`, `field init` y `field doctor`. Cualquier falla hace fallar el check. Windows no se prueba.
+
+Para publicar una release, fijá la versión en `starter/version.json`, mergeala a `main` y después empujá la etiqueta correspondiente:
+
+```sh
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+[`release.yml`](../../.github/workflows/release.yml) vuelve a ejecutar los checks, rechaza una etiqueta que no coincida con `starter/version.json`, construye y prueba las distribuciones, y crea una release de GitHub con el sdist, el wheel, un archivo `SHA256SUMS` y notas generadas. No necesita secretos ni aprobación manual: solo el job de release recibe `contents: write`, mediante el `GITHUB_TOKEN` incorporado. El paquete no se publica en PyPI.

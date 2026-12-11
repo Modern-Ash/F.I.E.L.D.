@@ -81,3 +81,16 @@ Both operations affect the computer-level CLI installation. They do not remove g
 ## Versions
 
 `field --version` prints the installed version. `starter/version.json` is the single version source: the package metadata, `field --version`, and each workspace's `.field/manifest.json` read it, and `field validate` rejects a version that is not a PEP 440 release. A release tag is `v` plus that version, such as `v0.1.0`. Development builds between releases carry a `.devN` suffix, such as `0.2.0.dev0`.
+
+## Continuous integration and releases
+
+Every pull request and every push to `main` runs [`validate.yml`](../../.github/workflows/validate.yml) on Ubuntu and macOS with Python 3.10 and 3.14, the oldest and newest versions allowed by `requires-python`. It runs `field validate`, the unit tests, builds the source and wheel distributions, and runs [`scripts/package-smoke.sh`](../../scripts/package-smoke.sh), which installs each distribution in a clean virtual environment and checks `field --help`, `field --version`, `field init`, and `field doctor`. Any failure fails the check. Windows is not tested.
+
+To release, set the version in `starter/version.json`, merge it to `main`, then push a matching tag:
+
+```sh
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+[`release.yml`](../../.github/workflows/release.yml) reruns the checks, rejects a tag that does not match `starter/version.json`, builds and smoke-tests the distributions, and creates a GitHub release with the sdist, the wheel, a `SHA256SUMS` file, and generated release notes. It needs no secrets or manual approval: only the release job gets `contents: write`, through the built-in `GITHUB_TOKEN`. The package is not published to PyPI.
