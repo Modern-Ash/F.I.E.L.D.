@@ -43,6 +43,12 @@ PAIRED_DOCS = (
     ("docs/en/guides/governance.md", "docs/es/guides/gobernanza.md"),
     ("docs/en/guides/adoption.md", "docs/es/guides/adopcion.md"),
     ("docs/en/guides/workflow-delivery.md", "docs/es/guides/diseno-entrega.md"),
+    ("docs/en/guides/first-engagement.md", "docs/es/guides/primer-engagement.md"),
+    ("docs/en/guides/end-to-end-playbook.md", "docs/es/guides/playbook-fin-a-fin.md"),
+    ("docs/en/cli-reference.md", "docs/es/referencia-cli.md"),
+    ("docs/en/validation.md", "docs/es/validacion.md"),
+    ("examples/session-lifecycle/README.md", "examples/session-lifecycle/README.es.md"),
+    ("examples/synthetic-engagement/README.md", "examples/synthetic-engagement/README.es.md"),
     ("starter/README.md", "starter/README.es.md"),
     ("templates/en/index.md", "templates/es/index.md"),
 )

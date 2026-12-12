@@ -1,6 +1,6 @@
 # F.I.E.L.D. harness architecture
 
-**Status: The installable CLI package and workspace scaffold are implemented in the current branch; runtime-native integrations still require manual smoke checks.** The CLI provides `init`, `status`, `doctor`, `resume`, `handoff`, `evaluate`, and `validate`. Stage and artifact contracts remain proposals until explicitly reviewed.
+**Status: the installable CLI and workspace scaffold are released and tested in CI. The maintainer reviewed smoke results for Claude Code, Codex, OpenCode, and GitHub Copilot; the other runtimes still need a manual smoke check** (see the [smoke-test record](runtime-smoke-record.md)). Stage and artifact contracts remain proposals until explicitly reviewed.
 
 ## Design goals
 
@@ -80,9 +80,9 @@ A handoff describes progress; it does not approve the work. Resume reads the rec
 
 ## Commands and rollout
 
-Install the checkout-based `field` command with `./scripts/install.sh`; it registers a symlink and does not overwrite an existing command. `./scripts/uninstall.sh` removes only that symlink. See the [installation guide](installation.md) for the supported setup and runtime entrypoint registry.
+Install the CLI on your computer with `uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git@v0.2.0"`, then run `field init <workspace-path>`. `./scripts/install.sh` is for contributors: it registers a symlink to the checkout and does not overwrite an existing command, and `./scripts/uninstall.sh` removes only that symlink. See the [installation guide](installation.md) for the full lifecycle and the runtime registry.
 
-The local command supports:
+The local CLI provides these commands; the [CLI reference](cli-reference.md) has their options, files, and exit codes:
 
 | Command | Purpose |
 |---|---|

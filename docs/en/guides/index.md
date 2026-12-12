@@ -2,6 +2,7 @@
 
 English is canonical. See the Spanish [guide index](../../es/guides/index.md).
 
+- [Your first engagement, step by step](first-engagement.md)
 - [End-to-end operating playbook](end-to-end-playbook.md)
 - [Opportunity, value and evidence](opportunity-value.md)
 - [Ownership, governance and handoffs](governance.md)

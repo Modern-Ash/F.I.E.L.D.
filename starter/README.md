@@ -2,7 +2,7 @@
 
 Install the F.I.E.L.D. CLI on your computer, then initialize a workspace:
 
-    uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git"
+    uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git@v0.2.0"
     field init <workspace-path>
 
 To initialize the current directory, run `field init .`. The wizard asks for language and agent runtime, then writes the selected runtime's project instructions and native skill/agent files into the workspace together with the F.I.E.L.D. stages, contracts, records, and localized artifact and ceremony templates. Only the selected runtime's integration files are generated.
@@ -29,11 +29,11 @@ See the [artifact flow guide](../docs/en/artifact-flow.md) for the full read/wri
 4. Start a fresh agent session and ask it to resume. Confirm it reads the durable project records and identifies the latest handoff.
 5. Record the runtime and version tested. Claim compatibility only for the tested runtime and observed behaviors. Complete one [smoke-test record](../docs/en/runtime-smoke-record.md); leave unsupported or unobserved checks Not run.
 
-Local session commands:
+Local session commands, from a source checkout (with the installed CLI, use `field` instead; see the [CLI reference](../docs/en/cli-reference.md)):
 
     python3 starter/field.py status PATH
     python3 starter/field.py resume PATH
-    python3 starter/field.py handoff PATH --task "Map the current workflow" --stage I --status handed_off --next-action "Review the map with the workflow owner"
+    python3 starter/field.py handoff PATH --task "Map the current workflow" --stage I --gate G1 --status handed_off --next-action "Review the map with the workflow owner"
 
 Handoffs append to .field/session-handoff.md and update .field/session.json. The workspace also includes every contract artifact template and a ceremony record in the selected language. Repeat --artifact, --check, --completed, --changed-file, --evidence, --decision, and --blocker for additional entries. These commands operate on local files only; they do not call model APIs or approve work.
 

@@ -4,6 +4,9 @@ F.I.E.L.D. stands for Forward-deployed Implementation, Engineering, Learning & D
 
 English is canonical. Spanish is maintained in parallel under docs/es/. Human-facing documentation must be available in both languages; machine identifiers remain stable.
 
+- [Install the command](installation.md)
+- [Your first engagement, step by step](guides/first-engagement.md)
+- [CLI reference](cli-reference.md)
 - [Method and stages](method.md)
 - [Artifact flow: inputs, outputs, and handoffs](artifact-flow.md)
 - [Operating guides](guides/index.md)
@@ -12,7 +15,6 @@ English is canonical. Spanish is maintained in parallel under docs/es/. Human-fa
 - [Architecture decision records](decisions/)
 - [Artifact template catalog](../../templates/en/index.md)
 - [Ceremonies](ceremonies.md)
-- [Install the command](installation.md)
 - [Evidence-based evaluation](evaluation.md)
 - [Starter and agent selection](../../starter/README.md)
 - [Localization policy](localization.md)
