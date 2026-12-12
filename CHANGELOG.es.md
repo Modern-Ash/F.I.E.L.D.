@@ -1,0 +1,40 @@
+# Registro de cambios
+
+[English](CHANGELOG.md)
+
+Cambios que van a notar quienes usan F.I.E.L.D. Para actualizar, ver la [guía de instalación](docs/es/instalacion.md#actualizar-y-desinstalar).
+
+## Sin publicar
+
+- Documentación: un primer engagement paso a paso, una referencia de la CLI, una guía para contribuir, una política de seguridad y este registro de cambios.
+
+## 0.2.0 — 2026-12-12
+
+### Agregado
+
+- Etapa F guiada: `field-frame` enmarca la misión y `field-gate` revisa cualquier gate con la persona que decide.
+- `field artifact` crea un artefacto desde su plantilla y `field check` lista lo que falta en una etapa.
+- `field gate` registra una decisión `go`, `revise` o `stop` con su responsable, motivo y faltantes.
+- `field confirm` registra quién confirmó un artefacto o recibió un handoff. Después, F.I.E.L.D. avisa si el contenido cambia.
+- `field upgrade` lleva los archivos nuevos del engine a un workspace existente sin tocar sus registros.
+- `field init` acepta `--runtime`, `--lang` y `--name`, así que puede ejecutarse sin preguntas.
+
+### Cambiado
+
+- `field init` funciona en un proyecto que ya tiene `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` o `.github/copilot-instructions.md`: agrega un bloque marcado y conserva el resto.
+- `field handoff` avisa cuando el trabajo pasa un gate sin un `go` registrado.
+
+### Actualizar desde 0.1.0
+
+Los workspaces creados con 0.1.0 siguen funcionando. Instalá la CLI nueva y después ejecutá `field upgrade --dry-run` y `field upgrade` en cada workspace para obtener las skills nuevas. `uv tool upgrade` no cambia la versión, porque la instalación queda fija en un tag.
+
+## 0.1.0 — 2026-12-12
+
+Primera release.
+
+- CLI `field`: `init`, `status`, `resume`, `handoff`, `evaluate`, `doctor` y `validate`.
+- Workspaces en inglés o español, con las cinco etapas, plantillas de artefactos, contratos y registros de sesión.
+- Archivos de integración para Codex, Claude Code, OpenCode, Cursor, GitHub Copilot y Gemini CLI, más una opción genérica.
+- Licencia MIT y releases de GitHub con checksums.
+
+[Todas las releases](https://github.com/Modern-Ash/F.I.E.L.D./releases)

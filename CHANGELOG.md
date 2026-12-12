@@ -1,0 +1,40 @@
+# Changelog
+
+[Español](CHANGELOG.es.md)
+
+Changes that users of F.I.E.L.D. will notice. To update, see the [installation guide](docs/en/installation.md#update-and-uninstall).
+
+## Unreleased
+
+- Documentation: a step-by-step first engagement, a CLI reference, a contributing guide, a security policy, and this changelog.
+
+## 0.2.0 — 2026-12-12
+
+### Added
+
+- Guided stage F: `field-frame` frames the mission, and `field-gate` reviews any gate with the person who decides.
+- `field artifact` creates an artifact from its template, and `field check` lists what is missing in a stage.
+- `field gate` records a `go`, `revise`, or `stop` decision with its owner, reason, and open gaps.
+- `field confirm` records who confirmed an artifact or received a handoff. F.I.E.L.D. then reports if the content changes.
+- `field upgrade` brings new engine files to an existing workspace without touching its records.
+- `field init` accepts `--runtime`, `--lang`, and `--name`, so it can run without questions.
+
+### Changed
+
+- `field init` works in a project that already has `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, or `.github/copilot-instructions.md`: it adds a marked block and keeps the rest.
+- `field handoff` warns when the work passes a gate without a recorded `go`.
+
+### Update from 0.1.0
+
+Workspaces created with 0.1.0 still work. Install the new CLI, then run `field upgrade --dry-run` and `field upgrade` in each workspace to get the new skills. `uv tool upgrade` does not change the version, because the install is pinned to a tag.
+
+## 0.1.0 — 2026-12-12
+
+First release.
+
+- `field` CLI: `init`, `status`, `resume`, `handoff`, `evaluate`, `doctor`, and `validate`.
+- Workspaces in English or Spanish, with the five stages, artifact templates, contracts, and session records.
+- Integration files for Codex, Claude Code, OpenCode, Cursor, GitHub Copilot, and Gemini CLI, plus a generic option.
+- MIT license, and GitHub releases with checksums.
+
+[All releases](https://github.com/Modern-Ash/F.I.E.L.D./releases)
