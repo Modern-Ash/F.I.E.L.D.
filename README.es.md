@@ -8,6 +8,8 @@ Un harness por etapas para llevar una oportunidad de IA desde un problema operat
 
 F.I.E.L.D. incluye una CLI, instrucciones de proyecto y archivos de agente por runtime, registros durables del engagement, plantillas de artefactos, handoffs y validación local. El agente elegido trabaja las etapas junto con el usuario; la CLI conserva el estado del proyecto en archivos.
 
+Este repositorio es el **engine**. Instalás su CLI una vez y lo desplegás en tu propio proyecto o workspace con `field init`; vos y tu agente trabajan ahí, no en este repositorio.
+
 ## Las cinco etapas
 
 | Etapa | Nombre | Resultado principal | Gate |
@@ -57,7 +59,7 @@ Después abrí el agente elegido en el workspace y dale una tarea acotada, por e
 | `.field/contracts/`, `.field/manifest.json` | Contratos de etapas, artefactos y criterios; idioma, runtime, versión y archivos gestionados |
 | Archivos del runtime, como `CLAUDE.md` y `.claude/skills/field/SKILL.md` | Solo la entrada y los archivos nativos de skill/agente del runtime elegido |
 
-Todo son archivos locales del workspace; versionalos en tu propio repositorio si querés historial. `field init` nunca sobrescribe: si algún archivo destino existe, lista los conflictos y no escribe nada. Consultá el [flujo de artefactos](docs/es/flujo-artefactos.md) para ver cómo se conectan.
+Todo son archivos locales del workspace; versionalos en tu propio repositorio si querés historial. `field init` nunca sobrescribe: si algún archivo destino existe, lista los conflictos y no escribe nada. Desde v0.2.0 (sin publicar), un `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` o `.github/copilot-instructions.md` existente no es un conflicto: tu contenido queda igual y F.I.E.L.D. agrega su propio bloque marcado. Consultá el [flujo de artefactos](docs/es/flujo-artefactos.md) para ver cómo se conectan.
 
 ## Trabajar un engagement
 
@@ -66,6 +68,7 @@ Cada sesión sigue el mismo ciclo: el agente lee el coordinador y los registros 
 | Comando | Para qué sirve |
 |---|---|
 | `field init [ruta]` | Crear un workspace |
+| `field upgrade [ruta]` | Llevar skills, procedimientos y plantillas nuevas a un workspace existente (v0.2.0, sin publicar) |
 | `field status [ruta]` | Ver etapa, gate, estado, responsables y próxima acción |
 | `field resume [ruta]` | Empezar una sesión nueva: estado, contexto del engagement y último handoff |
 | `field handoff [ruta] --next-action "..."` | Registrar lo hecho y lo que sigue (`--task`, `--stage`, `--status`, `--artifact`, `--evidence`, `--decision`, `--blocker` y más; ver `field handoff --help`) |
@@ -99,7 +102,7 @@ uv tool upgrade field-engagement-cli
 uv tool uninstall field-engagement-cli
 ```
 
-Ninguno modifica los workspaces existentes. Cada workspace registra en `.field/manifest.json` la versión que lo creó. Consultá [versiones, CI y releases](docs/es/instalacion.md#versiones).
+Ninguno modifica los workspaces existentes. Después de actualizar a v0.2.0 (sin publicar), ejecutá `field upgrade --dry-run` y luego `field upgrade` dentro de un workspace para renovar sus archivos del engine; no se tocan artefactos, decisiones, evidencia ni estado de sesión. Cada workspace registra en `.field/manifest.json` la versión que lo creó. Consultá [versiones, CI y releases](docs/es/instalacion.md#versiones).
 
 ## Solución de problemas
 

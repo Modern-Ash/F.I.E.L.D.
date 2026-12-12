@@ -12,7 +12,7 @@ trap 'rm -rf "$WORK"' EXIT
 for package in "$DIST"/*.whl "$DIST"/*.tar.gz; do
   [ -f "$package" ] || { echo "Missing distribution in $DIST" >&2; exit 1; }
   echo "== $(basename "$package")"
-  rm -rf "$WORK/venv" "$WORK/ws"
+  rm -rf "$WORK/venv" "$WORK/ws" "$WORK/existing"
   "$PYTHON" -m venv "$WORK/venv"
   "$WORK/venv/bin/python" -m pip install --quiet "$package"
   # Run from an empty directory so the source checkout cannot shadow the installed package.
@@ -28,6 +28,11 @@ for package in "$DIST"/*.whl "$DIST"/*.tar.gz; do
   test -f "$WORK/ws/.field/artifacts/mission-brief.md"
   test -f "$WORK/ws/.claude/skills/field-frame/SKILL.md"
   test -f "$WORK/ws/.field/commands/field-frame.md"
+  mkdir "$WORK/existing" && echo "Project rules" > "$WORK/existing/AGENTS.md"
+  "$FIELD" init "$WORK/existing" --runtime codex --lang es --name "Package smoke" >/dev/null
+  grep -q "Project rules" "$WORK/existing/AGENTS.md"
+  grep -q "FIELD:START" "$WORK/existing/AGENTS.md"
+  "$FIELD" upgrade "$WORK/existing"
   cd - >/dev/null
 done
 echo "Package smoke passed for $EXPECTED"

@@ -80,6 +80,31 @@ uv tool uninstall field-engagement-cli
 
 Both operations affect the computer-level CLI installation. They do not remove generated workspaces. Each workspace records its generating F.I.E.L.D. version in `.field/manifest.json`; review and regenerate or update workspace files deliberately when adopting a newer release.
 
+### Deploy into an existing project (v0.2.0, unreleased)
+
+`field init` can run without questions, for example in a script:
+
+```sh
+field init . --runtime claude-code --lang en --name "My engagement"
+```
+
+If the project already has the runtime's shared instruction file (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, or `.github/copilot-instructions.md`), F.I.E.L.D. appends a block between `<!-- FIELD:START -->` and `<!-- FIELD:END -->` and leaves the rest unchanged. Any other existing target file is still a conflict, and nothing is written.
+
+### Upgrade a workspace (v0.2.0, unreleased)
+
+Upgrading the CLI does not change workspaces. Inside each one, run:
+
+```sh
+field upgrade --dry-run
+field upgrade
+```
+
+| Renewed | Never touched |
+|---|---|
+| Coordinator, evaluator, guided procedures, templates, contracts, native skill and agent files, `README.md` files under `.field/`, and the marked block in the instruction file | Artifacts, `FIELD.md`, mission, decisions, evidence, handoffs, confirmations, and session state |
+
+If an engine file was edited, or its origin is unknown because v0.1.0 created it, the previous version is copied to `.field/backups/` before it is replaced. Reapply your customizations from there. The command stops without changes if a new engine file would replace a file F.I.E.L.D. did not create, or if the workspace was created by a newer release than the CLI.
+
 ## Versions
 
 `field --version` prints the installed version. `starter/version.json` is the single version source: the package metadata, `field --version`, and each workspace's `.field/manifest.json` read it, and `field validate` rejects a version that is not a PEP 440 release. A release tag is `v` plus that version, such as `v0.1.0`. Development builds between releases carry a `.devN` suffix, such as `0.2.0.dev0`.

@@ -2,10 +2,12 @@
 """Initialize a F.I.E.L.D. engagement workspace using only the Python standard library."""
 
 import argparse
+import hashlib
 import json
 import os
 import re
 import shutil
+import sys
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -15,6 +17,8 @@ REPOSITORY_ROOT = HERE.parent
 ASSET_ROOT = HERE / "core_pack" if (HERE / "core_pack").is_dir() else REPOSITORY_ROOT
 TEMPLATE_ROOT = ASSET_ROOT / "templates"
 FIELD_VERSION = json.loads((HERE / "version.json").read_text(encoding="utf-8"))["version"]
+BLOCK_START = "<!-- FIELD:START -->"
+BLOCK_END = "<!-- FIELD:END -->"
 AGENTS = json.loads((HERE / "agents.json").read_text(encoding="utf-8"))["agents"]
 
 def now_utc():
@@ -310,15 +314,18 @@ def initial_records(language):
             ".field/evidence.md": "# Evidencia\n\nEstado: Draft\n\n",
             ".field/decisions.md": "# Decisiones\n\nEstado: Draft\n\n",
             ".field/session-handoff.md": "# Handoff de sesión\n\nSin sesiones registradas.\n",
-            ".field/artifacts/README.md": "# Artefactos del engagement\n\nGuarda aquí los documentos de trabajo con el nombre <artifact-id>.md, usando los IDs estables de .field/contracts/artifacts.json. Ejemplo: mission-brief.md. Crea cada uno con `field artifact <artifact-id>`, que copia su sección desde la plantilla fuente de .field/templates/, y complétalo con información respaldada por fuentes. La inicialización crea plantillas, no artefactos completados. Actualiza el mismo archivo a medida que evoluciona el trabajo; no crees otro archivo para el mismo ID. field resume lista las rutas y el agente lee solo las que corresponden a la tarea actual.\n",
         }
     return {
         ".field/mission.md": "# Mission\n\nStatus: Draft\n\n",
         ".field/evidence.md": "# Evidence\n\nStatus: Draft\n\n",
         ".field/decisions.md": "# Decisions\n\nStatus: Draft\n\n",
         ".field/session-handoff.md": "# Session handoff\n\nNo sessions recorded.\n",
-        ".field/artifacts/README.md": "# Engagement artifacts\n\nSave working artifact documents here as <artifact-id>.md, using stable IDs from .field/contracts/artifacts.json. For example: mission-brief.md. Create each one with `field artifact <artifact-id>`, which copies its section from the source template under .field/templates/, then complete it with sourced information. Initialization creates templates, not completed artifacts. Update the same file as the work evolves; do not create a second file for the same artifact ID. field resume lists artifact paths, and the agent reads only files relevant to the current task.\n",
     }
+
+def artifacts_readme(language):
+    if language == "es":
+        return "# Artefactos del engagement\n\nGuarda aquí los documentos de trabajo con el nombre <artifact-id>.md, usando los IDs estables de .field/contracts/artifacts.json. Ejemplo: mission-brief.md. Crea cada uno con `field artifact <artifact-id>`, que copia su sección desde la plantilla fuente de .field/templates/, y complétalo con información respaldada por fuentes. La inicialización crea plantillas, no artefactos completados. Actualiza el mismo archivo a medida que evoluciona el trabajo; no crees otro archivo para el mismo ID. field resume lista las rutas y el agente lee solo las que corresponden a la tarea actual.\n"
+    return "# Engagement artifacts\n\nSave working artifact documents here as <artifact-id>.md, using stable IDs from .field/contracts/artifacts.json. For example: mission-brief.md. Create each one with `field artifact <artifact-id>`, which copies its section from the source template under .field/templates/, then complete it with sourced information. Initialization creates templates, not completed artifacts. Update the same file as the work evolves; do not create a second file for the same artifact ID. field resume lists artifact paths, and the agent reads only files relevant to the current task.\n"
 
 # Only one locale is installed, so cross-locale links would dangle.
 CROSS_LOCALE_LINK = re.compile(r"\[[^\]]*\]\((?:\.\./(?:en|es)/[^)]*|[\w-]+\.(?:en|es)\.md)\)(?: · )?")
@@ -343,24 +350,63 @@ def localized_templates(language):
         raise SystemExit(f"No templates found / No se encontraron plantillas: {source}")
     return {f".field/templates/{item.name}": workspace_text(item.read_text(encoding="utf-8")) for item in files}
 
-def build_outputs(name, language, agent):
-    created_at = now_utc()
-    outputs = {
-        agent["instruction_file"]: agent_instruction(language, agent),
-        "FIELD.md": localized_field_doc(name, language, agent),
+def digest(text):
+    return hashlib.sha256(text.encode("utf-8", errors="surrogateescape")).hexdigest()
+
+def shared_file(agent):
+    """Return the instruction file if the project may already own one, such as AGENTS.md; otherwise None."""
+    shared = agent.get("integration_type") in {"instruction_file", "repository_instructions"}
+    return agent["instruction_file"] if shared else None
+
+def read_exact(path):
+    """Read text keeping its line endings, so the project's own content is written back unchanged."""
+    with path.open(encoding="utf-8", newline="") as stream:
+        return stream.read()
+
+def inside(root, relative):
+    """Resolve symlinks, so a linked file is edited instead of replaced, and refuse targets outside the workspace."""
+    path = (root / relative).resolve()
+    if not path.is_relative_to(root.resolve()):
+        raise ValueError(f"Path leaves the workspace / La ruta sale del workspace: {relative} -> {path}")
+    return path
+
+def merge_block(existing, block):
+    """Put the marked F.I.E.L.D. block into existing text, leaving everything else as it was."""
+    if "\r\n" in existing:
+        block = block.replace("\n", "\r\n")
+    starts, ends = existing.count(BLOCK_START), existing.count(BLOCK_END)
+    start, end = existing.find(BLOCK_START), existing.find(BLOCK_END)
+    if (starts, ends) == (1, 1) and start < end:
+        return existing[:start] + block.strip() + existing[end + len(BLOCK_END):]
+    if starts or ends:
+        raise ValueError("The F.I.E.L.D. markers in the instruction file are incomplete or repeated; fix them and retry / "
+                         "Los marcadores F.I.E.L.D. del archivo de instrucciones están incompletos o repetidos.")
+    body = block.strip()[len(BLOCK_START):-len(BLOCK_END)].strip()
+    if existing.count(body) == 1:  # written by v0.1.0, before the markers existed
+        return existing.replace(body, block.strip())
+    newline = "\r\n" if "\r\n" in existing else "\n"
+    return (existing.rstrip() + newline * 2 if existing.strip() else "") + block
+
+def engine_outputs(language, agent):
+    """Files that belong to the engine: field upgrade may renew them."""
+    instruction = agent_instruction(language, agent)
+    if shared_file(agent):
+        instruction = f"{BLOCK_START}\n{instruction.strip()}\n{BLOCK_END}\n"
+    return {
+        agent["instruction_file"]: instruction,
         ".field/README.md": localized_readme(language),
+        ".field/artifacts/README.md": artifacts_readme(language),
         ".field/coordinator.md": workspace_text((ASSET_ROOT / "agent" / f"coordinator.{language}.md").read_text(encoding="utf-8")),
         ".field/evaluator.md": workspace_text((ASSET_ROOT / "agent" / f"evaluator.{language}.md").read_text(encoding="utf-8")),
-        **initial_records(language),
         **localized_templates(language),
         **installed_contracts(),
         **{f".field/commands/{name}.md": text for name, text in command_texts(language).items()},
         **native_outputs(language, agent),
     }
-    session = initial_session(name, language, agent, created_at)
-    outputs[".field/session.json"] = json.dumps(session, ensure_ascii=False, indent=2) + "\n"
-    managed_files = sorted([*outputs.keys(), ".field/manifest.json"])
-    manifest = {
+
+def build_manifest(name, language, agent, created_at, engine):
+    records = ["FIELD.md", ".field/session.json", ".field/manifest.json", *initial_records(language)]
+    return {
         "schema_version": "0.2",
         "project_name": "F.I.E.L.D.",
         "engagement_name": name,
@@ -374,10 +420,23 @@ def build_outputs(name, language, agent):
         "instruction_file": agent["instruction_file"],
         "native_files": [item["path"] for item in agent.get("native_files", [])],
         "field_version": FIELD_VERSION,
-        "managed_files": managed_files,
+        "managed_files": sorted([*engine, *records]),
+        # Tells field upgrade whether a file was edited since the engine wrote it.
+        "engine_files": {path: digest(text) for path, text in engine.items() if path != shared_file(agent)},
     }
-    outputs[".field/manifest.json"] = json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
-    return outputs
+
+def build_outputs(name, language, agent):
+    created_at = now_utc()
+    engine = engine_outputs(language, agent)
+    session = initial_session(name, language, agent, created_at)
+    return {
+        **engine,
+        "FIELD.md": localized_field_doc(name, language, agent),
+        **initial_records(language),
+        ".field/session.json": json.dumps(session, ensure_ascii=False, indent=2) + "\n",
+        ".field/manifest.json": json.dumps(
+            build_manifest(name, language, agent, created_at, engine), ensure_ascii=False, indent=2) + "\n",
+    }
 
 def ensure_directory(path, created_dirs):
     missing = []
@@ -391,10 +450,18 @@ def ensure_directory(path, created_dirs):
         directory.mkdir()
         created_dirs.append(directory)
 
-def write_workspace(target, outputs):
+def write_workspace(target, outputs, shared=None):
+    """Write all files or none. Only the shared instruction file may already exist."""
     if target.exists() and not target.is_dir():
         raise OSError(f"Destination is not a directory / El destino no es un directorio: {target}")
-    conflicts = [relative for relative in outputs if (target / relative).exists()]
+    if (target / ".field" / "manifest.json").exists():
+        raise FileExistsError("Already a F.I.E.L.D. workspace; use field upgrade / Ya es un workspace F.I.E.L.D.; usá field upgrade.")
+    original = None
+    if shared and (target / shared).exists():
+        shared_path = inside(target, shared)
+        original = shared_path.read_bytes()
+        outputs = {**outputs, shared: merge_block(read_exact(shared_path), outputs[shared])}
+    conflicts = [relative for relative in outputs if (target / relative).exists() and (original is None or relative != shared)]
     if conflicts:
         message = "Refusing to overwrite / No se sobrescriben archivos:"
         raise FileExistsError(message + "\n" + "\n".join(f"- {item}" for item in conflicts))
@@ -407,11 +474,15 @@ def write_workspace(target, outputs):
         for relative, content in outputs.items():
             staged_file = stage / relative
             staged_file.parent.mkdir(parents=True, exist_ok=True)
-            staged_file.write_text(content, encoding="utf-8")
+            staged_file.write_text(content, encoding="utf-8", newline="")
 
         ensure_directory(target, created_dirs)
         for relative in sorted(outputs):
             destination = target / relative
+            if relative == shared and original is not None:
+                shutil.copymode(shared_path, stage / relative)
+                os.replace(stage / relative, shared_path)
+                continue
             if destination.exists():
                 raise FileExistsError(
                     f"Conflict appeared before write / Apareció un conflicto antes de escribir: {relative}"
@@ -422,6 +493,8 @@ def write_workspace(target, outputs):
     except Exception:
         for path in reversed(installed_files):
             path.unlink(missing_ok=True)
+        if original is not None:
+            shared_path.write_bytes(original)
         for directory in reversed(created_dirs):
             try:
                 directory.rmdir()
@@ -434,25 +507,31 @@ def write_workspace(target, outputs):
 def main():
     parser = argparse.ArgumentParser(description="Create a F.I.E.L.D. engagement workspace.")
     parser.add_argument("target", nargs="?", help="Destination directory / Directorio de destino")
+    parser.add_argument("--runtime", choices=[agent["id"] for agent in AGENTS])
+    parser.add_argument("--lang", choices=("en", "es"))
+    parser.add_argument("--name")
     args = parser.parse_args()
 
-    language = ask_language()
-    agent = select_agent(language)
-    name = input("Engagement name / Nombre del engagement: ").strip()
+    unattended = bool(args.runtime and args.lang and args.name)
+    language = args.lang or ask_language()
+    agent = next((item for item in AGENTS if item["id"] == args.runtime), None) or select_agent(language)
+    name = (args.name or input("Engagement name / Nombre del engagement: ")).strip()
     if not name:
         raise SystemExit("Name required / El nombre es obligatorio.")
     default_target = slugify(name)
     target_input = args.target
-    if not target_input:
+    if not target_input and unattended:
+        target_input = default_target
+    elif not target_input:
         target_input = input(
             f"Destination / Destino (default: {default_target}): "
         ).strip() or default_target
     target = Path(target_input).expanduser().resolve()
     outputs = build_outputs(name, language, agent)
     try:
-        write_workspace(target, outputs)
-    except (OSError, FileExistsError) as exc:
-        print(f"F.I.E.L.D.: {exc}")
+        write_workspace(target, outputs, shared_file(agent))
+    except (OSError, ValueError) as exc:
+        print(f"F.I.E.L.D.: {exc}", file=sys.stderr)
         raise SystemExit(2) from exc
     created = "Espacio F.I.E.L.D. creado" if language == "es" else "F.I.E.L.D. workspace created"
     print(f"{created} / Workspace: {target}")

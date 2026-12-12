@@ -26,6 +26,9 @@ STATUSES = (
 STAGES = ("F", "I", "E", "L", "D")
 GATES = ("G0", "G1", "G2", "G3", "G4")
 
+def cli_version():
+    return json.loads(Path(__file__).with_name("version.json").read_text(encoding="utf-8"))["version"]
+
 def now_utc():
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
@@ -104,12 +107,22 @@ def print_status(data):
         for item in blockers:
             print(f"- {item}")
 
-def run_init(target):
+def run_init(args):
     script_dir = Path(__file__).resolve().parent
     sys.path.insert(0, str(script_dir))
     from field_init import main as init_main
-    sys.argv = [str(script_dir / "field_init.py")] + ([str(target)] if target else [])
-    init_main()
+    sys.argv = [str(script_dir / "field_init.py")]
+    for option in ("runtime", "lang", "name"):
+        value = getattr(args, option)
+        if value:
+            sys.argv.append(f"--{option}={value}")
+    if args.target:
+        sys.argv.extend(["--", args.target])
+    try:
+        init_main()
+    except EOFError as exc:
+        raise ValueError("No answer available; pass --runtime, --lang, and --name / "
+                         "No hay respuesta disponible; indicá --runtime, --lang y --name.") from exc
 
 def run_doctor(workspace):
     root = Path(workspace).expanduser().resolve()
@@ -139,6 +152,9 @@ def run_doctor(workspace):
         "problem": "Revisar" if es else "Needs attention",
     }
     print(f"{labels['version']}: {display(manifest.get('field_version'))}")
+    if manifest.get("field_version") != cli_version():
+        print(f"CLI: {cli_version()}. " + ("Ejecutá `field upgrade --dry-run` para ver qué cambiaría en este workspace." if es else
+                                           "Run `field upgrade --dry-run` to see what would change in this workspace."))
     print(f"{labels['runtime']}: {display(manifest.get('runtime_label') or manifest.get('runtime_id'))}")
     print(f"{labels['locale']}: {display(locale)}")
     print(f"{labels['integration']}: {display(manifest.get('integration_type'))}")
@@ -422,12 +438,21 @@ def build_parser():
     parser = argparse.ArgumentParser(
         description="Manage F.I.E.L.D. engagement sessions / Gestiona sesiones de engagement F.I.E.L.D."
     )
-    version = json.loads(Path(__file__).with_name("version.json").read_text(encoding="utf-8"))["version"]
-    parser.add_argument("--version", action="version", version=f"F.I.E.L.D. {version}")
+    parser.add_argument("--version", action="version", version=f"F.I.E.L.D. {cli_version()}")
     commands = parser.add_subparsers(dest="command", required=True)
 
     init = commands.add_parser("init", help="Create a F.I.E.L.D. workspace / Crear un workspace F.I.E.L.D.")
     init.add_argument("target", nargs="?", help="Destination directory")
+    init.add_argument("--runtime", help="Agent runtime ID, such as claude-code / ID del runtime")
+    init.add_argument("--lang", choices=("en", "es"), help="Documentation language / Idioma")
+    init.add_argument("--name", help="Engagement name / Nombre del engagement")
+
+    upgrade = commands.add_parser(
+        "upgrade", help="Renew engine files in a workspace; records stay untouched / "
+                        "Renovar archivos del engine en un workspace, sin tocar los registros"
+    )
+    upgrade.add_argument("workspace", nargs="?", default=".", help="F.I.E.L.D. workspace directory")
+    upgrade.add_argument("--dry-run", action="store_true", help="Show changes only / Solo mostrar los cambios")
 
     validate = commands.add_parser(
         "validate",
@@ -511,7 +536,7 @@ def main():
     args = build_parser().parse_args()
     try:
         if args.command == "init":
-            run_init(args.target)
+            run_init(args)
         elif args.command == "status":
             _, data = load_session(args.workspace)
             print_status(data)
@@ -531,6 +556,12 @@ def main():
             raise SystemExit(run_resume(args.workspace, data))
         elif args.command == "handoff":
             run_handoff(args)
+        elif args.command == "upgrade":
+            if __package__:
+                from . import field_upgrade
+            else:
+                import field_upgrade
+            raise SystemExit(field_upgrade.run(args.workspace, args.dry_run))
         elif args.command == "artifact":
             path, _ = load_session(args.workspace)
             print(field_stage.create_artifact(path.parent.parent, args.id))
