@@ -82,6 +82,41 @@ def confirmation_label(data, target, current):
         return f"modificado desde la confirmación de {people}" if es else f"changed since confirmed by {people}"
     return f"confirmado por {people}" if es else f"confirmed by {people}"
 
+def changed_artifacts(root, recorded):
+    """Return the IDs whose file no longer matches a recorded {id: sha256}; a deleted file counts as changed."""
+    current = artifact_fingerprints(root, recorded)
+    return sorted(key for key, value in recorded.items() if current.get(key) != value)
+
+def seal(text):
+    return {"length": len(text), "sha256": fingerprint(text)}
+
+def handoff_warnings(root, data):
+    """Differences between the latest handoff as recorded and the files as they are now."""
+    es = data.get("locale") == "es"
+    warnings = []
+    history = data.get("handoff_history") or []
+    changed = changed_artifacts(root, history[-1].get("artifact_fingerprints") or {}) if history else []
+    if changed:
+        warnings.append(("Modificados o borrados desde ese handoff: " if es else "Changed or deleted since that handoff: ")
+                        + ", ".join(changed))
+    sealed = data.get("handoff_log_seal")
+    if sealed:
+        path = root / ".field" / "session-handoff.md"
+        text = path.read_text(encoding="utf-8") if path.is_file() else ""
+        # Compare only the sealed part: adding text after it is allowed.
+        if seal(text[:sealed["length"]]) != sealed:
+            warnings.append("session-handoff.md fue editado después de registrarse; session.json conserva el original." if es else
+                            "session-handoff.md was edited after it was recorded; session.json keeps the original.")
+    return warnings
+
+def missing_label(data, target):
+    """Explain that a file which no longer exists had been confirmed; empty if it never was."""
+    _, records = confirmation_state(data, target, None)
+    if not records:
+        return ""
+    person = f"{records[0]['by']} ({records[0]['confirmed_at'][:10]})"
+    return f"había sido confirmado por {person}" if data.get("locale") == "es" else f"had been confirmed by {person}"
+
 def confirm(root, data, target, by, note, confirmed_at):
     """Return the confirmation a named person gave for an artifact or the latest handoff."""
     by = by.strip()
@@ -154,16 +189,16 @@ def run_check(root, data, stage_id):
     prints = artifact_fingerprints(root, stage["artifacts"])
     for artifact_id, gap in gaps:
         text = GAP_LABELS[locale][gap] if gap else ("completado" if es else "filled in")
-        if gap != "missing":
-            text += f"; {confirmation_label(data, artifact_id, prints[artifact_id])}"
+        label = missing_label(data, artifact_id) if gap == "missing" else confirmation_label(data, artifact_id, prints[artifact_id])
+        text += f"; {label}" if label else ""
         print(f"- {artifact_id}: {text}")
     decision = (data.get("gate_decisions") or {}).get(gate["id"])
     if decision:
         print((f"Decisión registrada: {decision['decision']}, {decision['owner']}" if es else
                f"Recorded decision: {decision['decision']}, {decision['owner']}"))
-        changed = sorted(key for key, value in decision["artifact_fingerprints"].items() if prints.get(key) != value)
+        changed = changed_artifacts(root, decision["artifact_fingerprints"])
         if changed:
-            print(("Modificados desde esa decisión: " if es else "Changed since that decision: ") + ", ".join(changed))
+            print(("Modificados o borrados desde esa decisión: " if es else "Changed or deleted since that decision: ") + ", ".join(changed))
     else:
         print("Sin decisión registrada para este gate." if es else "No decision recorded for this gate.")
     print("Solo revisa la estructura: no evalúa el contenido ni aprueba." if es else
@@ -194,7 +229,8 @@ def decide_gate(root, data, gate_id, decision, owner, rationale, evidence, occur
     gaps = []
     for artifact_id, gap in stage_gaps(root, stage):
         if gap:
-            gaps.append(f"{artifact_id} ({GAP_LABELS[locale][gap]})")
+            label = missing_label(data, artifact_id) if gap == "missing" else ""
+            gaps.append(f"{artifact_id} ({GAP_LABELS[locale][gap]}{'; ' + label if label else ''})")
         elif confirmation_state(data, artifact_id, prints[artifact_id])[0] != "confirmed":
             gaps.append(f"{artifact_id} ({confirmation_label(data, artifact_id, prints[artifact_id])})")
     target, status, blockers = stage, "in_progress", []

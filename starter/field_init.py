@@ -309,7 +309,6 @@ def initial_records(language):
             ".field/mission.md": "# Misión\n\nEstado: Draft\n\n",
             ".field/evidence.md": "# Evidencia\n\nEstado: Draft\n\n",
             ".field/decisions.md": "# Decisiones\n\nEstado: Draft\n\n",
-            ".field/handoffs.md": "# Handoffs\n\nEstado: Draft\n\n",
             ".field/session-handoff.md": "# Handoff de sesión\n\nSin sesiones registradas.\n",
             ".field/artifacts/README.md": "# Artefactos del engagement\n\nGuarda aquí los documentos de trabajo con el nombre <artifact-id>.md, usando los IDs estables de .field/contracts/artifacts.json. Ejemplo: mission-brief.md. Crea cada uno con `field artifact <artifact-id>`, que copia su sección desde la plantilla fuente de .field/templates/, y complétalo con información respaldada por fuentes. La inicialización crea plantillas, no artefactos completados. Actualiza el mismo archivo a medida que evoluciona el trabajo; no crees otro archivo para el mismo ID. field resume lista las rutas y el agente lee solo las que corresponden a la tarea actual.\n",
         }
@@ -317,7 +316,6 @@ def initial_records(language):
         ".field/mission.md": "# Mission\n\nStatus: Draft\n\n",
         ".field/evidence.md": "# Evidence\n\nStatus: Draft\n\n",
         ".field/decisions.md": "# Decisions\n\nStatus: Draft\n\n",
-        ".field/handoffs.md": "# Handoffs\n\nStatus: Draft\n\n",
         ".field/session-handoff.md": "# Session handoff\n\nNo sessions recorded.\n",
         ".field/artifacts/README.md": "# Engagement artifacts\n\nSave working artifact documents here as <artifact-id>.md, using stable IDs from .field/contracts/artifacts.json. For example: mission-brief.md. Create each one with `field artifact <artifact-id>`, which copies its section from the source template under .field/templates/, then complete it with sourced information. Initialization creates templates, not completed artifacts. Update the same file as the work evolves; do not create a second file for the same artifact ID. field resume lists artifact paths, and the agent reads only files relevant to the current task.\n",
     }

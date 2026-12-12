@@ -244,6 +244,8 @@ def run_resume(workspace, data):
         latest = field_stage.handoff_fingerprint(data["handoff_history"][-1])
         print(("\nRecepción del último handoff: " if es else "\nLatest handoff receipt: ")
               + field_stage.confirmation_label(data, "handoff", latest))
+        for warning in field_stage.handoff_warnings(root, data):
+            print(warning)
 
     if data["status"] == "waiting_for_human":
         owner = display(data.get("decision_owner"))
@@ -269,8 +271,7 @@ def run_resume(workspace, data):
           "Resume only this task within its recorded scope and authority.")
     return 0
 
-def append_handoff(path, entry, locale):
-    handoff_file = path.parent / "session-handoff.md"
+def handoff_text(entry, locale):
     if locale == "es":
         labels = {
             "title": "Handoff de sesión",
@@ -332,8 +333,7 @@ def append_handoff(path, entry, locale):
         f"- **{labels['next']}:** {entry['next_action']}",
         "",
     ]
-    with handoff_file.open("a", encoding="utf-8") as stream:
-        stream.write("\n".join(lines) + "\n")
+    return "\n".join(lines) + "\n"
 
 def run_handoff(args):
     path, data = load_session(args.workspace)
@@ -371,13 +371,21 @@ def run_handoff(args):
     record_entry(path, data, entry)
 
 def record_entry(path, data, entry):
+    handoff_file = path.parent / "session-handoff.md"
+    edited = [text for text in field_stage.handoff_warnings(path.parent.parent, data) if "session-handoff.md" in text]
+    if edited:
+        print(f"Warning / Aviso: {edited[0]}", file=sys.stderr)
+    section = handoff_text(entry, data.get("locale", "en"))
+    existing = handoff_file.read_text(encoding="utf-8") if handoff_file.is_file() else ""
+    data["handoff_log_seal"] = field_stage.seal(existing + section)
     data.update({key: value for key, value in entry.items() if key != "task"})
     data.pop("task", None)  # older handoffs stored the task under the wrong key
     data["active_task"] = entry["task"]
     data["updated_at"] = entry["occurred_at"]
     data.setdefault("handoff_history", []).append(entry)
     write_session(path, data)
-    append_handoff(path, entry, data.get("locale", "en"))
+    with handoff_file.open("a", encoding="utf-8") as stream:
+        stream.write(section)
     if data.get("locale") == "es":
         print(f"Handoff registrado: {path.parent / 'session-handoff.md'}")
         print(f"Estado de sesión: {entry['status']} | Próxima acción: {entry['next_action']}")
@@ -389,6 +397,8 @@ def run_confirm(args):
     path, data = load_session(args.workspace)
     root = path.parent.parent
     record = field_stage.confirm(root, data, args.target, args.by, args.note, now_utc())
+    for warning in field_stage.handoff_warnings(root, data) if args.target == "handoff" else ():
+        print(f"Warning / Aviso: {warning}", file=sys.stderr)
     data.setdefault("confirmations", []).append(record)
     data["updated_at"] = record["confirmed_at"]
     write_session(path, data)

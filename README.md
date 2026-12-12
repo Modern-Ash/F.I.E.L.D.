@@ -53,7 +53,7 @@ Then open your selected agent in the workspace and give it one bounded task, for
 | `.field/artifacts/` | Your working artifacts, named by contract ID, such as `.field/artifacts/mission-brief.md` |
 | `.field/templates/` | Localized source templates; a template is not a completed artifact |
 | `.field/session.json`, `.field/session-handoff.md` | Durable session state and readable handoff history |
-| `.field/mission.md`, `.field/decisions.md`, `.field/evidence.md`, `.field/handoffs.md` | Engagement records |
+| `.field/mission.md`, `.field/decisions.md`, `.field/evidence.md` | Engagement records |
 | `.field/contracts/`, `.field/manifest.json` | Stage, artifact, and criteria contracts; language, runtime, version, and managed files |
 | Runtime files, such as `CLAUDE.md` and `.claude/skills/field/SKILL.md` | Only the entrypoint and native skill/agent files for the runtime you chose |
 
