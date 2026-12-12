@@ -1,5 +1,6 @@
-"""Stage artifacts, gap checks, and recorded gate decisions for a F.I.E.L.D. workspace."""
+"""Stage artifacts, gap checks, confirmations, and gate decisions for a F.I.E.L.D. workspace."""
 
+import hashlib
 import json
 import re
 from datetime import date
@@ -51,6 +52,72 @@ def create_artifact(root, artifact_id):
         raise ValueError(f"Artifact already exists; edit it in place / El artefacto ya existe; editalo: {path}") from exc
     return path
 
+def fingerprint(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+def artifact_fingerprints(root, artifact_ids):
+    """Return {id: sha256} for artifacts that exist; text mode keeps it stable across line endings."""
+    paths = {item: artifact_path(root, item) for item in artifact_ids if re.fullmatch(r"[a-z0-9-]+", item)}
+    return {key: fingerprint(path.read_text(encoding="utf-8")) for key, path in paths.items() if path.is_file()}
+
+def handoff_fingerprint(entry):
+    return fingerprint(json.dumps(entry, ensure_ascii=False, sort_keys=True))
+
+def confirmation_state(data, target, current):
+    """Return (state, confirmations): confirmed, changed since confirmation, or unconfirmed."""
+    records = [item for item in data.get("confirmations") or [] if item["target"] == target]
+    valid = [item for item in records if item["sha256"] == current]
+    if valid:
+        return "confirmed", valid
+    return ("changed", records[-1:]) if records else ("unconfirmed", [])
+
+def confirmation_label(data, target, current):
+    es = data.get("locale") == "es"
+    state, records = confirmation_state(data, target, current)
+    # Handoffs are append-only: a mismatch means a newer handoff, not an edited one.
+    if state == "unconfirmed" or (state == "changed" and target == "handoff"):
+        return "sin confirmar" if es else "not confirmed"
+    people = ", ".join(f"{item['by']} ({item['confirmed_at'][:10]})" for item in records)
+    if state == "changed":
+        return f"modificado desde la confirmación de {people}" if es else f"changed since confirmed by {people}"
+    return f"confirmado por {people}" if es else f"confirmed by {people}"
+
+def confirm(root, data, target, by, note, confirmed_at):
+    """Return the confirmation a named person gave for an artifact or the latest handoff."""
+    by = by.strip()
+    if not by:
+        raise ValueError("A confirmation needs a named person / Una confirmación necesita una persona identificada.")
+    if target == "handoff":
+        history = data.get("handoff_history") or []
+        if not history:
+            raise ValueError("No handoff to confirm / No hay un handoff para confirmar.")
+        current, reference = handoff_fingerprint(history[-1]), history[-1]["occurred_at"]
+    else:
+        stage = next((item for item in load_stages(root) if target in item["artifacts"]), None)
+        if stage is None:
+            raise ValueError(f"Unknown artifact / Artefacto desconocido: {target}")
+        gap = dict(stage_gaps(root, stage))[target]
+        if gap:
+            raise ValueError(f"Cannot confirm / No se puede confirmar {target}: "
+                             f"{GAP_LABELS['en'][gap]} / {GAP_LABELS['es'][gap]}")
+        current, reference = artifact_fingerprints(root, [target])[target], f".field/artifacts/{target}.md"
+    return {"target": target, "reference": reference, "by": by, "note": note.strip(),
+            "sha256": current, "confirmed_at": confirmed_at}
+
+def append_confirmation(root, record, locale):
+    es = locale == "es"
+    path = root / ".field" / "confirmations.md"
+    header = "" if path.exists() else ("# Confirmaciones\n" if es else "# Confirmations\n")
+    rows = (
+        ("Confirmado por" if es else "Confirmed by", record["by"]),
+        ("Referencia" if es else "Reference", record["reference"]),
+        ("Nota" if es else "Note", record["note"] or ("Ninguna" if es else "None")),
+        ("Huella SHA-256" if es else "SHA-256 fingerprint", record["sha256"]),
+    )
+    with path.open("a", encoding="utf-8") as stream:
+        stream.write(f"{header}\n## {record['target']} — {record['confirmed_at']}\n\n")
+        stream.writelines(f"- **{label}:** {value}\n" for label, value in rows)
+
 def stage_gaps(root, stage):
     """Return (artifact_id, gap) pairs; gap is None, "missing", or "unfilled".
 
@@ -84,12 +151,19 @@ def run_check(root, data, stage_id):
     gate = stage["gate"]
     print(f"{stage['id']} — {stage['labels'][locale]} | {gate['id']} — {gate['labels'][locale]}")
     gaps = stage_gaps(root, stage)
+    prints = artifact_fingerprints(root, stage["artifacts"])
     for artifact_id, gap in gaps:
-        print(f"- {artifact_id}: {GAP_LABELS[locale][gap] if gap else ('completado' if es else 'filled in')}")
+        text = GAP_LABELS[locale][gap] if gap else ("completado" if es else "filled in")
+        if gap != "missing":
+            text += f"; {confirmation_label(data, artifact_id, prints[artifact_id])}"
+        print(f"- {artifact_id}: {text}")
     decision = (data.get("gate_decisions") or {}).get(gate["id"])
     if decision:
         print((f"Decisión registrada: {decision['decision']}, {decision['owner']}" if es else
                f"Recorded decision: {decision['decision']}, {decision['owner']}"))
+        changed = sorted(key for key, value in decision["artifact_fingerprints"].items() if prints.get(key) != value)
+        if changed:
+            print(("Modificados desde esa decisión: " if es else "Changed since that decision: ") + ", ".join(changed))
     else:
         print("Sin decisión registrada para este gate." if es else "No decision recorded for this gate.")
     print("Solo revisa la estructura: no evalúa el contenido ni aprueba." if es else
@@ -116,7 +190,13 @@ def decide_gate(root, data, gate_id, decision, owner, rationale, evidence, occur
     index, stage = find_stage(stages, "gate", gate_id)
     es = data.get("locale") == "es"
     locale = "es" if es else "en"
-    gaps = [f"{artifact_id} ({GAP_LABELS[locale][gap]})" for artifact_id, gap in stage_gaps(root, stage) if gap]
+    prints = artifact_fingerprints(root, stage["artifacts"])
+    gaps = []
+    for artifact_id, gap in stage_gaps(root, stage):
+        if gap:
+            gaps.append(f"{artifact_id} ({GAP_LABELS[locale][gap]})")
+        elif confirmation_state(data, artifact_id, prints[artifact_id])[0] != "confirmed":
+            gaps.append(f"{artifact_id} ({confirmation_label(data, artifact_id, prints[artifact_id])})")
     target, status, blockers = stage, "in_progress", []
     if decision == "go":
         if index + 1 < len(stages):
@@ -143,6 +223,7 @@ def decide_gate(root, data, gate_id, decision, owner, rationale, evidence, occur
         # After go, the next gate belongs to whoever is confirmed for it, not to this owner by default.
         "decision_owner": None if decision == "go" else owner,
         "expected_artifacts": [],
+        "artifact_fingerprints": prints,
         "verification_criteria": [],
         "work_completed": [f"{gate_id}: {decision}"],
         "changed_files": [],
@@ -152,7 +233,7 @@ def decide_gate(root, data, gate_id, decision, owner, rationale, evidence, occur
         "next_action": action,
     }
     record = {"decision": decision, "owner": owner, "rationale": rationale,
-              "evidence_refs": evidence, "open_gaps": gaps, "recorded_at": occurred_at}
+              "evidence_refs": evidence, "open_gaps": gaps, "artifact_fingerprints": prints, "recorded_at": occurred_at}
     return entry, record, gaps
 
 def append_decision(root, gate_id, record, locale):

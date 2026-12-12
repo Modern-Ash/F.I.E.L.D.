@@ -93,6 +93,7 @@ La CLI local ofrece:
 | `field handoff RUTA ...` | Agregar un handoff y actualizar el estado de sesión |
 | `field artifact ID RUTA` | Crear un artefacto de trabajo desde su sección de plantilla, sin sobrescribir |
 | `field check RUTA` | Listar artefactos faltantes o sin completar de una etapa; solo estructura |
+| `field confirm ID RUTA --by NOMBRE` | Registrar que una persona confirmó un artefacto, o que recibió el último handoff con `handoff` como ID |
 | `field gate GATE RUTA ...` | Registrar una decisión go, revise o stop de una persona identificada, con los faltantes de ese momento |
 | `field evaluate PAQUETE.json --workspace RUTA` | Registrar hallazgos de evaluación vinculados con evidencia, sin aprobar el trabajo |
 | `field validate` | Revisar contratos, documentación bilingüe, enlaces y registro de runtimes |

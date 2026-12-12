@@ -15,7 +15,7 @@ Treat what the user wrote with this request as the starting input. If there is n
    - `value-hypothesis`: the observable change, its baseline and measure, and what would count as failure.
 3. Before drafting, ask up to five questions together, only those whose answers would change the mission, scope, owner, or evidence question. Wait for the answers. Write them into the artifact with their source.
 4. Draft from supplied information only. Start with the work; do not assume AI is the answer. Label each material claim Fact, Inference, Assumption, Proposal, or Unresolved, and replace every template placeholder, writing Unresolved where the answer is unknown.
-5. Show the user what you wrote and what remains open. Continue with the next artifact only when they agree. An artifact that does not apply can stay out; say why.
+5. Show the user what you wrote and what remains open. Then ask who confirms it. Only when that person explicitly confirms this content, run `field confirm ID . --by "NAME" --note "ROLE OR SOURCE"`. If they do not, leave it unconfirmed and continue when the user agrees. An artifact that does not apply can stay out; say why.
 6. Run `field check .` and report the gaps. It checks structure only, so also compare the artifacts with each other: the owner, scope, and evidence question must agree.
 7. Record the handoff. If the mission is ready for review, use `--status waiting_for_human`, `--gate G0`, and `--decision-owner` with the named owner when known.
 

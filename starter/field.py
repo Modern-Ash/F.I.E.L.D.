@@ -197,7 +197,8 @@ def print_context(label, path, locale, latest=False, limit=30):
     print("\n".join(lines) if lines else ("(vacío)" if locale == "es" else "(empty)"))
     return True
 
-def print_artifact_inventory(root, locale):
+def print_artifact_inventory(root, data):
+    locale = data.get("locale")
     directory = root / ".field" / "artifacts"
     es = locale == "es"
     label = "Artefactos del engagement" if es else "Engagement artifacts"
@@ -208,7 +209,8 @@ def print_artifact_inventory(root, locale):
         print(f"- {empty}")
         return
     for path in files:
-        print(f"- {path.stem}: {path.relative_to(root).as_posix()}")
+        state = field_stage.confirmation_label(data, path.stem, field_stage.fingerprint(path.read_text(encoding="utf-8")))
+        print(f"- {path.stem}: {path.relative_to(root).as_posix()} — {state}")
 
 def run_resume(workspace, data):
     root = Path(workspace).expanduser().resolve()
@@ -237,7 +239,11 @@ def run_resume(workspace, data):
                   root / ".field" / "evidence.md", data.get("locale"), latest=True)
     print_context("Último handoff" if es else "Latest handoff",
                   root / ".field" / "session-handoff.md", data.get("locale"), latest=True)
-    print_artifact_inventory(root, data.get("locale"))
+    print_artifact_inventory(root, data)
+    if data.get("handoff_history"):
+        latest = field_stage.handoff_fingerprint(data["handoff_history"][-1])
+        print(("\nRecepción del último handoff: " if es else "\nLatest handoff receipt: ")
+              + field_stage.confirmation_label(data, "handoff", latest))
 
     if data["status"] == "waiting_for_human":
         owner = display(data.get("decision_owner"))
@@ -301,6 +307,8 @@ def append_handoff(path, entry, locale):
     def bullets(items):
         return "\n".join(f"- {item}" for item in items) if items else "- None recorded / Sin registros"
 
+    prints = entry["artifact_fingerprints"]
+    artifacts = [f"{item} (SHA-256 {prints[item][:12]})" if item in prints else item for item in entry["expected_artifacts"]]
     lines = [
         f"\n## {labels['title']} — {entry['occurred_at']}",
         "",
@@ -312,7 +320,7 @@ def append_handoff(path, entry, locale):
         f"- **{labels['completed']}:**",
         bullets(entry['work_completed']),
         f"- **{labels['artifacts']}:**",
-        bullets(entry['changed_files'] + entry['expected_artifacts']),
+        bullets(entry['changed_files'] + artifacts),
         f"- **{labels['evidence']}:**",
         bullets(entry['evidence_refs']),
         f"- **{labels['decisions']}:**",
@@ -343,6 +351,7 @@ def run_handoff(args):
         "task_owner": args.task_owner if args.task_owner is not None else data.get("task_owner"),
         "decision_owner": args.decision_owner if args.decision_owner is not None else data.get("decision_owner"),
         "expected_artifacts": args.artifact,
+        "artifact_fingerprints": field_stage.artifact_fingerprints(path.parent.parent, args.artifact),
         "verification_criteria": args.check,
         "work_completed": args.completed,
         "changed_files": args.changed_file,
@@ -375,6 +384,16 @@ def record_entry(path, data, entry):
     else:
         print(f"Handoff recorded: {path.parent / 'session-handoff.md'}")
         print(f"Session state: {entry['status']} | Next action: {entry['next_action']}")
+
+def run_confirm(args):
+    path, data = load_session(args.workspace)
+    root = path.parent.parent
+    record = field_stage.confirm(root, data, args.target, args.by, args.note, now_utc())
+    data.setdefault("confirmations", []).append(record)
+    data["updated_at"] = record["confirmed_at"]
+    write_session(path, data)
+    field_stage.append_confirmation(root, record, data.get("locale"))
+    print(f"{args.target}: {field_stage.confirmation_label(data, args.target, record['sha256'])} | SHA-256 {record['sha256'][:12]}")
 
 def run_gate(args):
     path, data = load_session(args.workspace)
@@ -458,6 +477,15 @@ def build_parser():
     check.add_argument("workspace", nargs="?", default=".", help="F.I.E.L.D. workspace directory")
     check.add_argument("--stage", choices=STAGES, help="Stage to check; defaults to the active stage")
 
+    confirm = commands.add_parser(
+        "confirm", help="Record that a named person confirmed an artifact or received the latest handoff / "
+                        "Registrar que una persona confirmó un artefacto o recibió el último handoff"
+    )
+    confirm.add_argument("target", help="Artifact ID, or handoff / ID del artefacto, o handoff")
+    confirm.add_argument("workspace", nargs="?", default=".", help="F.I.E.L.D. workspace directory")
+    confirm.add_argument("--by", required=True, help="Person who confirmed / Persona que confirmó")
+    confirm.add_argument("--note", default="", help="Role, source, or condition / Rol, fuente o condición")
+
     gate = commands.add_parser(
         "gate", help="Record a gate decision made by a named person / Registrar la decisión de una persona responsable"
     )
@@ -499,6 +527,8 @@ def main():
         elif args.command == "check":
             path, data = load_session(args.workspace)
             raise SystemExit(field_stage.run_check(path.parent.parent, data, args.stage))
+        elif args.command == "confirm":
+            run_confirm(args)
         elif args.command == "gate":
             run_gate(args)
         elif args.command == "validate":

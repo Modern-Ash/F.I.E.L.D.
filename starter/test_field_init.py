@@ -105,6 +105,7 @@ class WorkspaceGenerationTest(unittest.TestCase):
                     if path.name != "README.md":
                         text = path.read_text(encoding="utf-8")
                         path.write_text(field_stage.BRACKETED.sub("Synthetic", text), encoding="utf-8")
+                        self.assertEqual(run("confirm", path.stem, str(target), "--by", "Synthetic owner").returncode, 0)
                 self.assertEqual(run("check", str(target)).returncode, 0)
                 run("gate", "G0", str(target), "--decision", "go", "--owner", "Synthetic owner", "--rationale", "Agreed")
                 self.assertEqual((session()["stage"], session()["gate"], session()["status"]), ("I", "G1", "handed_off"))
@@ -116,6 +117,46 @@ class WorkspaceGenerationTest(unittest.TestCase):
                 self.assertEqual((session()["stage"], session()["status"]), ("I", "blocked"))
                 run("gate", "G4", str(target), "--decision", "go", "--owner", "Synthetic owner", "--rationale", "Accepted")
                 self.assertEqual((session()["stage"], session()["status"]), ("D", "done"))
+
+    def test_confirmations_follow_content(self):
+        cli = Path(field_init.__file__).with_name("field.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "ws"
+            field_init.write_workspace(target, field_init.build_outputs("Synthetic", "en", field_init.AGENTS[0]))
+
+            def run(*args):
+                return subprocess.run([sys.executable, str(cli), *args], capture_output=True, text=True)
+
+            def handoff():
+                return run("handoff", str(target), "--task", "T", "--artifact", "mission-brief", "--next-action", "N")
+
+            self.assertEqual(run("confirm", "handoff", str(target), "--by", "Ana").returncode, 2)
+            self.assertEqual(run("confirm", "mission-brief", str(target), "--by", "Ana").returncode, 2)
+            run("artifact", "mission-brief", str(target))
+            self.assertEqual(run("confirm", "mission-brief", str(target), "--by", "Ana").returncode, 2)
+            brief = target / ".field/artifacts/mission-brief.md"
+            brief.write_text(field_stage.BRACKETED.sub("Synthetic", brief.read_text(encoding="utf-8")), encoding="utf-8")
+            self.assertEqual(run("confirm", "mission-brief", str(target), "--by", " ").returncode, 2)
+            self.assertIn("filled in; not confirmed", run("check", str(target)).stdout)
+            self.assertEqual(run("confirm", "mission-brief", str(target), "--by", "Ana", "--note", "Sponsor").returncode, 0)
+            self.assertIn("filled in; confirmed by Ana", run("check", str(target)).stdout)
+
+            self.assertEqual(handoff().returncode, 0)
+            self.assertIn("Latest handoff receipt: not confirmed", run("resume", str(target)).stdout)
+            self.assertEqual(run("confirm", "handoff", str(target), "--by", "Luis").returncode, 0)
+            self.assertIn("Latest handoff receipt: confirmed by Luis", run("resume", str(target)).stdout)
+            self.assertIn("mission-brief (SHA-256 ", (target / ".field/session-handoff.md").read_text(encoding="utf-8"))
+
+            run("gate", "G0", str(target), "--decision", "go", "--owner", "Ana", "--rationale", "R")
+            brief.write_bytes(brief.read_bytes().replace(b"\n", b"\r\n"))
+            self.assertIn("confirmed by Ana", run("check", str(target), "--stage", "F").stdout)
+            brief.write_text(brief.read_text(encoding="utf-8") + "New scope\n", encoding="utf-8")
+            checked = run("check", str(target), "--stage", "F").stdout
+            self.assertIn("changed since confirmed by Ana", checked)
+            self.assertIn("Changed since that decision: mission-brief", checked)
+            # A new handoff needs its own receipt.
+            handoff()
+            self.assertIn("Latest handoff receipt: not confirmed", run("resume", str(target)).stdout)
 
     def test_documented_packet_shape_is_accepted(self):
         import field_evaluate

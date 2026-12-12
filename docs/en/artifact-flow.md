@@ -17,9 +17,28 @@ Initialization creates **templates and workspace records**, not completed stage 
 | `.field/contracts/artifacts.json` and `.field/contracts/stages.json` | Stable artifact IDs, stage mapping, and proposed contracts | The agent checks the artifact ID and which stage owns it |
 | `.field/artifacts/<artifact-id>.md` | The engagement's working artifact documents | The agent creates a file from the relevant template, then revises that file as evidence changes |
 | `.field/evidence.md`, `.field/decisions.md`, `.field/handoffs.md` | Cross-cutting evidence, decisions, and handoff records | The agent reads relevant entries and adds traceable updates |
+| `.field/confirmations.md` | Who confirmed which artifact or handoff, when, and its fingerprint | Created by the first `field confirm` |
 | `.field/session.json` and `.field/session-handoff.md` | Current bounded task and session history | `field resume .` reconstructs the session and points to the latest handoff |
 
 Use the stable contract ID as the filename, for example `.field/artifacts/mission-brief.md` or `.field/artifacts/workflow-baseline.md`. Keep one current working document per artifact ID; update it in place and preserve its version and status metadata. The artifact's status does not imply human validation or approval.
+
+### Document lifecycle and confirmation
+
+Each artifact is one Markdown file. The agent or a person edits it; the CLI only creates it and records facts about it.
+
+| Step | Command | What changes |
+|---|---|---|
+| Create | `field artifact mission-brief` | A draft appears in `.field/artifacts/`, copied from the template |
+| Fill in | The agent or a person edits the file | `field check` stops reporting unfilled template fields |
+| Confirm | `field confirm mission-brief --by "NAME"` | A confirmation is recorded; the file itself is not modified |
+| Hand off | `field handoff --artifact mission-brief ...` | The handoff stores a fingerprint of the file as it was delivered |
+| Receive | `field confirm handoff --by "NAME"` | The person taking over confirms they received the latest handoff |
+| Decide | `field gate G0 ...` | The decision stores the fingerprints of the artifacts it was based on |
+| Change later | Edit the same file | `field check` and `field resume` report that it changed since it was confirmed or decided on |
+
+A fingerprint is the SHA-256 hash of the file's text. Any edit produces a different one, so the confirmation stops applying until someone confirms the new content. Confirmations are stored in `.field/session.json` and, in readable form, in `.field/confirmations.md`. The artifact's `Status` line is a label written by its author; the confirmation record shows who accepted which content.
+
+**A confirmation is not a digital signature.** The CLI records the name it is given and cannot verify identity or authority, and anyone who can edit the workspace can edit these records. It is also not a gate approval. For verifiable authorship, keep the workspace in Git and use signed commits and reviews. Git also keeps previous versions: F.I.E.L.D. stores only the current file and its fingerprints.
 
 ### Read and write cycle
 

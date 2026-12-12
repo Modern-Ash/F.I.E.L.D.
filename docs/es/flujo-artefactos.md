@@ -17,9 +17,28 @@ La inicialización crea **plantillas y registros del workspace**, no artefactos 
 | `.field/contracts/artifacts.json` y `.field/contracts/stages.json` | IDs estables, mapeo de artefactos a etapas y contratos propuestos | El agente verifica el ID y la etapa correspondiente |
 | `.field/artifacts/<artifact-id>.md` | Documentos de trabajo de artefactos del engagement | El agente crea el archivo desde la plantilla pertinente y luego lo actualiza cuando cambia la evidencia |
 | `.field/evidence.md`, `.field/decisions.md`, `.field/handoffs.md` | Registros transversales de evidencia, decisiones y handoffs | El agente lee las entradas relevantes y agrega actualizaciones trazables |
+| `.field/confirmations.md` | Quién confirmó qué artefacto o handoff, cuándo y su huella | Lo crea el primer `field confirm` |
 | `.field/session.json` y `.field/session-handoff.md` | Tarea acotada actual e historial de sesiones | `field resume .` reconstruye la sesión y señala el último handoff |
 
 Usá el ID estable del contrato como nombre de archivo, por ejemplo `.field/artifacts/mission-brief.md` o `.field/artifacts/workflow-baseline.md`. Mantené un documento de trabajo vigente por ID; actualizalo en el mismo archivo y conserva sus metadatos de versión y estado. El estado del artefacto no implica validación humana ni aprobación.
+
+### Ciclo de vida y confirmación de documentos
+
+Cada artefacto es un único archivo Markdown. Lo editan el agente o una persona; la CLI solo lo crea y registra datos sobre él.
+
+| Paso | Comando | Qué cambia |
+|---|---|---|
+| Crear | `field artifact mission-brief` | Aparece un borrador en `.field/artifacts/`, copiado de la plantilla |
+| Completar | El agente o una persona edita el archivo | `field check` deja de informar campos de la plantilla sin completar |
+| Confirmar | `field confirm mission-brief --by "NOMBRE"` | Se registra una confirmación; el archivo no se modifica |
+| Entregar | `field handoff --artifact mission-brief ...` | El handoff guarda una huella del archivo tal como se entregó |
+| Recibir | `field confirm handoff --by "NOMBRE"` | Quien toma el trabajo confirma que recibió el último handoff |
+| Decidir | `field gate G0 ...` | La decisión guarda las huellas de los artefactos en que se basó |
+| Cambiar después | Editar el mismo archivo | `field check` y `field resume` informan que cambió desde que se confirmó o se decidió |
+
+Una huella es el hash SHA-256 del texto del archivo. Cualquier edición produce otra distinta, así que la confirmación deja de valer hasta que alguien confirme el contenido nuevo. Las confirmaciones se guardan en `.field/session.json` y, en forma legible, en `.field/confirmations.md`. La línea `Estado` del artefacto es una etiqueta que escribe su autor; el registro de confirmación muestra quién aceptó qué contenido.
+
+**Una confirmación no es una firma digital.** La CLI registra el nombre que recibe y no puede verificar identidad ni autoridad; además, quien puede editar el workspace puede editar estos registros. Tampoco es la aprobación de un gate. Para una autoría verificable, mantené el workspace en Git y usá commits firmados y revisiones. Git también conserva las versiones anteriores: F.I.E.L.D. guarda solo el archivo vigente y sus huellas.
 
 ### Ciclo de lectura y escritura
 

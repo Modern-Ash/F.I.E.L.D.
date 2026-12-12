@@ -93,6 +93,7 @@ The local command supports:
 | `field handoff PATH ...` | Append a handoff and update session state |
 | `field artifact ID PATH` | Create one working artifact from its template section, without overwriting |
 | `field check PATH` | List missing or unfilled artifacts for a stage; structure only |
+| `field confirm ID PATH --by NAME` | Record that a named person confirmed an artifact, or received the latest handoff with `handoff` as the ID |
 | `field gate GATE PATH ...` | Record a go, revise, or stop decision made by a named person, with the gaps open at that moment |
 | `field evaluate PACKET.json --workspace PATH` | Record evidence-linked evaluation findings without approving work |
 | `field validate` | Check repository contracts, bilingual documents, links, and runtime registry |

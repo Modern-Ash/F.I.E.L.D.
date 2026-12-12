@@ -71,6 +71,7 @@ Cada sesión sigue el mismo ciclo: el agente lee el coordinador y los registros 
 | `field handoff [ruta] --next-action "..."` | Registrar lo hecho y lo que sigue (`--task`, `--stage`, `--status`, `--artifact`, `--evidence`, `--decision`, `--blocker` y más; ver `field handoff --help`) |
 | `field artifact ID [ruta]` | Crear un artefacto desde su plantilla, por ejemplo `mission-brief` (v0.2.0, sin publicar) |
 | `field check [ruta]` | Listar artefactos faltantes o sin completar de la etapa activa (v0.2.0, sin publicar) |
+| `field confirm ID [ruta] --by "..."` | Registrar que una persona confirmó un artefacto o recibió el último `handoff` (v0.2.0, sin publicar) |
 | `field gate G0 [ruta] --decision go --owner "..." --rationale "..."` | Registrar la decisión de una persona identificada: `go`, `revise` o `stop` (v0.2.0, sin publicar) |
 | `field evaluate paquete.json` | Registrar una evaluación independiente de un paquete de evidencia; nunca aprueba |
 | `field doctor [ruta]` | Revisar versión, runtime y que los archivos gestionados existan |
