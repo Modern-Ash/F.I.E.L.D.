@@ -35,6 +35,8 @@ PAIRED_DOCS = (
     ("docs/en/runtime-smoke-record.md", "docs/es/runtime-smoke-record.md"),
     ("docs/en/evaluation.md", "docs/es/evaluacion.md"),
     ("agent/evaluator.en.md", "agent/evaluator.es.md"),
+    ("agent/commands/field-frame.en.md", "agent/commands/field-frame.es.md"),
+    ("agent/commands/field-gate.en.md", "agent/commands/field-gate.es.md"),
     ("templates/en/evaluation-record.md", "templates/es/evaluation-record.md"),
     ("docs/en/guides/index.md", "docs/es/guides/index.md"),
     ("docs/en/guides/opportunity-value.md", "docs/es/guides/oportunidad-valor.md"),
@@ -251,9 +253,15 @@ def check_agents(root, errors):
             target = item.get("path") if isinstance(item, dict) else None
             if (
                 not isinstance(target, str) or not target or target.startswith(("/", "\\")) or ".." in Path(target).parts
-                or item.get("kind") not in {"skill", "evaluator_agent"}
+                or item.get("kind") not in {"skill", "command_skill", "evaluator_agent"}
             ):
                 errors.append(f"{path}: runtime {identifier!r} has an unsafe native file path or unknown kind: {item!r}.")
+            elif item["kind"] == "command_skill":
+                command = item.get("command")
+                if not isinstance(command, str) or Path(target).parent.name != command or not all(
+                    (root / "agent" / "commands" / f"{command}.{locale}.md").is_file() for locale in ("en", "es")
+                ):
+                    errors.append(f"{path}: runtime {identifier!r} command skill {target!r} needs a matching folder name and agent/commands/ files in both languages.")
         if not isinstance(instruction, str) or not instruction or instruction.startswith(("/", "\\")) or ".." in Path(instruction).parts:
             errors.append(f"{path}: runtime {identifier!r} needs a safe repository-relative instruction_file target.")
         known = KNOWN_ADAPTERS.get(identifier)

@@ -24,6 +24,10 @@ for package in "$DIST"/*.whl "$DIST"/*.tar.gz; do
   "$FIELD" doctor "$WORK/ws"
   test -f "$WORK/ws/.field/coordinator.md"
   test -f "$WORK/ws/CLAUDE.md"
+  "$FIELD" artifact mission-brief "$WORK/ws"
+  test -f "$WORK/ws/.field/artifacts/mission-brief.md"
+  test -f "$WORK/ws/.claude/skills/field-frame/SKILL.md"
+  test -f "$WORK/ws/.field/commands/field-frame.md"
   cd - >/dev/null
 done
 echo "Package smoke passed for $EXPECTED"

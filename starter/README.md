@@ -15,7 +15,7 @@ Instruction-file and native targets are listed in the [agent registry](agents.js
 
 ## Where artifacts go
 
-`field init` copies blank templates to `.field/templates/` and creates `.field/artifacts/README.md`. It does not create completed artifacts. When the agent works on an artifact, it takes the matching `## <artifact-id>` section from the stage template and saves that section as `.field/artifacts/<artifact-id>.md` (for example, `.field/artifacts/mission-brief.md`). It updates that file as the engagement evolves.
+`field init` copies blank templates to `.field/templates/` and creates `.field/artifacts/README.md`. It does not create completed artifacts. When the agent works on an artifact, it runs `field artifact <artifact-id>`, which copies the matching section from the stage template to `.field/artifacts/<artifact-id>.md` (for example, `.field/artifacts/mission-brief.md`). It updates that file as the engagement evolves.
 
 When a session starts, the runtime skill points the agent to `.field/coordinator.md`. The agent runs `field resume .`, which prints session context and an inventory of artifact paths. It then opens only the relevant artifacts, source template, contract, and evidence/decision records for the requested task. The CLI does not load every artifact into the model context automatically.
 

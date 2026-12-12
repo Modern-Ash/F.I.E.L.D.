@@ -69,9 +69,15 @@ Each session follows the same loop: the agent reads the coordinator and `.field/
 | `field status [path]` | Show stage, gate, status, owners, and next action |
 | `field resume [path]` | Start a new session: status, engagement context, and latest handoff |
 | `field handoff [path] --next-action "..."` | Record what was done and what comes next (`--task`, `--stage`, `--status`, `--artifact`, `--evidence`, `--decision`, `--blocker`, and more; see `field handoff --help`) |
+| `field artifact ID [path]` | Create one artifact from its template, such as `mission-brief` (v0.2.0, unreleased) |
+| `field check [path]` | List missing or unfilled artifacts for the active stage (v0.2.0, unreleased) |
+| `field confirm ID [path] --by "..."` | Record that a named person confirmed an artifact, or received the latest `handoff` (v0.2.0, unreleased) |
+| `field gate G0 [path] --decision go --owner "..." --rationale "..."` | Record the decision a named person made: `go`, `revise`, or `stop` (v0.2.0, unreleased) |
 | `field evaluate packet.json` | Record an independent evaluation of an evidence packet; it never approves |
 | `field doctor [path]` | Check version, runtime, and that managed files are present |
 | `field validate` | Check this repository's contracts, docs, and metadata (contributors) |
+
+In `main`, stage F is also available as a guided step: ask your agent for `field-frame` to frame the mission and `field-gate` to review G0 with its owner (in Claude Code, `/field-frame` and `/field-gate`). The other stages use the general `field` skill for now; see [issue #43](https://github.com/Modern-Ash/F.I.E.L.D./issues/43).
 
 To resume later, in a new agent session or with a different person, run `field resume` and continue from the recorded next action. See the [stage-by-stage method](docs/en/method.md), the [governance and handoffs guide](docs/en/guides/governance.md), and the [evaluation guide](docs/en/evaluation.md).
 

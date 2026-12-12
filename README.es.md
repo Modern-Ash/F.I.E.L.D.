@@ -69,9 +69,15 @@ Cada sesión sigue el mismo ciclo: el agente lee el coordinador y los registros 
 | `field status [ruta]` | Ver etapa, gate, estado, responsables y próxima acción |
 | `field resume [ruta]` | Empezar una sesión nueva: estado, contexto del engagement y último handoff |
 | `field handoff [ruta] --next-action "..."` | Registrar lo hecho y lo que sigue (`--task`, `--stage`, `--status`, `--artifact`, `--evidence`, `--decision`, `--blocker` y más; ver `field handoff --help`) |
+| `field artifact ID [ruta]` | Crear un artefacto desde su plantilla, por ejemplo `mission-brief` (v0.2.0, sin publicar) |
+| `field check [ruta]` | Listar artefactos faltantes o sin completar de la etapa activa (v0.2.0, sin publicar) |
+| `field confirm ID [ruta] --by "..."` | Registrar que una persona confirmó un artefacto o recibió el último `handoff` (v0.2.0, sin publicar) |
+| `field gate G0 [ruta] --decision go --owner "..." --rationale "..."` | Registrar la decisión de una persona identificada: `go`, `revise` o `stop` (v0.2.0, sin publicar) |
 | `field evaluate paquete.json` | Registrar una evaluación independiente de un paquete de evidencia; nunca aprueba |
 | `field doctor [ruta]` | Revisar versión, runtime y que los archivos gestionados existan |
 | `field validate` | Validar contratos, documentación y metadatos de este repositorio (colaboradores) |
+
+En `main`, la etapa F también está disponible como paso guiado: pedile a tu agente `field-frame` para enmarcar la misión y `field-gate` para revisar G0 con su responsable (en Claude Code, `/field-frame` y `/field-gate`). Por ahora las demás etapas usan la skill general `field`; ver el [issue #43](https://github.com/Modern-Ash/F.I.E.L.D./issues/43).
 
 Para retomar más tarde, en una sesión nueva del agente o con otra persona, ejecutá `field resume` y seguí desde la próxima acción registrada. Consultá el [método por etapas](docs/es/method.md), la [guía de gobernanza y handoffs](docs/es/guides/gobernanza.md) y la [guía de evaluación](docs/es/evaluacion.md).
 

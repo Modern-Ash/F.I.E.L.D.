@@ -13,6 +13,16 @@
         {
           "path": ".agents/skills/field/SKILL.md",
           "kind": "skill"
+        },
+        {
+          "path": ".agents/skills/field-frame/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-frame"
+        },
+        {
+          "path": ".agents/skills/field-gate/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-gate"
         }
       ],
       "native_references": [
@@ -32,6 +42,16 @@
         {
           "path": ".claude/skills/field/SKILL.md",
           "kind": "skill"
+        },
+        {
+          "path": ".claude/skills/field-frame/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-frame"
+        },
+        {
+          "path": ".claude/skills/field-gate/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-gate"
         },
         {
           "path": ".claude/agents/field-evaluator.md",
@@ -60,6 +80,16 @@
         {
           "path": ".opencode/skills/field/SKILL.md",
           "kind": "skill"
+        },
+        {
+          "path": ".opencode/skills/field-frame/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-frame"
+        },
+        {
+          "path": ".opencode/skills/field-gate/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-gate"
         },
         {
           "path": ".opencode/agents/field-evaluator.md",
@@ -98,6 +128,16 @@
           "kind": "skill"
         },
         {
+          "path": ".github/skills/field-frame/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-frame"
+        },
+        {
+          "path": ".github/skills/field-gate/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-gate"
+        },
+        {
           "path": ".github/agents/field-evaluator.agent.md",
           "kind": "evaluator_agent",
           "frontmatter": {
@@ -122,6 +162,16 @@
         {
           "path": ".gemini/skills/field/SKILL.md",
           "kind": "skill"
+        },
+        {
+          "path": ".gemini/skills/field-frame/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-frame"
+        },
+        {
+          "path": ".gemini/skills/field-gate/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-gate"
         },
         {
           "path": ".gemini/agents/field-evaluator.md",
