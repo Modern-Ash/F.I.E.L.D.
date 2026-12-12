@@ -87,6 +87,7 @@ The local command supports:
 | Command | Purpose |
 |---|---|
 | `field init` | Select locale/runtime and create a workspace without overwriting user files |
+| `field upgrade PATH` | Renew engine-owned files; never touch engagement records |
 | `field status PATH` | Show durable session state |
 | `field doctor PATH` | Check manifest, selected entrypoint, and managed files |
 | `field resume PATH` | Read project context, decisions, evidence, and latest handoff; make no state change |

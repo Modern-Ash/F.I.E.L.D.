@@ -30,6 +30,148 @@ class ReleaseMetadataTest(unittest.TestCase):
         self.assertTrue(any("PEP 440" in e for e in errors))
 
 
+class ExistingWorkspaceTest(unittest.TestCase):
+    cli = Path(field_init.__file__).with_name("field.py")
+
+    def run_cli(self, *args):
+        return subprocess.run([sys.executable, str(self.cli), *map(str, args)], capture_output=True, text=True,
+                              stdin=subprocess.DEVNULL)
+
+    def init(self, target, runtime="claude-code"):
+        return self.run_cli("init", target, "--runtime", runtime, "--lang", "en", "--name", "Synthetic")
+
+    def test_init_keeps_existing_instructions(self):
+        for agent in field_init.AGENTS:
+            with self.subTest(runtime=agent["id"]), tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / agent["instruction_file"]
+                path.parent.mkdir(parents=True, exist_ok=True)
+                original = "# Mine\r\nUse tabs. ñ\r\n".encode()
+                path.write_bytes(original)
+                result = self.init(tmp, agent["id"])
+                if field_init.shared_file(agent):
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertTrue(path.read_bytes().startswith(original))
+                    self.assertEqual(path.read_bytes().count(b"FIELD:START"), 1)
+                    self.assertNotIn(b"\n", path.read_bytes().replace(b"\r\n", b""))
+                else:  # F.I.E.L.D. owns this file name, so an existing one is a conflict.
+                    self.assertEqual(result.returncode, 2)
+                    self.assertEqual(path.read_bytes(), original)
+                    self.assertFalse((Path(tmp) / ".field").exists())
+
+    def test_init_failure_restores_instructions(self):
+        agent = next(item for item in field_init.AGENTS if item["id"] == "claude-code")
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp).resolve()
+            (target / "CLAUDE.md").write_bytes(b"mine")
+            outputs = field_init.build_outputs("Synthetic", "en", agent)
+            replace, calls = field_init.os.replace, []
+
+            def failing(source, destination):
+                calls.append(destination)
+                if len(calls) == len(outputs):
+                    raise OSError("synthetic failure")
+                return replace(source, destination)
+
+            field_init.os.replace = failing
+            try:
+                with self.assertRaises(OSError):
+                    field_init.write_workspace(target, outputs, "CLAUDE.md")
+            finally:
+                field_init.os.replace = replace
+            self.assertEqual((target / "CLAUDE.md").read_bytes(), b"mine")
+            self.assertEqual([item.name for item in target.iterdir()], ["CLAUDE.md"])
+
+    def test_symlinked_instructions(self):
+        with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as outside:
+            target = Path(tmp)
+            (target / "AGENTS.md").write_text("mine\n", encoding="utf-8")
+            (target / "CLAUDE.md").symlink_to("AGENTS.md")
+            self.assertEqual(self.init(target).returncode, 0)
+            self.assertTrue((target / "CLAUDE.md").is_symlink())
+            self.assertIn("FIELD:START", (target / "AGENTS.md").read_text(encoding="utf-8"))
+            foreign = Path(outside) / "shared.md"
+            foreign.write_text("mine\n", encoding="utf-8")
+            (target / "other").mkdir()
+            (target / "other" / "CLAUDE.md").symlink_to(foreign)
+            self.assertEqual(self.init(target / "other").returncode, 2)
+            self.assertEqual(foreign.read_text(encoding="utf-8"), "mine\n")
+
+    def test_init_without_answers_explains_the_options(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result = self.run_cli("init", Path(tmp) / "ws")
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("--runtime", result.stderr)
+
+    def test_upgrade_renews_engine_files_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            self.assertEqual(self.init(target).returncode, 0)
+            manifest_path = target / ".field/manifest.json"
+
+            def snapshot():
+                return {path.relative_to(target).as_posix(): path.read_bytes() for path in target.rglob("*") if path.is_file()}
+
+            before = snapshot()
+            self.assertEqual(self.run_cli("upgrade", target).returncode, 0)
+            self.assertEqual(snapshot(), before)
+
+            # Make it look like v0.1.0: no hashes, no markers, no guided commands; plus the user's own work.
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            manifest["field_version"] = "0.1.0"
+            del manifest["engine_files"]
+            manifest["managed_files"] = [item for item in manifest["managed_files"] if "field-frame" not in item]
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            for relative in (".field/commands/field-frame.md", ".claude/skills/field-frame/SKILL.md"):
+                (target / relative).unlink()
+            claude = target / "CLAUDE.md"
+            plain = claude.read_text(encoding="utf-8").replace("<!-- FIELD:START -->\n", "").replace("<!-- FIELD:END -->\n", "")
+            claude.write_text("Before\n" + plain + "After\n", encoding="utf-8")
+            (target / ".field/coordinator.md").write_text("my edits\n", encoding="utf-8")
+            records = ("FIELD.md", ".field/mission.md", ".field/decisions.md", ".field/evidence.md",
+                       ".field/session-handoff.md", ".field/artifacts/mission-brief.md")
+            for relative in records:
+                (target / relative).write_text("my record\n", encoding="utf-8")
+            session = (target / ".field/session.json").read_bytes()
+
+            before = snapshot()
+            self.assertIn("field-frame", self.run_cli("upgrade", target, "--dry-run").stdout)
+            self.assertEqual(snapshot(), before)
+            result = self.run_cli("upgrade", target)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            for relative in records:
+                self.assertEqual((target / relative).read_text(encoding="utf-8"), "my record\n")
+            self.assertEqual((target / ".field/session.json").read_bytes(), session)
+            self.assertTrue((target / ".claude/skills/field-frame/SKILL.md").is_file())
+            text = claude.read_text(encoding="utf-8")
+            self.assertTrue(text.startswith("Before\n<!-- FIELD:START -->") and text.endswith("After\n"), text)
+            self.assertEqual(text.count("# F.I.E.L.D. instructions"), 1)
+            copies = list((target / ".field/backups").glob("*/.field/coordinator.md"))
+            self.assertEqual([item.read_text(encoding="utf-8") for item in copies], ["my edits\n"])
+            self.assertEqual(self.run_cli("doctor", target).returncode, 0)
+            before = snapshot()
+            self.assertEqual(self.run_cli("upgrade", target).returncode, 0)
+            self.assertEqual(snapshot(), before)
+
+    def test_upgrade_refuses_unsafe_cases(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            self.assertEqual(self.run_cli("upgrade", target).returncode, 2)
+            self.init(target)
+            manifest_path = target / ".field/manifest.json"
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            skill = ".claude/skills/field-frame/SKILL.md"
+            manifest["managed_files"].remove(skill)
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            (target / skill).write_text("someone else's skill\n", encoding="utf-8")
+            result = self.run_cli("upgrade", target)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn(skill, result.stderr)
+            self.assertEqual((target / skill).read_text(encoding="utf-8"), "someone else's skill\n")
+            manifest["field_version"] = "99.0.0"
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            self.assertIn("99.0.0", self.run_cli("upgrade", target).stderr)
+
+
 class WorkspaceGenerationTest(unittest.TestCase):
     def test_each_runtime_and_locale(self):
         for agent in field_init.AGENTS:

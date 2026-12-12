@@ -80,6 +80,31 @@ uv tool uninstall field-engagement-cli
 
 Estas operaciones afectan la instalación de la CLI en tu computadora. No eliminan los workspaces generados. Cada workspace registra en `.field/manifest.json` la versión de F.I.E.L.D. que lo creó; revisá y actualizá sus archivos de forma deliberada al adoptar una versión más nueva.
 
+### Desplegar en un proyecto existente (v0.2.0, sin publicar)
+
+`field init` puede ejecutarse sin preguntas, por ejemplo en un script:
+
+```sh
+field init . --runtime claude-code --lang es --name "Mi engagement"
+```
+
+Si el proyecto ya tiene el archivo de instrucciones compartido del runtime (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md` o `.github/copilot-instructions.md`), F.I.E.L.D. agrega un bloque entre `<!-- FIELD:START -->` y `<!-- FIELD:END -->` y deja el resto sin cambios. Cualquier otro archivo destino existente sigue siendo un conflicto y no se escribe nada.
+
+### Actualizar un workspace (v0.2.0, sin publicar)
+
+Actualizar la CLI no cambia los workspaces. Dentro de cada uno, ejecutá:
+
+```sh
+field upgrade --dry-run
+field upgrade
+```
+
+| Se renueva | Nunca se toca |
+|---|---|
+| Coordinador, evaluador, procedimientos guiados, plantillas, contratos, archivos nativos de skills y agentes, los `README.md` dentro de `.field/` y el bloque marcado del archivo de instrucciones | Artefactos, `FIELD.md`, misión, decisiones, evidencia, handoffs, confirmaciones y estado de sesión |
+
+Si un archivo del engine fue editado, o no se conoce su origen porque lo creó la v0.1.0, la versión anterior se copia a `.field/backups/` antes de reemplazarla. Desde ahí podés volver a aplicar tus cambios. El comando se detiene sin modificar nada si un archivo nuevo del engine reemplazaría uno que F.I.E.L.D. no creó, o si el workspace fue creado por una versión más nueva que la CLI.
+
 ## Versiones
 
 `field --version` muestra la versión instalada. `starter/version.json` es la única fuente de versión: la leen los metadatos del paquete, `field --version` y el `.field/manifest.json` de cada workspace, y `field validate` rechaza una versión que no sea una release PEP 440. Una etiqueta de release es `v` más esa versión, por ejemplo `v0.1.0`. Las builds de desarrollo entre releases llevan el sufijo `.devN`, por ejemplo `0.2.0.dev0`.

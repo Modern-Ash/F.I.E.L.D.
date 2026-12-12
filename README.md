@@ -8,6 +8,8 @@ A stage-based harness for taking an AI opportunity from a real operating problem
 
 F.I.E.L.D. provides a CLI, project instructions and runtime-specific agent files, durable engagement records, artifact templates, handoffs, and local validation. The selected agent works through the stages with the user; the CLI keeps project state on disk.
 
+This repository is the **engine**. You install its CLI once and deploy it into your own project or workspace with `field init`; you and your agent work there, not in this repository.
+
 ## The five stages
 
 | Stage | Name | Main outcome | Gate |
@@ -57,7 +59,7 @@ Then open your selected agent in the workspace and give it one bounded task, for
 | `.field/contracts/`, `.field/manifest.json` | Stage, artifact, and criteria contracts; language, runtime, version, and managed files |
 | Runtime files, such as `CLAUDE.md` and `.claude/skills/field/SKILL.md` | Only the entrypoint and native skill/agent files for the runtime you chose |
 
-Everything is a local file in the workspace; commit it to your own repository if you want history. `field init` never overwrites: if any target file exists it lists the conflicts and writes nothing. See the [artifact flow](docs/en/artifact-flow.md) for how artifacts connect.
+Everything is a local file in the workspace; commit it to your own repository if you want history. `field init` never overwrites: if any target file exists it lists the conflicts and writes nothing. From v0.2.0 (unreleased), an existing `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, or `.github/copilot-instructions.md` is not a conflict: your content stays and F.I.E.L.D. adds its own marked block. See the [artifact flow](docs/en/artifact-flow.md) for how artifacts connect.
 
 ## Work through an engagement
 
@@ -66,6 +68,7 @@ Each session follows the same loop: the agent reads the coordinator and `.field/
 | Command | Use it to |
 |---|---|
 | `field init [path]` | Create a workspace |
+| `field upgrade [path]` | Bring new skills, procedures, and templates to an existing workspace (v0.2.0, unreleased) |
 | `field status [path]` | Show stage, gate, status, owners, and next action |
 | `field resume [path]` | Start a new session: status, engagement context, and latest handoff |
 | `field handoff [path] --next-action "..."` | Record what was done and what comes next (`--task`, `--stage`, `--status`, `--artifact`, `--evidence`, `--decision`, `--blocker`, and more; see `field handoff --help`) |
@@ -99,7 +102,7 @@ uv tool upgrade field-engagement-cli
 uv tool uninstall field-engagement-cli
 ```
 
-Neither touches existing workspaces. Each workspace records the version that created it in `.field/manifest.json`. See [versions, CI, and releases](docs/en/installation.md#versions).
+Neither touches existing workspaces. After upgrading to v0.2.0 (unreleased), run `field upgrade --dry-run` and then `field upgrade` inside a workspace to renew its engine files; artifacts, decisions, evidence, and session state are not touched. Each workspace records the version that created it in `.field/manifest.json`. See [versions, CI, and releases](docs/en/installation.md#versions).
 
 ## Troubleshooting
 
