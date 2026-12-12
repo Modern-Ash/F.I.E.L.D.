@@ -111,6 +111,7 @@ uv tool uninstall field-engagement-cli
 
 | Problem | What to do |
 |---|---|
+| The install fails with `Repository not found` or asks for a GitHub user | The repository is private. Your GitHub account needs access, and Git must be signed in on your computer, for example with `gh auth login` and `gh auth setup-git` |
 | `field: command not found` after install | Run `uv tool update-shell`, then open a new terminal |
 | `field init` lists files and writes nothing | Those files already exist. Choose an empty directory or move the listed files |
 | `field doctor` reports missing files | Run `field upgrade`: it recreates missing engine files. Restore engagement records, such as `.field/mission.md`, from version control |
@@ -145,6 +146,7 @@ uv tool uninstall field-engagement-cli
 - [Harness architecture](docs/en/harness.md)
 - [Design references](docs/en/references.md)
 - [Synthetic end-to-end example](examples/synthetic-engagement/README.md)
+- [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md)
 
 ## Current status
 

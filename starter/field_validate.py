@@ -23,6 +23,9 @@ KNOWN_ADAPTERS = {
 RELEASE_VERSION = re.compile(r"^\d+\.\d+\.\d+(?:(?:a|b|rc)\d+)?(?:\.dev\d+)?$")
 PAIRED_DOCS = (
     ("README.md", "README.es.md"),
+    ("CHANGELOG.md", "CHANGELOG.es.md"),
+    ("CONTRIBUTING.md", "CONTRIBUTING.es.md"),
+    ("SECURITY.md", "SECURITY.es.md"),
     ("docs/en/README.md", "docs/es/README.md"),
     ("docs/en/ceremonies.md", "docs/es/ceremonies.md"),
     ("docs/en/decisions/0001-harness-boundaries.md", "docs/es/decisions/0001-harness-boundaries.md"),

@@ -111,6 +111,7 @@ uv tool uninstall field-engagement-cli
 
 | Problema | Qué hacer |
 |---|---|
+| La instalación falla con `Repository not found` o pide un usuario de GitHub | El repositorio es privado. Tu cuenta de GitHub necesita acceso y Git tiene que estar autenticado en tu computadora, por ejemplo con `gh auth login` y `gh auth setup-git` |
 | `field: command not found` después de instalar | Ejecutá `uv tool update-shell` y abrí una terminal nueva |
 | `field init` lista archivos y no escribe nada | Esos archivos ya existen. Elegí un directorio vacío o mové los archivos listados |
 | `field doctor` informa archivos faltantes | Ejecutá `field upgrade`: vuelve a crear los archivos del engine que faltan. Restaurá los registros del engagement, como `.field/mission.md`, desde el control de versiones |
@@ -145,6 +146,7 @@ uv tool uninstall field-engagement-cli
 - [Arquitectura del harness](docs/es/harness.md)
 - [Referencias de diseño](docs/es/references.md)
 - [Ejemplo sintético de principio a fin](examples/synthetic-engagement/README.es.md)
+- [Registro de cambios](CHANGELOG.es.md) · [Contribuir](CONTRIBUTING.es.md) · [Política de seguridad](SECURITY.es.md)
 
 ## Estado actual
 
