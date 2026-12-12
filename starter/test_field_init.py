@@ -153,8 +153,22 @@ class WorkspaceGenerationTest(unittest.TestCase):
             brief.write_text(brief.read_text(encoding="utf-8") + "New scope\n", encoding="utf-8")
             checked = run("check", str(target), "--stage", "F").stdout
             self.assertIn("changed since confirmed by Ana", checked)
-            self.assertIn("Changed since that decision: mission-brief", checked)
+            self.assertIn("Changed or deleted since that decision: mission-brief", checked)
             # A new handoff needs its own receipt.
+            handoff()
+            log = target / ".field/session-handoff.md"
+            log.write_text(log.read_text(encoding="utf-8") + "Manual note\n", encoding="utf-8")
+            clean = run("resume", str(target)).stdout
+            self.assertNotIn("was edited", clean)
+            self.assertNotIn("since that handoff", clean)
+            log.write_text(log.read_text(encoding="utf-8").replace("Next action:** N", "Next action:** X"), encoding="utf-8")
+            brief.unlink()
+            received = run("confirm", "handoff", str(target), "--by", "Luis")
+            self.assertEqual(received.returncode, 0)
+            self.assertIn("was edited", received.stderr)
+            self.assertIn("Changed or deleted since that handoff: mission-brief", received.stderr)
+            self.assertIn("missing; had been confirmed by Ana", run("check", str(target), "--stage", "F").stdout)
+            self.assertIn("was edited", handoff().stderr)
             handoff()
             self.assertIn("Latest handoff receipt: not confirmed", run("resume", str(target)).stdout)
 

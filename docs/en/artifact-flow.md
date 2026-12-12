@@ -16,7 +16,7 @@ Initialization creates **templates and workspace records**, not completed stage 
 | `.field/templates/<stage-template>.md` | Reusable blank templates, grouped by F.I.E.L.D. stage | The agent reads the relevant template when drafting an artifact |
 | `.field/contracts/artifacts.json` and `.field/contracts/stages.json` | Stable artifact IDs, stage mapping, and proposed contracts | The agent checks the artifact ID and which stage owns it |
 | `.field/artifacts/<artifact-id>.md` | The engagement's working artifact documents | The agent creates a file from the relevant template, then revises that file as evidence changes |
-| `.field/evidence.md`, `.field/decisions.md`, `.field/handoffs.md` | Cross-cutting evidence, decisions, and handoff records | The agent reads relevant entries and adds traceable updates |
+| `.field/evidence.md`, `.field/decisions.md` | Cross-cutting evidence and decision records | The agent reads relevant entries and adds traceable updates |
 | `.field/confirmations.md` | Who confirmed which artifact or handoff, when, and its fingerprint | Created by the first `field confirm` |
 | `.field/session.json` and `.field/session-handoff.md` | Current bounded task and session history | `field resume .` reconstructs the session and points to the latest handoff |
 
@@ -36,7 +36,9 @@ Each artifact is one Markdown file. The agent or a person edits it; the CLI only
 | Decide | `field gate G0 ...` | The decision stores the fingerprints of the artifacts it was based on |
 | Change later | Edit the same file | `field check` and `field resume` report that it changed since it was confirmed or decided on |
 
-A fingerprint is the SHA-256 hash of the file's text. Any edit produces a different one, so the confirmation stops applying until someone confirms the new content. Confirmations are stored in `.field/session.json` and, in readable form, in `.field/confirmations.md`. The artifact's `Status` line is a label written by its author; the confirmation record shows who accepted which content.
+A fingerprint is the SHA-256 hash of the file's text. Any edit produces a different one, so the confirmation stops applying until someone confirms the new content. Confirmations are stored in `.field/session.json` and, in readable form, in `.field/confirmations.md`. `field resume` and `field confirm handoff` also report artifacts that changed or were deleted after the latest handoff, and edits to the recorded part of `session-handoff.md`. Adding text at the end of that file is allowed. Workspaces created by v0.1.0 also contain `.field/handoffs.md`; the CLI never writes it, and you can delete it if it is empty.
+
+The artifact's `Status` line is a label written by its author; the confirmation record shows who accepted which content.
 
 **A confirmation is not a digital signature.** The CLI records the name it is given and cannot verify identity or authority, and anyone who can edit the workspace can edit these records. It is also not a gate approval. For verifiable authorship, keep the workspace in Git and use signed commits and reviews. Git also keeps previous versions: F.I.E.L.D. stores only the current file and its fingerprints.
 

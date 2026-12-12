@@ -53,7 +53,7 @@ Después abrí el agente elegido en el workspace y dale una tarea acotada, por e
 | `.field/artifacts/` | Tus artefactos de trabajo, con el ID del contrato como nombre, por ejemplo `.field/artifacts/mission-brief.md` |
 | `.field/templates/` | Plantillas fuente localizadas; una plantilla no es un artefacto completo |
 | `.field/session.json`, `.field/session-handoff.md` | Estado durable de la sesión e historial legible de handoffs |
-| `.field/mission.md`, `.field/decisions.md`, `.field/evidence.md`, `.field/handoffs.md` | Registros del engagement |
+| `.field/mission.md`, `.field/decisions.md`, `.field/evidence.md` | Registros del engagement |
 | `.field/contracts/`, `.field/manifest.json` | Contratos de etapas, artefactos y criterios; idioma, runtime, versión y archivos gestionados |
 | Archivos del runtime, como `CLAUDE.md` y `.claude/skills/field/SKILL.md` | Solo la entrada y los archivos nativos de skill/agente del runtime elegido |
 
