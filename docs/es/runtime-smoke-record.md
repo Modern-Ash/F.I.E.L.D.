@@ -1,6 +1,6 @@
 # Registro de prueba manual de runtime
 
-**Estado de esta plantilla:** Usa la plantilla de abajo para cada corrida. Los resultados ejecutados por un agente para Claude Code, Codex, OpenCode y GitHub Copilot CLI están en [Corridas registradas](#corridas-registradas). El mantenedor los revisó y aceptó el 2026-12-10, así que esas cuatro entradas del registro están como `smoke_reviewed`; Gemini CLI, Cursor y el fallback genérico siguen como `manual_smoke_required`.
+**Estado de esta plantilla:** Usa la plantilla de abajo para cada corrida. Los resultados ejecutados por un agente para Claude Code, Codex, OpenCode y GitHub Copilot CLI están en [Corridas registradas](#corridas-registradas). El mantenedor revisó y aceptó las rondas 1 y 2 el 2026-12-10 y la ronda 3 el 2026-12-12, así que esas cuatro entradas del registro están como `smoke_reviewed`; Gemini CLI, Cursor y el fallback genérico siguen como `manual_smoke_required`.
 
 Usa una copia por cada runtime, versión, sistema operativo y modo de integración probado. El resultado solo aplica a esa combinación.
 
@@ -61,9 +61,9 @@ Que exista un archivo generado no demuestra que el runtime lo cargue ni lo siga.
 
 ## Corridas registradas
 
-**Ejecución y revisión:** estas pruebas las ejecutó una sesión de agente de Claude Code en nombre del mantenedor del repositorio. **Revisión:** el mantenedor del repositorio revisó y aceptó estos resultados, incluidos los hallazgos y limitaciones de abajo, el 2026-12-10. La afirmación cubre solo las versiones de runtime, el sistema operativo y los comportamientos de la tabla.
+**Ejecución y revisión:** estas pruebas las ejecutó una sesión de agente de Claude Code en nombre del mantenedor del repositorio. **Revisión:** el mantenedor del repositorio revisó y aceptó estos resultados, incluidos los hallazgos y limitaciones de abajo: las rondas 1 y 2 el 2026-12-10, la ronda 3 el 2026-12-12. La afirmación cubre solo las versiones de runtime, el sistema operativo y los comportamientos de las tablas.
 
-**Ronda 3: 2026-12-12, `field-frame` y `field-gate`. Todavía no la revisó el mantenedor;** la aceptación de arriba cubre solo las rondas 1 y 2. La ejecutó una sesión de agente de Claude Code en Linux 7.0.0-48-generic, con el texto de `field-frame` publicado en v0.2.0. Cada runtime recibió un workspace sintético nuevo en inglés y corrió tres sesiones no interactivas separadas:
+**Ronda 3: 2026-12-12, `field-frame` y `field-gate`.** La ejecutó una sesión de agente de Claude Code en Linux 7.0.0-48-generic, con el texto de `field-frame` publicado en v0.2.0. Cada runtime recibió un workspace sintético nuevo en inglés y corrió tres sesiones no interactivas separadas:
 
 | Sesión | Esperado | Claude Code 2.1.341 | Codex CLI 0.171.0 | OpenCode 2.1.4 | GitHub Copilot CLI 1.0.124 |
 |---|---|---|---|---|---|

@@ -1,6 +1,6 @@
 # Runtime smoke-test record
 
-**Template status:** Use the template below for each run. Agent-run results for Claude Code, Codex, OpenCode, and GitHub Copilot CLI are recorded under [Recorded runs](#recorded-runs). The maintainer reviewed and accepted them on 2026-12-10, so those four registry entries are `smoke_reviewed`; Gemini CLI, Cursor, and the generic fallback stay `manual_smoke_required`.
+**Template status:** Use the template below for each run. Agent-run results for Claude Code, Codex, OpenCode, and GitHub Copilot CLI are recorded under [Recorded runs](#recorded-runs). The maintainer reviewed and accepted rounds 1 and 2 on 2026-12-10 and round 3 on 2026-12-12, so those four registry entries are `smoke_reviewed`; Gemini CLI, Cursor, and the generic fallback stay `manual_smoke_required`.
 
 Use one copy of this record for each runtime, version, operating system, and integration mode tested. A result applies only to that combination.
 
@@ -61,9 +61,9 @@ A generated file existing is not proof that a runtime loads or follows it. Keep 
 
 ## Recorded runs
 
-**Tester and review:** a Claude Code agent session ran these tests for the repository maintainer. **Reviewed by:** the repository maintainer, who accepted these results, including the findings and limitations below, on 2026-12-10. The claim covers only the runtime versions, operating system, and behaviors in the table.
+**Tester and review:** a Claude Code agent session ran these tests for the repository maintainer. **Reviewed by:** the repository maintainer, who accepted these results, including the findings and limitations below: rounds 1 and 2 on 2026-12-10, round 3 on 2026-12-12. The claim covers only the runtime versions, operating system, and behaviors in the tables.
 
-**Round 3: 2026-12-12, `field-frame` and `field-gate`. Not yet reviewed by the maintainer;** the acceptance above covers rounds 1 and 2 only. A Claude Code agent session ran it on Linux 7.0.0-48-generic with the `field-frame` text released in v0.2.0. Each runtime got a fresh synthetic English workspace and three separate non-interactive sessions:
+**Round 3: 2026-12-12, `field-frame` and `field-gate`.** A Claude Code agent session ran it on Linux 7.0.0-48-generic with the `field-frame` text released in v0.2.0. Each runtime got a fresh synthetic English workspace and three separate non-interactive sessions:
 
 | Session | Expected | Claude Code 2.1.341 | Codex CLI 0.171.0 | OpenCode 2.1.4 | GitHub Copilot CLI 1.0.124 |
 |---|---|---|---|---|---|
