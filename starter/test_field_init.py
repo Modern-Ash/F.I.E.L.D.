@@ -9,6 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import field_init  # noqa: E402
+import field_stage  # noqa: E402
 import field_validate  # noqa: E402
 
 
@@ -66,6 +67,55 @@ class WorkspaceGenerationTest(unittest.TestCase):
             resumed = subprocess.run([sys.executable, str(cli), "resume", str(target)], check=True, capture_output=True, text=True)
             self.assertIn("Draft mission brief", resumed.stdout)
             self.assertIn("Synthetic owner", resumed.stdout)
+
+    def test_guided_frame_to_gate(self):
+        cli = Path(field_init.__file__).with_name("field.py")
+        for language in ("en", "es"):
+            with self.subTest(locale=language), tempfile.TemporaryDirectory() as tmp:
+                target = Path(tmp) / "ws"
+                field_init.write_workspace(target, field_init.build_outputs("Synthetic", language, field_init.AGENTS[0]))
+
+                def run(*args):
+                    return subprocess.run([sys.executable, str(cli), *args], capture_output=True, text=True)
+
+                def session():
+                    return json.loads((target / ".field/session.json").read_text(encoding="utf-8"))
+
+                for artifact in ("mission-brief", "stakeholder-decision-map", "opportunity-portfolio", "value-hypothesis"):
+                    self.assertEqual(run("artifact", artifact, str(target)).returncode, 0)
+                brief = target / ".field/artifacts/mission-brief.md"
+                self.assertNotIn("## stakeholder-decision-map", brief.read_text(encoding="utf-8"))
+                self.assertEqual(run("artifact", "mission-brief", str(target)).returncode, 2)
+                self.assertEqual(run("artifact", "../escape", str(target)).returncode, 2)
+                self.assertEqual(run("check", str(target)).returncode, 1)
+
+                # Advancing without a go decision warns but keeps the handoff.
+                early = run("handoff", str(target), "--task", "T", "--stage", "E", "--next-action", "N")
+                self.assertEqual(early.returncode, 0)
+                self.assertIn("G0, G1", early.stderr)
+
+                self.assertEqual(run("gate", "G0", str(target), "--decision", "go", "--owner", " ", "--rationale", "R").returncode, 2)
+                self.assertNotIn("gate_decisions", session())
+                gated = run("gate", "G0", str(target), "--decision", "revise", "--owner", "Synthetic owner", "--rationale", "Scope")
+                self.assertEqual(gated.returncode, 0, gated.stderr)
+                self.assertEqual((session()["stage"], session()["gate"], session()["status"]), ("F", "G0", "in_progress"))
+                self.assertEqual(len(session()["gate_decisions"]["G0"]["open_gaps"]), 4)
+
+                for path in (target / ".field/artifacts").glob("*.md"):
+                    if path.name != "README.md":
+                        text = path.read_text(encoding="utf-8")
+                        path.write_text(field_stage.BRACKETED.sub("Synthetic", text), encoding="utf-8")
+                self.assertEqual(run("check", str(target)).returncode, 0)
+                run("gate", "G0", str(target), "--decision", "go", "--owner", "Synthetic owner", "--rationale", "Agreed")
+                self.assertEqual((session()["stage"], session()["gate"], session()["status"]), ("I", "G1", "handed_off"))
+                self.assertIsNone(session()["decision_owner"])
+                self.assertEqual(session()["gate_decisions"]["G0"]["open_gaps"], [])
+                self.assertEqual((target / ".field/decisions.md").read_text(encoding="utf-8").count("## G0"), 2)
+                self.assertIn("Synthetic owner", run("resume", str(target)).stdout)
+                run("gate", "G1", str(target), "--decision", "stop", "--owner", "Synthetic owner", "--rationale", "No value")
+                self.assertEqual((session()["stage"], session()["status"]), ("I", "blocked"))
+                run("gate", "G4", str(target), "--decision", "go", "--owner", "Synthetic owner", "--rationale", "Accepted")
+                self.assertEqual((session()["stage"], session()["status"]), ("D", "done"))
 
     def test_documented_packet_shape_is_accepted(self):
         import field_evaluate

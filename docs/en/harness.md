@@ -61,6 +61,8 @@ Session progress is separate from artifact status. The local CLI currently reads
 | `handed_off` | A session ended with a durable handoff and a next action |
 | `done` | The bounded task met its stated checks; this does not mean the engagement or a human approval is complete |
 
+Gate decisions are stored in `gate_decisions` in the session record and appended to `.field/decisions.md`. This field is optional, so workspaces created by v0.1.0 remain readable. A gate advances the session but does not enforce the sequence: `field handoff` only warns when the stage moves past a gate without a recorded `go`. The CLI records who decided; it cannot verify their identity or authority.
+
 The session record carries engagement/runtime and locale, active stage/gate and task, owners when known, verification criteria, status, evidence and decisions, blockers, changed files, next action, and handoff history. Unknown owners remain explicitly unresolved.
 
 ## Handoff contract
@@ -89,6 +91,9 @@ The local command supports:
 | `field doctor PATH` | Check manifest, selected entrypoint, and managed files |
 | `field resume PATH` | Read project context, decisions, evidence, and latest handoff; make no state change |
 | `field handoff PATH ...` | Append a handoff and update session state |
+| `field artifact ID PATH` | Create one working artifact from its template section, without overwriting |
+| `field check PATH` | List missing or unfilled artifacts for a stage; structure only |
+| `field gate GATE PATH ...` | Record a go, revise, or stop decision made by a named person, with the gaps open at that moment |
 | `field evaluate PACKET.json --workspace PATH` | Record evidence-linked evaluation findings without approving work |
 | `field validate` | Check repository contracts, bilingual documents, links, and runtime registry |
 

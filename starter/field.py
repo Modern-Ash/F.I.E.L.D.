@@ -10,6 +10,11 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+if __package__:
+    from . import field_stage
+else:
+    import field_stage
+
 STATUSES = (
     "not_started",
     "in_progress",
@@ -19,6 +24,7 @@ STATUSES = (
     "done",
 )
 STAGES = ("F", "I", "E", "L", "D")
+GATES = ("G0", "G1", "G2", "G3", "G4")
 
 def now_utc():
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
@@ -345,9 +351,20 @@ def run_handoff(args):
         "blockers": args.blocker,
         "next_action": args.next_action,
     }
+    if args.stage:
+        try:
+            pending = field_stage.undecided_gates(path.parent.parent, data, args.stage)
+        except ValueError:
+            pending = []  # a missing contract must not lose the handoff
+        if pending:
+            print(f"Warning: no recorded go decision for / Aviso: sin decisión go registrada para: {', '.join(pending)}",
+                  file=sys.stderr)
+    record_entry(path, data, entry)
+
+def record_entry(path, data, entry):
     data.update({key: value for key, value in entry.items() if key != "task"})
     data.pop("task", None)  # older handoffs stored the task under the wrong key
-    data["active_task"] = task
+    data["active_task"] = entry["task"]
     data["updated_at"] = entry["occurred_at"]
     data.setdefault("handoff_history", []).append(entry)
     write_session(path, data)
@@ -358,6 +375,19 @@ def run_handoff(args):
     else:
         print(f"Handoff recorded: {path.parent / 'session-handoff.md'}")
         print(f"Session state: {entry['status']} | Next action: {entry['next_action']}")
+
+def run_gate(args):
+    path, data = load_session(args.workspace)
+    root = path.parent.parent
+    entry, record, gaps = field_stage.decide_gate(
+        root, data, args.gate, args.decision, args.owner, args.rationale, args.evidence, now_utc()
+    )
+    if gaps:
+        print(f"Warning: gaps recorded with the decision / Aviso: faltantes registrados con la decisión: {', '.join(gaps)}",
+              file=sys.stderr)
+    data.setdefault("gate_decisions", {})[args.gate] = record
+    record_entry(path, data, entry)
+    field_stage.append_decision(root, args.gate, record, data.get("locale"))
 
 def build_parser():
     parser = argparse.ArgumentParser(
@@ -415,6 +445,28 @@ def build_parser():
     handoff.add_argument(
         "--next-action", required=True, help="One bounded next action / Una próxima acción acotada"
     )
+
+    artifact = commands.add_parser(
+        "artifact", help="Create one working artifact from its template / Crear un artefacto desde su plantilla"
+    )
+    artifact.add_argument("id", help="Artifact ID, such as mission-brief / ID del artefacto")
+    artifact.add_argument("workspace", nargs="?", default=".", help="F.I.E.L.D. workspace directory")
+
+    check = commands.add_parser(
+        "check", help="List missing or unfilled stage artifacts / Listar artefactos faltantes o sin completar"
+    )
+    check.add_argument("workspace", nargs="?", default=".", help="F.I.E.L.D. workspace directory")
+    check.add_argument("--stage", choices=STAGES, help="Stage to check; defaults to the active stage")
+
+    gate = commands.add_parser(
+        "gate", help="Record a gate decision made by a named person / Registrar la decisión de una persona responsable"
+    )
+    gate.add_argument("gate", choices=GATES, help="Gate identifier")
+    gate.add_argument("workspace", nargs="?", default=".", help="F.I.E.L.D. workspace directory")
+    gate.add_argument("--decision", required=True, choices=field_stage.DECISIONS)
+    gate.add_argument("--owner", required=True, help="Person who made the decision / Persona que decidió")
+    gate.add_argument("--rationale", required=True, help="Reason given by the owner / Justificación")
+    gate.add_argument("--evidence", action="append", default=[], help="Evidence reference; repeatable")
     return parser
 
 def main():
@@ -441,6 +493,14 @@ def main():
             raise SystemExit(run_resume(args.workspace, data))
         elif args.command == "handoff":
             run_handoff(args)
+        elif args.command == "artifact":
+            path, _ = load_session(args.workspace)
+            print(field_stage.create_artifact(path.parent.parent, args.id))
+        elif args.command == "check":
+            path, data = load_session(args.workspace)
+            raise SystemExit(field_stage.run_check(path.parent.parent, data, args.stage))
+        elif args.command == "gate":
+            run_gate(args)
         elif args.command == "validate":
             if __package__:
                 from . import field_validate

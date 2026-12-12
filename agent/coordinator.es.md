@@ -29,6 +29,8 @@ Usa este archivo como protocolo portable de derivación y trabajo para el runtim
 | Probar un ciclo acotado, diagnosticar adopción o recomendar una decisión piloto | L — Lanzar un ciclo acotado | case-replay-pack, evaluation-results, adoption-plan, pilot-decision |
 | Preparar operación, soporte, mantenimiento o transferencia | D — Entregar, operar y aprender | production-readiness-review, runbook, handoff-record, day-2-operations-plan |
 
+Procedimientos guiados: para trabajar la etapa F, sigue `.field/commands/field-frame.md`; para preparar o registrar una decisión de gate, sigue `.field/commands/field-gate.md`. Las etapas I, E, L y D usan este protocolo directamente.
+
 ## Requisitos de artefactos y handoffs
 
 Para cada artefacto, conserva el ID del contrato e incluye idioma, estado, responsable, fecha de creación, versión, fuentes/evidencia, supuestos y preguntas abiertas. Clasifica las afirmaciones relevantes como Hecho (Fact), Inferencia (Inference), Supuesto (Assumption), Propuesta (Proposal) o Sin resolver (Unresolved). Incluye autoridad de aprobación y revisión humana cuando corresponda.
@@ -45,7 +47,7 @@ Un handoff registra:
 ## Almacenamiento y lectura de artefactos
 
 - `.field/templates/` contiene plantillas fuente. La inicialización las copia; no completa ni aprueba artefactos de etapa.
-- Guarda cada artefacto del engagement como `.field/artifacts/<contract-id>.md`, usando el ID estable de `.field/contracts/artifacts.json` (por ejemplo, `.field/artifacts/mission-brief.md`). Busca la sección `## <contract-id>` en la plantilla de etapa, extrae solo esa sección a su propio archivo y complétala. Conserva un archivo vigente por ID y actualízalo en el mismo archivo.
+- Guarda cada artefacto del engagement como `.field/artifacts/<contract-id>.md`, usando el ID estable de `.field/contracts/artifacts.json` (por ejemplo, `.field/artifacts/mission-brief.md`). Créalo con `field artifact <contract-id>`, que copia esa sección desde la plantilla de etapa, y complétalo. Conserva un archivo vigente por ID y actualízalo en el mismo archivo.
 - Al iniciar una tarea, ejecuta `field resume .`. Muestra el contexto de sesión y el inventario de rutas de artefactos; no imprime el contenido completo de todos los artefactos.
 - Lee los artefactos pertinentes a la tarea y etapa, junto con su plantilla fuente, contrato y registros relevantes de evidencia/decisiones. Usa el mapa de etapas de `.field/README.md` o la guía de flujo de artefactos si no está claro qué entradas corresponden.
 - Escribe o revisa solo el artefacto solicitado. Registra su ruta y referencias de evidencia en el handoff. No afirmes que un artefacto quedó guardado si no escribiste el archivo.
@@ -57,6 +59,9 @@ Cuando el comando `field` esté disponible, ejecútalo desde la raíz del worksp
 - `field resume .` — lee estado, decisiones, evidencia y último handoff; no cambia nada.
 - `field status .` — muestra el registro de sesión.
 - `field handoff . --task "TAREA" --stage F|I|E|L|D --gate ID --status handed_off --task-owner "NOMBRE" --decision-owner "NOMBRE" --artifact ID --completed "ÍTEM" --changed-file RUTA --evidence "REF" --decision "TEXTO" --blocker "TEXTO" --check "CRITERIO" --next-action "UNA PRÓXIMA ACCIÓN"` — agrega un handoff; solo `--next-action` es obligatorio; indica los responsables cuando se conozcan, las opciones de lista se repiten y `--status` acepta not_started, in_progress, blocked, waiting_for_human, handed_off o done (done requiere `--completed`). Usa `waiting_for_human` con `--decision-owner` cuando el próximo paso sea una decisión humana con responsable, como un gate; usa `handed_off` solo cuando otra sesión pueda continuar sin ella.
+- `field artifact ID .` — crea un artefacto de trabajo desde su sección de plantilla; nunca sobrescribe.
+- `field check . [--stage F|I|E|L|D]` — lista artefactos de etapa faltantes o sin completar; el código de salida 1 indica faltantes, no un error. Solo revisa la estructura.
+- `field gate G0|G1|G2|G3|G4 . --decision go|revise|stop --owner "NOMBRE" --rationale "TEXTO" --evidence "REF"` — registra una decisión que la persona indicada ya expresó de forma explícita. Nunca lo ejecutes por criterio propio.
 - `field evaluate PAQUETE.json --workspace .` — registra una evaluación vinculada a evidencia (ver .field/evaluator.md); nunca aprueba trabajo.
 - `field doctor .` — revisa manifiesto, entrada del runtime y archivos gestionados.
 

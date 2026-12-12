@@ -174,11 +174,31 @@ def evaluator_agent_text(language, extra):
         )
     return frontmatter({**extra, **meta}) + body
 
+def command_texts(language):
+    """Return {command name: canonical localized procedure}."""
+    suffix = f".{language}.md"
+    return {
+        item.name[:-len(suffix)]: workspace_text(item.read_text(encoding="utf-8")).rstrip() + "\n"
+        for item in sorted((ASSET_ROOT / "agent" / "commands").glob(f"*{suffix}"))
+    }
+
+def command_skill_text(language, command):
+    """Keep the procedure in .field/commands/; the native skill only points to it."""
+    _, meta, _ = command_texts(language)[command].split("---\n", 2)
+    pointer = (
+        f"Lee `.field/commands/{command}.md` desde la raíz del workspace y sigue ese procedimiento con lo que el usuario escribió.\n"
+        if language == "es" else
+        f"Read `.field/commands/{command}.md` from the workspace root and follow that procedure with what the user wrote.\n"
+    )
+    return f"---\n{meta}---\n\n{pointer}"
+
 def native_outputs(language, agent):
     outputs = {}
     for item in agent.get("native_files", []):
         if item["kind"] == "skill":
             outputs[item["path"]] = skill_text(language, agent)
+        elif item["kind"] == "command_skill":
+            outputs[item["path"]] = command_skill_text(language, item["command"])
         elif item["kind"] == "evaluator_agent":
             outputs[item["path"]] = evaluator_agent_text(language, item.get("frontmatter", {}))
         else:
@@ -237,6 +257,7 @@ def localized_readme(language):
             "- session-handoff.md: historial legible de handoffs.\n"
             "- manifest.json: idioma, runtime, versión de F.I.E.L.D. y archivos generados.\n"
             "- evaluator.md: protocolo del evaluador independiente.\n"
+            "- commands/: procedimientos guiados, como field-frame y field-gate.\n"
             "- contracts/: contratos de etapas, artefactos y criterios de evaluación de esta versión.\n\n"
             "Configura modelo y proveedor dentro del runtime seleccionado. F.I.E.L.D. no llama APIs "
             "de modelos ni almacena credenciales.\n"
@@ -251,6 +272,7 @@ def localized_readme(language):
         "- session-handoff.md: readable handoff history.\n"
         "- manifest.json: locale, runtime, F.I.E.L.D. version, and generated files.\n"
         "- evaluator.md: independent evaluator protocol.\n"
+        "- commands/: guided procedures, such as field-frame and field-gate.\n"
         "- contracts/: stage, artifact, and evaluation-criteria contracts for this version.\n\n"
         "Configure the model and provider inside the selected runtime. F.I.E.L.D. does not call "
         "model APIs or store credentials.\n"
@@ -289,7 +311,7 @@ def initial_records(language):
             ".field/decisions.md": "# Decisiones\n\nEstado: Draft\n\n",
             ".field/handoffs.md": "# Handoffs\n\nEstado: Draft\n\n",
             ".field/session-handoff.md": "# Handoff de sesión\n\nSin sesiones registradas.\n",
-            ".field/artifacts/README.md": "# Artefactos del engagement\n\nGuarda aquí los documentos de trabajo con el nombre <artifact-id>.md, usando los IDs estables de .field/contracts/artifacts.json. Ejemplo: mission-brief.md. Busca la sección `## <artifact-id>` en la plantilla fuente de .field/templates/, copia solo esa sección a este directorio y complétala con información respaldada por fuentes. La inicialización crea plantillas, no artefactos completados. Actualiza el mismo archivo a medida que evoluciona el trabajo; no crees otro archivo para el mismo ID. field resume lista las rutas y el agente lee solo las que corresponden a la tarea actual.\n",
+            ".field/artifacts/README.md": "# Artefactos del engagement\n\nGuarda aquí los documentos de trabajo con el nombre <artifact-id>.md, usando los IDs estables de .field/contracts/artifacts.json. Ejemplo: mission-brief.md. Crea cada uno con `field artifact <artifact-id>`, que copia su sección desde la plantilla fuente de .field/templates/, y complétalo con información respaldada por fuentes. La inicialización crea plantillas, no artefactos completados. Actualiza el mismo archivo a medida que evoluciona el trabajo; no crees otro archivo para el mismo ID. field resume lista las rutas y el agente lee solo las que corresponden a la tarea actual.\n",
         }
     return {
         ".field/mission.md": "# Mission\n\nStatus: Draft\n\n",
@@ -297,7 +319,7 @@ def initial_records(language):
         ".field/decisions.md": "# Decisions\n\nStatus: Draft\n\n",
         ".field/handoffs.md": "# Handoffs\n\nStatus: Draft\n\n",
         ".field/session-handoff.md": "# Session handoff\n\nNo sessions recorded.\n",
-        ".field/artifacts/README.md": "# Engagement artifacts\n\nSave working artifact documents here as <artifact-id>.md, using stable IDs from .field/contracts/artifacts.json. For example: mission-brief.md. Find the matching `## <artifact-id>` section in the source template under .field/templates/, copy only that section into this directory, then complete it with sourced information. Initialization creates templates, not completed artifacts. Update the same file as the work evolves; do not create a second file for the same artifact ID. field resume lists artifact paths, and the agent reads only files relevant to the current task.\n",
+        ".field/artifacts/README.md": "# Engagement artifacts\n\nSave working artifact documents here as <artifact-id>.md, using stable IDs from .field/contracts/artifacts.json. For example: mission-brief.md. Create each one with `field artifact <artifact-id>`, which copies its section from the source template under .field/templates/, then complete it with sourced information. Initialization creates templates, not completed artifacts. Update the same file as the work evolves; do not create a second file for the same artifact ID. field resume lists artifact paths, and the agent reads only files relevant to the current task.\n",
     }
 
 # Only one locale is installed, so cross-locale links would dangle.
@@ -334,6 +356,7 @@ def build_outputs(name, language, agent):
         **initial_records(language),
         **localized_templates(language),
         **installed_contracts(),
+        **{f".field/commands/{name}.md": text for name, text in command_texts(language).items()},
         **native_outputs(language, agent),
     }
     session = initial_session(name, language, agent, created_at)

@@ -61,6 +61,8 @@ El progreso de sesión es distinto del estado de un artefacto. La CLI local lee 
 | `handed_off` | La sesión terminó con un handoff durable y una próxima acción |
 | `done` | La tarea acotada cumplió sus verificaciones; esto no significa que el engagement o una aprobación humana estén completos |
 
+Las decisiones de gate se guardan en `gate_decisions` dentro del registro de sesión y se agregan a `.field/decisions.md`. El campo es opcional, así que los workspaces creados con v0.1.0 siguen siendo legibles. Un gate hace avanzar la sesión pero no impone la secuencia: `field handoff` solo avisa cuando la etapa supera un gate sin un `go` registrado. La CLI registra quién decidió; no puede verificar su identidad ni su autoridad.
+
 El registro de sesión guarda engagement/runtime e idioma, etapa/gate y tarea activos, responsables cuando se conocen, criterios de verificación, estado, evidencia y decisiones, bloqueos, archivos modificados, próxima acción e historial de handoffs. Los responsables desconocidos quedan explícitamente sin resolver.
 
 ## Contrato de handoff
@@ -89,6 +91,9 @@ La CLI local ofrece:
 | `field doctor RUTA` | Revisar manifiesto, entrada seleccionada y archivos administrados |
 | `field resume RUTA` | Leer contexto, decisiones, evidencia y último handoff sin cambiar el estado |
 | `field handoff RUTA ...` | Agregar un handoff y actualizar el estado de sesión |
+| `field artifact ID RUTA` | Crear un artefacto de trabajo desde su sección de plantilla, sin sobrescribir |
+| `field check RUTA` | Listar artefactos faltantes o sin completar de una etapa; solo estructura |
+| `field gate GATE RUTA ...` | Registrar una decisión go, revise o stop de una persona identificada, con los faltantes de ese momento |
 | `field evaluate PAQUETE.json --workspace RUTA` | Registrar hallazgos de evaluación vinculados con evidencia, sin aprobar el trabajo |
 | `field validate` | Revisar contratos, documentación bilingüe, enlaces y registro de runtimes |
 

@@ -29,6 +29,8 @@ Use this file as the portable routing and work protocol for the selected agent r
 | Test a bounded loop, diagnose adoption, or make a pilot recommendation | L — Launch a bounded loop | case-replay-pack, evaluation-results, adoption-plan, pilot-decision |
 | Prepare operation, support, maintenance, or transfer | D — Deliver, operate and learn | production-readiness-review, runbook, handoff-record, day-2-operations-plan |
 
+Guided procedures: to work on stage F, follow `.field/commands/field-frame.md`; to prepare or record a gate decision, follow `.field/commands/field-gate.md`. Stages I, E, L, and D use this protocol directly.
+
 ## Artifact and handoff requirements
 
 For every artifact, preserve the contract ID and include language, status, owner, created date, version, sources/evidence, assumptions, and open questions. Classify material claims as Fact, Inference, Assumption, Proposal, or Unresolved. Include approval authority and human review where relevant.
@@ -45,7 +47,7 @@ A handoff records:
 ## Artifact storage and retrieval
 
 - `.field/templates/` contains source templates. Initialization copies them; it does not complete or approve stage artifacts.
-- Save each engagement artifact as `.field/artifacts/<contract-id>.md`, using the stable ID from `.field/contracts/artifacts.json` (for example, `.field/artifacts/mission-brief.md`). Find the matching `## <contract-id>` section in the stage template, extract only that artifact section into its own file, and complete it. Keep one current file per artifact ID and revise it in place.
+- Save each engagement artifact as `.field/artifacts/<contract-id>.md`, using the stable ID from `.field/contracts/artifacts.json` (for example, `.field/artifacts/mission-brief.md`). Create it with `field artifact <contract-id>`, which copies that section from the stage template, and complete it. Keep one current file per artifact ID and revise it in place.
 - At the start of a task, run `field resume .`. It shows the session context and an inventory of artifact paths; it does not print every artifact's full content.
 - Read the artifacts relevant to the requested task and stage, along with their source template, contract, and relevant evidence/decision records. Use the stage map in `.field/README.md` or the artifact-flow guide when unsure which inputs connect.
 - Write or revise only the requested artifact. Record its path and evidence references in the handoff. Do not say an artifact was saved unless the file was actually written.
@@ -57,6 +59,9 @@ When the `field` command is available, run it from the workspace root:
 - `field resume .` — read state, decisions, evidence, and the latest handoff; changes nothing.
 - `field status .` — show the session record.
 - `field handoff . --task "TASK" --stage F|I|E|L|D --gate ID --status handed_off --task-owner "NAME" --decision-owner "NAME" --artifact ID --completed "ITEM" --changed-file PATH --evidence "REF" --decision "TEXT" --blocker "TEXT" --check "CRITERION" --next-action "ONE NEXT ACTION"` — append a handoff; only `--next-action` is required; pass the owners whenever they are known, list options are repeatable, and `--status` accepts not_started, in_progress, blocked, waiting_for_human, handed_off, or done (done requires `--completed`). Use `waiting_for_human` with `--decision-owner` when the next step is a named human decision, such as a gate; use `handed_off` only when another session can continue without one.
+- `field artifact ID .` — create a working artifact from its template section; never overwrites.
+- `field check . [--stage F|I|E|L|D]` — list missing or unfilled stage artifacts; exit code 1 means gaps, not an error. Structure only.
+- `field gate G0|G1|G2|G3|G4 . --decision go|revise|stop --owner "NAME" --rationale "TEXT" --evidence "REF"` — record a decision that the named person has explicitly made. Never run it on your own judgment.
 - `field evaluate PACKET.json --workspace .` — record an evidence-linked evaluation (see .field/evaluator.md); it never approves work.
 - `field doctor .` — check the manifest, runtime entrypoint, and managed files.
 

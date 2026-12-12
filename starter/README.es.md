@@ -15,7 +15,7 @@ Las entradas de instrucciones y nativas están listadas en el [registro de agent
 
 ## Dónde guardar los artefactos
 
-`field init` copia plantillas vacías en `.field/templates/` y crea `.field/artifacts/README.md`. No crea artefactos completados. Cuando trabaja en un artefacto, el agente toma la sección `## <artifact-id>` correspondiente de la plantilla de etapa y la guarda como `.field/artifacts/<artifact-id>.md` (por ejemplo, `.field/artifacts/mission-brief.md`). Actualiza ese archivo a medida que evoluciona el engagement.
+`field init` copia plantillas vacías en `.field/templates/` y crea `.field/artifacts/README.md`. No crea artefactos completados. Cuando trabaja en un artefacto, el agente ejecuta `field artifact <artifact-id>`, que copia la sección correspondiente de la plantilla de etapa a `.field/artifacts/<artifact-id>.md` (por ejemplo, `.field/artifacts/mission-brief.md`). Actualiza ese archivo a medida que evoluciona el engagement.
 
 Al comenzar una sesión, la skill del runtime dirige al agente a `.field/coordinator.md`. El agente ejecuta `field resume .`, que muestra el contexto de sesión y un inventario de rutas de artefactos. Después abre solo los artefactos, la plantilla fuente, el contrato y los registros de evidencia/decisiones pertinentes a la tarea. La CLI no carga automáticamente todos los artefactos al contexto del modelo.
 
