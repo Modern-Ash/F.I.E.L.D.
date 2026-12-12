@@ -1,5 +1,7 @@
 # F.I.E.L.D.
 
+[![Validate F.I.E.L.D.](https://github.com/Modern-Ash/F.I.E.L.D./actions/workflows/validate.yml/badge.svg)](https://github.com/Modern-Ash/F.I.E.L.D./actions/workflows/validate.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **Forward-deployed Implementation, Engineering, Learning & Delivery**
 
 A stage-based harness for taking an AI opportunity from a real operating problem to a tested, evidence-backed workflow with named human ownership.
@@ -26,32 +28,89 @@ flowchart LR
 
 This is the default route, not a mandatory waterfall. The work can loop back when evidence changes. A gate is a human decision point, not automatic approval. See the [stage-by-stage method](docs/en/method.md) and [detailed operating playbook](docs/en/guides/end-to-end-playbook.md).
 
-## Try F.I.E.L.D.
+## Quickstart
 
-Install the CLI once on your computer with uv:
-
-```sh
-uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git"
-field --help
-```
-
-Initialize the workspace you want to use:
+You need [uv](https://docs.astral.sh/uv/), Git, and Python 3.10 or newer. Install the v0.1.0 CLI once, then create a workspace:
 
 ```sh
-field init <workspace-path>
+uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git@v0.1.0"
+field --version
+field init my-engagement
+cd my-engagement
+field doctor
 ```
 
-The setup asks for the documentation language and agent runtime. It then writes the workflow, artifact templates, records, and only the instructions and native skills for the runtime you selected into that workspace. To initialize the current directory, run `field init .`.
+`field init` asks three questions: documentation language, agent runtime, and engagement name. To use the current directory, run `field init .`. For unreleased changes from `main`, install without `@v0.1.0`. The [releases page](https://github.com/Modern-Ash/F.I.E.L.D./releases) also has the wheel and source distribution for each version.
 
-Open the selected agent from the generated workspace. Its F.I.E.L.D. skill or instructions point it to the coordinator and .field records. Start with one bounded task and supplied context; the agent should ask about essential gaps, draft the relevant artifact, and prepare a handoff for review.
+Then open your selected agent in the workspace and give it one bounded task, for example: "Start the F stage: draft the mission brief from these notes." Its F.I.E.L.D. skill or instruction file points it to `.field/coordinator.md`. The agent asks about essential gaps, drafts the artifact, and records a handoff for your review.
 
-For setup, runtime-specific details, and a smoke-test procedure, see the [Starter guide](starter/README.md), [installation guide](docs/en/installation.md), and [runtime smoke-test record](docs/en/runtime-smoke-record.md).
+## What `field init` creates
+
+| Path | What it holds |
+|---|---|
+| `FIELD.md` | Engagement overview the agent and people read first |
+| `.field/coordinator.md`, `.field/evaluator.md` | Protocols for the working agent and the independent evaluator |
+| `.field/artifacts/` | Your working artifacts, named by contract ID, such as `.field/artifacts/mission-brief.md` |
+| `.field/templates/` | Localized source templates; a template is not a completed artifact |
+| `.field/session.json`, `.field/session-handoff.md` | Durable session state and readable handoff history |
+| `.field/mission.md`, `.field/decisions.md`, `.field/evidence.md`, `.field/handoffs.md` | Engagement records |
+| `.field/contracts/`, `.field/manifest.json` | Stage, artifact, and criteria contracts; language, runtime, version, and managed files |
+| Runtime files, such as `CLAUDE.md` and `.claude/skills/field/SKILL.md` | Only the entrypoint and native skill/agent files for the runtime you chose |
+
+Everything is a local file in the workspace; commit it to your own repository if you want history. `field init` never overwrites: if any target file exists it lists the conflicts and writes nothing. See the [artifact flow](docs/en/artifact-flow.md) for how artifacts connect.
+
+## Work through an engagement
+
+Each session follows the same loop: the agent reads the coordinator and `.field/` records, works on one bounded task, writes or updates artifacts, and records a handoff. You review the result. At each gate (G0 to G4) a named human decides whether to continue, loop back, or stop; the agent then records `waiting_for_human` and does not approve its own work.
+
+| Command | Use it to |
+|---|---|
+| `field init [path]` | Create a workspace |
+| `field status [path]` | Show stage, gate, status, owners, and next action |
+| `field resume [path]` | Start a new session: status, engagement context, and latest handoff |
+| `field handoff [path] --next-action "..."` | Record what was done and what comes next (`--task`, `--stage`, `--status`, `--artifact`, `--evidence`, `--decision`, `--blocker`, and more; see `field handoff --help`) |
+| `field evaluate packet.json` | Record an independent evaluation of an evidence packet; it never approves |
+| `field doctor [path]` | Check version, runtime, and that managed files are present |
+| `field validate` | Check this repository's contracts, docs, and metadata (contributors) |
+
+To resume later, in a new agent session or with a different person, run `field resume` and continue from the recorded next action. See the [stage-by-stage method](docs/en/method.md), the [governance and handoffs guide](docs/en/guides/governance.md), and the [evaluation guide](docs/en/evaluation.md).
+
+## Runtime support
+
+| Runtime | Native skill/agent | Smoke status |
+|---|---|---|
+| Claude Code, Codex, OpenCode, GitHub Copilot | Documented | `smoke_reviewed` for the versions in the record |
+| Gemini CLI | Documented | `manual_smoke_required`: not run |
+| Cursor | Not assessed (project rule only) | `manual_smoke_required`: out of scope |
+| Generic / manual | Not applicable | `manual_smoke_required` |
+
+`smoke_reviewed` means the maintainer reviewed recorded results for specific runtime versions; it is not a compatibility certification. See the [runtime smoke-test record](docs/en/runtime-smoke-record.md) and the [installation guide](docs/en/installation.md#runtime-integration-modes). F.I.E.L.D. does not select or configure the model inside the runtime.
+
+## Update and uninstall
+
+```sh
+uv tool upgrade field-engagement-cli
+uv tool uninstall field-engagement-cli
+```
+
+Neither touches existing workspaces. Each workspace records the version that created it in `.field/manifest.json`. See [versions, CI, and releases](docs/en/installation.md#versions).
+
+## Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| `field: command not found` after install | Run `uv tool update-shell`, then open a new terminal |
+| `field init` lists files and writes nothing | Those files already exist. Choose an empty directory or move the listed files |
+| `field doctor` reports missing files | Restore them from version control, or create a new workspace with `field init` in an empty directory and copy them |
+| The agent does not mention F.I.E.L.D. | Start it from the workspace directory, check `field doctor`, and ask it to read `.field/coordinator.md` |
+| `Unsupported session schema version` | The workspace uses another session format. Install the CLI version recorded in `.field/manifest.json` |
+
 ## What the harness does
 
 - Creates a localized engagement workspace with instructions, templates, contracts, manifest, and session records.
 - Selects an agent-runtime integration and generates documented native skill/agent files where supported.
 - Keeps session state, decisions, evidence, and handoffs in .field so a fresh session can resume.
-- Provides local commands for init, status, doctor, resume, handoff, evaluate, and repository validate.
+- Provides the local commands listed under [Work through an engagement](#work-through-an-engagement).
 
 ## What it does not do
 
@@ -75,7 +134,7 @@ For setup, runtime-specific details, and a smoke-test procedure, see the [Starte
 
 ## Current status
 
-The local CLI and workspace scaffold are implemented. Stage and artifact contracts remain proposed. Runtime-specific native capability is documented only where its format has been checked; runtime compatibility remains manual_smoke_required until observed behavior has been reviewed for that runtime/version. See the [smoke-test record](docs/en/runtime-smoke-record.md).
+Version 0.1.0. The CLI and workspace scaffold are implemented and tested in CI. Stage and artifact contracts remain proposed. Runtime status is listed under [Runtime support](#runtime-support).
 
 F.I.E.L.D. is independent and is not affiliated with or endorsed by its design references.
 
