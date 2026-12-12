@@ -11,11 +11,9 @@ jobs:
   checks:
     uses: ./.github/workflows/validate.yml
 
-  release:
+  build:
     needs: checks
     runs-on: ubuntu-latest
-    permissions:
-      contents: write  # create the GitHub release and upload its assets
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -39,8 +37,107 @@ jobs:
       - name: Smoke-test the exact artifacts being released
         run: scripts/package-smoke.sh dist python
       - name: Write checksums
-        run: cd dist && sha256sum * > SHA256SUMS
-      - name: Create GitHub release with artifacts
+        run: (cd dist && sha256sum * > ../SHA256SUMS)
+      - name: Upload distributions for release jobs
+        uses: actions/upload-artifact@v5
+        with:
+          name: python-package-distributions
+          path: dist/*
+          if-no-files-found: error
+          compression-level: 0
+      - name: Upload release checksums
+        uses: actions/upload-artifact@v5
+        with:
+          name: release-checksums
+          path: SHA256SUMS
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download distributions
+        uses: actions/download-artifact@v6
+        with:
+          name: python-package-distributions
+          path: dist
+      - name: Download checksums
+        uses: actions/download-artifact@v6
+        with:
+          name: release-checksums
+          path: dist
+      - name: Create GitHub release with tested artifacts
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "F.I.E.L.D. $GITHUB_REF_NAME" --generate-notes --verify-tag
+
+  publish-to-testpypi:
+    if: vars.TEST_PYPI_PUBLISH_ENABLED == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/p/field-engagement-cli
+    permissions:
+      id-token: write
+    steps:
+      - name: Download the exact tested distributions
+        uses: actions/download-artifact@v6
+        with:
+          name: python-package-distributions
+          path: dist
+      - name: Publish to TestPyPI using Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+
+  smoke-test-testpypi:
+    if: vars.TEST_PYPI_PUBLISH_ENABLED == 'true'
+    needs: publish-to-testpypi
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install the version published to TestPyPI
+        env:
+          FIELD_VERSION: ${{ github.ref_name }}
+        run: |
+          version="${FIELD_VERSION#v}"
+          for attempt in $(seq 1 12); do
+            if python -m pip install --index-url https://test.pypi.org/simple/ --no-deps "field-engagement-cli==${version}"; then
+              break
+            fi
+            if [ "$attempt" -eq 12 ]; then
+              echo "Could not install field-engagement-cli==${version} from TestPyPI." >&2
+              exit 1
+            fi
+            sleep 5
+          done
+      - name: Smoke-test the TestPyPI installation
+        run: |
+          field --version
+          field init "$RUNNER_TEMP/field-testpypi-smoke" --runtime generic --lang en --name "TestPyPI smoke"
+          field doctor "$RUNNER_TEMP/field-testpypi-smoke"
+
+  publish-to-pypi:
+    # Requires TestPyPI publication and smoke testing before entering the protected production environment.
+    if: vars.PYPI_PUBLISH_ENABLED == 'true' && vars.TEST_PYPI_PUBLISH_ENABLED == 'true'
+    needs: smoke-test-testpypi
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/field-engagement-cli
+    permissions:
+      id-token: write
+    steps:
+      - name: Download the exact tested distributions
+        uses: actions/download-artifact@v6
+        with:
+          name: python-package-distributions
+          path: dist
+      - name: Publish to PyPI using Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@release/v1
