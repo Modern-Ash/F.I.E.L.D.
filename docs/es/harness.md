@@ -1,6 +1,6 @@
 # Arquitectura del harness F.I.E.L.D.
 
-**Estado: El paquete instalable de la CLI y la generación del workspace están implementados en la rama actual; las integraciones nativas por runtime todavía requieren pruebas manuales.** La CLI ofrece `init`, `status`, `doctor`, `resume`, `handoff`, `evaluate` y `validate`. Los contratos de etapas y artefactos siguen siendo propuestas hasta que se revisen explícitamente.
+**Estado: la CLI instalable y la generación del workspace están publicadas y se prueban en CI. El mantenedor revisó resultados de pruebas manuales de Claude Code, Codex, OpenCode y GitHub Copilot; los demás runtimes todavía las necesitan** (ver el [registro de prueba](runtime-smoke-record.md)). Los contratos de etapas y artefactos siguen siendo propuestas hasta que se revisen explícitamente.
 
 ## Objetivos de diseño
 
@@ -80,9 +80,9 @@ Un handoff describe progreso; no aprueba el trabajo. La reanudación lee el regi
 
 ## Comandos y etapas de entrega
 
-Instalá la CLI en la computadora con `uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git"` y después ejecutá `field init <ruta-del-workspace>`. El inicializador escribe en ese workspace la entrada de instrucciones y las skills nativas soportadas por el runtime elegido. `./scripts/install.sh` queda para quienes contribuyen y registra un enlace simbólico al checkout; no es la ruta de instalación del producto. Consulta la [guía de instalación](instalacion.md) para ver el ciclo completo, el registro de runtimes, la actualización y la desinstalación.
+Instalá la CLI en la computadora con `uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git@v0.2.0"` y después ejecutá `field init <ruta-del-workspace>`. El inicializador escribe en ese workspace la entrada de instrucciones y las skills nativas soportadas por el runtime elegido. `./scripts/install.sh` queda para quienes contribuyen y registra un enlace simbólico al checkout; no es la ruta de instalación del producto. Consulta la [guía de instalación](instalacion.md) para ver el ciclo completo, el registro de runtimes, la actualización y la desinstalación.
 
-La CLI local ofrece:
+La CLI local ofrece estos comandos; la [referencia de la CLI](referencia-cli.md) detalla sus opciones, archivos y códigos de salida:
 
 | Comando | Propósito |
 |---|---|

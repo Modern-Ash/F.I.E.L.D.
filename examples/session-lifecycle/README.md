@@ -1,5 +1,7 @@
 # Session lifecycle demo
 
+[Español](README.es.md)
+
 From a F.I.E.L.D. checkout, run:
 
 ```sh

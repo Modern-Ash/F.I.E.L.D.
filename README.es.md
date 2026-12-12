@@ -44,7 +44,7 @@ field doctor
 
 `field init` hace tres preguntas: idioma de la documentación, runtime del agente y nombre del engagement. Para usar el directorio actual, ejecutá `field init .`. Para cambios todavía no publicados de `main`, instalá sin `@v0.2.0`. La [página de releases](https://github.com/Modern-Ash/F.I.E.L.D./releases) también tiene el wheel y la distribución fuente de cada versión.
 
-Después abrí el agente elegido en el workspace y dale una tarea acotada, por ejemplo: "Empezá la etapa F: redactá el mission brief a partir de estas notas." Su skill o archivo de instrucciones de F.I.E.L.D. lo dirige a `.field/coordinator.md`. El agente pregunta por las brechas esenciales, redacta el artefacto y registra un handoff para tu revisión.
+Después abrí el agente elegido en el workspace y pedile `field-frame` con lo que sabés del problema (en Claude Code, `/field-frame`). El agente pregunta por las brechas esenciales, redacta el mission brief y registra un handoff para tu revisión. **Siguiente paso: [tu primer engagement, paso a paso](docs/es/guides/primer-engagement.md).**
 
 ## Qué crea `field init`
 
@@ -56,6 +56,7 @@ Después abrí el agente elegido en el workspace y dale una tarea acotada, por e
 | `.field/templates/` | Plantillas fuente localizadas; una plantilla no es un artefacto completo |
 | `.field/session.json`, `.field/session-handoff.md` | Estado durable de la sesión e historial legible de handoffs |
 | `.field/mission.md`, `.field/decisions.md`, `.field/evidence.md` | Registros del engagement |
+| `.field/commands/` | Procedimientos guiados `field-frame` y `field-gate` |
 | `.field/contracts/`, `.field/manifest.json` | Contratos de etapas, artefactos y criterios; idioma, runtime, versión y archivos gestionados |
 | Archivos del runtime, como `CLAUDE.md` y `.claude/skills/field/SKILL.md` | Solo la entrada y los archivos nativos de skill/agente del runtime elegido |
 
@@ -64,6 +65,8 @@ Todo son archivos locales del workspace; versionalos en tu propio repositorio si
 ## Trabajar un engagement
 
 Cada sesión sigue el mismo ciclo: el agente lee el coordinador y los registros de `.field/`, trabaja en una tarea acotada, escribe o actualiza artefactos y registra un handoff. Vos revisás el resultado. En cada gate (G0 a G4) una persona identificada decide si continuar, volver atrás o detenerse; el agente registra `waiting_for_human` y no aprueba su propio trabajo.
+
+Estos son los comandos principales; la [referencia de la CLI](docs/es/referencia-cli.md) detalla todas las opciones, los archivos que escribe cada comando y los códigos de salida.
 
 | Comando | Para qué sirve |
 |---|---|
@@ -110,7 +113,7 @@ uv tool uninstall field-engagement-cli
 |---|---|
 | `field: command not found` después de instalar | Ejecutá `uv tool update-shell` y abrí una terminal nueva |
 | `field init` lista archivos y no escribe nada | Esos archivos ya existen. Elegí un directorio vacío o mové los archivos listados |
-| `field doctor` informa archivos faltantes | Restauralos desde el control de versiones, o creá un workspace nuevo con `field init` en un directorio vacío y copialos |
+| `field doctor` informa archivos faltantes | Ejecutá `field upgrade`: vuelve a crear los archivos del engine que faltan. Restaurá los registros del engagement, como `.field/mission.md`, desde el control de versiones |
 | El agente no menciona F.I.E.L.D. | Inicialo desde el directorio del workspace, revisá `field doctor` y pedile que lea `.field/coordinator.md` |
 | `Unsupported session schema version` | El workspace usa otro formato de sesión. Instalá la versión de la CLI registrada en `.field/manifest.json` |
 
@@ -130,6 +133,8 @@ uv tool uninstall field-engagement-cli
 
 ## Explorar el proyecto
 
+- [Tu primer engagement, paso a paso](docs/es/guides/primer-engagement.md)
+- [Referencia de la CLI](docs/es/referencia-cli.md)
 - [Método: etapas y gates](docs/es/method.md)
 - [Playbook detallado: entradas, pasos, resultados, roles y handoffs](docs/es/guides/playbook-fin-a-fin.md)
 - [Flujo de artefactos](docs/es/flujo-artefactos.md)

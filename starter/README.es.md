@@ -2,7 +2,7 @@
 
 Instalá la CLI de F.I.E.L.D. en tu computadora y después inicializá un workspace:
 
-    uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git"
+    uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git@v0.2.0"
     field init <ruta-del-workspace>
 
 Para inicializar el directorio actual, ejecutá `field init .`. El asistente pregunta el idioma y el runtime del agente, y después escribe en el workspace las instrucciones de proyecto y los archivos nativos de skill/agente del runtime elegido, junto con las etapas, contratos, registros y plantillas localizadas de artefactos y ceremonias. Solo genera los archivos de integración del runtime seleccionado.
@@ -29,11 +29,11 @@ Consulta la [guía del flujo de artefactos](../docs/es/flujo-artefactos.md) para
 4. Inicia una sesión nueva del agente y pídele reanudar. Confirma que lea los registros durables del proyecto e identifique el último handoff.
 5. Registra el runtime y versión probados. Declara compatibilidad solo para el runtime y comportamientos efectivamente probados. Completa un [registro de prueba](../docs/es/runtime-smoke-record.md); deja como No ejecutado todo control que no hayas observado.
 
-Comandos locales de sesión:
+Comandos locales de sesión, desde un checkout del código (con la CLI instalada, usá `field`; ver la [referencia de la CLI](../docs/es/referencia-cli.md)):
 
     python3 starter/field.py status RUTA
     python3 starter/field.py resume RUTA
-    python3 starter/field.py handoff RUTA --task "Mapear el workflow actual" --stage I --status handed_off --next-action "Revisar el mapa con el responsable del workflow"
+    python3 starter/field.py handoff RUTA --task "Mapear el workflow actual" --stage I --gate G1 --status handed_off --next-action "Revisar el mapa con el responsable del workflow"
 
 Los handoffs se agregan a .field/session-handoff.md y actualizan .field/session.json. El workspace también incluye todas las plantillas de artefactos del contrato y el registro de ceremonia en el idioma elegido. Se pueden repetir --artifact, --check, --completed, --changed-file, --evidence, --decision y --blocker para agregar elementos. Estos comandos operan solo sobre archivos locales: no llaman APIs de modelos ni aprueban trabajo.
 
