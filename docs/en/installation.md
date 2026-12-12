@@ -77,3 +77,7 @@ uv tool uninstall field-engagement-cli
 ```
 
 Both operations affect the computer-level CLI installation. They do not remove generated workspaces. Each workspace records its generating F.I.E.L.D. version in `.field/manifest.json`; review and regenerate or update workspace files deliberately when adopting a newer release.
+
+## Versions
+
+`field --version` prints the installed version. `starter/version.json` is the single version source: the package metadata, `field --version`, and each workspace's `.field/manifest.json` read it, and `field validate` rejects a version that is not a PEP 440 release. A release tag is `v` plus that version, such as `v0.1.0`. Development builds between releases carry a `.devN` suffix, such as `0.2.0.dev0`.

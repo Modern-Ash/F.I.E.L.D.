@@ -79,4 +79,8 @@ La CLI local y la generación del workspace están implementadas. Los contratos 
 
 F.I.E.L.D. es independiente y no está afiliado ni cuenta con el respaldo de sus referencias de diseño.
 
+## Licencia
+
+F.I.E.L.D. se publica bajo la [licencia MIT](LICENSE). El curso OpenAI Academy AI Leadership es solo una fuente metodológica: su texto no se redistribuye aquí (ver [referencias de diseño](docs/es/references.md)).
+
 El inglés es canónico. [Ver resumen en inglés](README.md) o la [documentación completa en español](docs/es/README.md).

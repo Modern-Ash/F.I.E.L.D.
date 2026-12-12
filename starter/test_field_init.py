@@ -12,6 +12,23 @@ import field_init  # noqa: E402
 import field_validate  # noqa: E402
 
 
+class ReleaseMetadataTest(unittest.TestCase):
+    def test_version_drift_is_reported(self):
+        root = Path(__file__).resolve().parents[1]
+        errors = []
+        field_validate.check_release_metadata(root, errors)
+        self.assertEqual(errors, [])
+        with tempfile.TemporaryDirectory() as tmp:
+            fake = Path(tmp)
+            (fake / "starter").mkdir()
+            (fake / "pyproject.toml").write_text('version = "0.1.0"\n', encoding="utf-8")
+            (fake / "starter" / "version.json").write_text('{"version": "0.1.0-dev"}', encoding="utf-8")
+            field_validate.check_release_metadata(fake, errors)
+        self.assertTrue(any("dynamic" in e for e in errors))
+        self.assertTrue(any("LICENSE" in e for e in errors))
+        self.assertTrue(any("PEP 440" in e for e in errors))
+
+
 class WorkspaceGenerationTest(unittest.TestCase):
     def test_each_runtime_and_locale(self):
         for agent in field_init.AGENTS:

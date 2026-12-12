@@ -1,16 +1,22 @@
 [build-system]
-requires = ["hatchling>=1.26"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
 name = "field-engagement-cli"
-version = "0.1.0.dev0"
+dynamic = ["version"]
 description = "F.I.E.L.D. workspace initializer and engagement workflow CLI"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { file = "LICENSE" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Modern-Ash" }]
 dependencies = []
+
+[tool.hatch.version]
+# Single version source shared with the CLI and workspace manifests.
+path = "starter/version.json"
+pattern = '"version": "(?P<version>[^"]+)"'
 
 [project.scripts]
 field = "starter.field:main"
