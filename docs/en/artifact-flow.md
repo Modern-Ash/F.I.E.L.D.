@@ -36,7 +36,7 @@ Each artifact is one Markdown file. The agent or a person edits it; the CLI only
 | Decide | `field gate G0 ...` | The decision stores the fingerprints of the artifacts it was based on |
 | Change later | Edit the same file | `field check` and `field resume` report that it changed since it was confirmed or decided on |
 
-A fingerprint is the SHA-256 hash of the file's text. Any edit produces a different one, so the confirmation stops applying until someone confirms the new content. Confirmations are stored in `.field/session.json` and, in readable form, in `.field/confirmations.md`. `field resume` and `field confirm handoff` also report artifacts that changed or were deleted after the latest handoff, and edits to the recorded part of `session-handoff.md`. Adding text at the end of that file is allowed. Workspaces created by v0.1.0 also contain `.field/handoffs.md`; the CLI never writes it, and you can delete it if it is empty.
+A fingerprint is the SHA-256 hash of the file's text. Any edit produces a different one, so the confirmation stops applying until someone confirms the new content. Confirmations are stored in `.field/session.json` and, in readable form, in `.field/confirmations.md`. `field resume` and `field confirm handoff` also report artifacts that changed or were deleted after the latest handoff, and edits to the recorded part of `session-handoff.md`. Adding text at the end of that file is allowed. Workspaces created by v0.1.0 also contain `.field/handoffs.md`; the CLI never writes it, and you can delete it if it is empty, after running `field upgrade`.
 
 The artifact's `Status` line is a label written by its author; the confirmation record shows who accepted which content.
 

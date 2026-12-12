@@ -87,6 +87,7 @@ La CLI local ofrece:
 | Comando | Propósito |
 |---|---|
 | `field init` | Elegir idioma/runtime y crear un workspace sin sobrescribir archivos |
+| `field upgrade RUTA` | Renovar los archivos del engine; nunca tocar los registros del engagement |
 | `field status RUTA` | Mostrar el estado durable de la sesión |
 | `field doctor RUTA` | Revisar manifiesto, entrada seleccionada y archivos administrados |
 | `field resume RUTA` | Leer contexto, decisiones, evidencia y último handoff sin cambiar el estado |
