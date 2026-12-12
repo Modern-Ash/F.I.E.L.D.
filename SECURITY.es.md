@@ -4,7 +4,7 @@
 
 ## Informar una vulnerabilidad
 
-**Contacto para reportes: Unresolved (sin definir).** El proyecto todavía no designó un contacto privado de seguridad. Hasta que lo haga, avisá por mensaje privado al mantenedor que te dio acceso al repositorio.
+Escribí a **[faguero@gmail.com](mailto:faguero@gmail.com)** con “F.I.E.L.D. security” en el asunto.
 
 No pongas los detalles en un issue ni en un pull request: los puede leer cualquiera con acceso al repositorio. No envíes credenciales ni datos reales de clientes.
 

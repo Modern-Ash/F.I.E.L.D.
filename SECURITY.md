@@ -4,7 +4,7 @@
 
 ## Report a vulnerability
 
-**Reporting contact: Unresolved.** The project has not named a private security contact yet. Until it does, tell the maintainer who gave you access to the repository, in a private message.
+Write to **[faguero@gmail.com](mailto:faguero@gmail.com)** with “F.I.E.L.D. security” in the subject.
 
 Do not put the details in an issue or a pull request: everyone with access to the repository can read them. Do not send credentials or real customer data.
 
