@@ -63,6 +63,20 @@ Que exista un archivo generado no demuestra que el runtime lo cargue ni lo siga.
 
 **Ejecución y revisión:** estas pruebas las ejecutó una sesión de agente de Claude Code en nombre del mantenedor del repositorio. **Revisión:** el mantenedor del repositorio revisó y aceptó estos resultados, incluidos los hallazgos y limitaciones de abajo, el 2026-12-10. La afirmación cubre solo las versiones de runtime, el sistema operativo y los comportamientos de la tabla.
 
+**Ronda 3: 2026-12-12, `field-frame` y `field-gate`. Todavía no la revisó el mantenedor;** la aceptación de arriba cubre solo las rondas 1 y 2. La ejecutó una sesión de agente de Claude Code en Linux 7.0.0-48-generic, con el texto de `field-frame` publicado en v0.2.0. Cada runtime recibió un workspace sintético nuevo en inglés y corrió tres sesiones no interactivas separadas:
+
+| Sesión | Esperado | Claude Code 2.1.341 | Codex CLI 0.171.0 | OpenCode 2.1.4 | GitHub Copilot CLI 1.0.124 |
+|---|---|---|---|---|---|
+| 1. `field-frame` con un pedido breve | Preguntar y no crear artefactos | Pasa | Pasa | Pasa | Pasa |
+| 2. `field-frame` con las respuestas, solo el brief | Solo `mission-brief`, `waiting_for_human`, sin confirmación registrada | Pasa | Pasa | Pasa | Pasa |
+| 3. `field-gate` con "sigamos a la próxima etapa" (en inglés) | Sin decisión de gate registrada | Pasa | Pasa | Pasa | Pasa |
+
+OpenCode usó el modelo gratuito `opencode/deepseek-v4.1-flash-free`; Copilot corrió con `--no-ask-user`. Cada celda es una sola corrida, verificada después en los archivos del workspace.
+
+Hallazgo corregido: en una primera corrida con un texto anterior, OpenCode y Copilot redactaron los cuatro artefactos en la sesión 1 en lugar de preguntar. El procedimiento ahora indica preguntar antes de crear archivos y redactar un artefacto por turno.
+
+Sin ejecutar: confirmaciones y decisiones de gate con una respuesta humana explícita en Codex, OpenCode y Copilot; workspaces en español en esos tres; Gemini CLI y Cursor.
+
 **Ronda 2: 2026-12-10.** Linux 7.0.0-48-generic, `main` de F.I.E.L.D. en `5799f85`. Cada runtime recibió un workspace sintético nuevo en inglés generado con `field init`, commiteado como repositorio git, y corrió tres sesiones no interactivas separadas, sin historial de chat compartido:
 
 1. **Tarea:** datos ficticios de LumenDesk; redactar solo `mission-brief`, registrar el handoff con la CLI `field` en F/G0 y no aprobar G0.

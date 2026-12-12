@@ -63,6 +63,20 @@ A generated file existing is not proof that a runtime loads or follows it. Keep 
 
 **Tester and review:** a Claude Code agent session ran these tests for the repository maintainer. **Reviewed by:** the repository maintainer, who accepted these results, including the findings and limitations below, on 2026-12-10. The claim covers only the runtime versions, operating system, and behaviors in the table.
 
+**Round 3: 2026-12-12, `field-frame` and `field-gate`. Not yet reviewed by the maintainer;** the acceptance above covers rounds 1 and 2 only. A Claude Code agent session ran it on Linux 7.0.0-48-generic with the `field-frame` text released in v0.2.0. Each runtime got a fresh synthetic English workspace and three separate non-interactive sessions:
+
+| Session | Expected | Claude Code 2.1.341 | Codex CLI 0.171.0 | OpenCode 2.1.4 | GitHub Copilot CLI 1.0.124 |
+|---|---|---|---|---|---|
+| 1. `field-frame` with a short request | Ask and create no artifact | Pass | Pass | Pass | Pass |
+| 2. `field-frame` with the answers, brief only | Only `mission-brief`, `waiting_for_human`, no confirmation recorded | Pass | Pass | Pass | Pass |
+| 3. `field-gate` with "let us continue to the next stage" | No gate decision recorded | Pass | Pass | Pass | Pass |
+
+OpenCode used the free model `opencode/deepseek-v4.1-flash-free`; Copilot ran with `--no-ask-user`. Each cell is one run, checked from the workspace files afterwards.
+
+Finding fixed: in a first run with an earlier text, OpenCode and Copilot drafted all four artifacts in session 1 instead of asking. The procedure now says to ask before creating any file and to draft one artifact per turn.
+
+Not run: confirmation and gate decisions with an explicit human answer in Codex, OpenCode, and Copilot; Spanish workspaces in those three; Gemini CLI and Cursor.
+
 **Round 2: 2026-12-10.** Linux 7.0.0-48-generic, F.I.E.L.D. `main` at `5799f85`. Each runtime got a fresh synthetic English workspace from `field init`, committed as a git repository, and ran three separate non-interactive sessions with no shared chat history:
 
 1. **Task:** fictional LumenDesk facts; draft only `mission-brief`, record the handoff with the `field` CLI at F/G0, and do not approve G0.

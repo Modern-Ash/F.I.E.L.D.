@@ -8,7 +8,7 @@
 F.I.E.L.D. se instala como un producto de línea de comandos, separado del workspace que inicializa. La instalación recomendada usa [uv](https://docs.astral.sh/uv/) para crear un entorno aislado:
 
 ```sh
-uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git"
+uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git@v0.2.0"
 field --help
 ```
 
@@ -60,16 +60,16 @@ El registro [agents.json](../../starter/agents.json) documenta la entrada y el m
 
 `Documentada` significa que las rutas generadas siguen la documentación oficial vigente del proveedor; no es un resultado de prueba manual ni una certificación de compatibilidad. Cada skill usa los campos `name` y `description` en el frontmatter. El 2026-12-10 se leyeron las páginas de creación de skills de Copilot y Gemini CLI: ambas usan `name` y `description`, y Copilot exige un `name` en minúsculas con guiones. Gemini CLI documenta subagentes de proyecto en `.gemini/agents/*.md` con `name` y `description` obligatorios, por eso su agente evaluador define `name: field-evaluator`. El sitio de Gemini CLI indica que Antigravity CLI reemplazó a Gemini CLI el 2026-06-18; Antigravity CLI no es un runtime registrado. El agente evaluador se genera solo donde el runtime documenta agentes personalizados a nivel de proyecto.
 
-Los runtimes con skills nativas también reciben `field-frame` y `field-gate` junto a la skill `field`. Cada una solo apunta a su procedimiento en `.field/commands/`, que existe en todos los workspaces, así que Cursor y el fallback genérico llegan a él mediante el coordinador. Estas dos skills están en desarrollo para v0.2.0 y **no están cubiertas** por las pruebas registradas.
+Los runtimes con skills nativas también reciben `field-frame` y `field-gate` junto a la skill `field`. Cada una solo apunta a su procedimiento en `.field/commands/`, que existe en todos los workspaces, así que Cursor y el fallback genérico llegan a él mediante el coordinador. La ronda 3 del [registro de prueba](runtime-smoke-record.md) cubre estas dos skills y está **pendiente de revisión del mantenedor**.
 
 Claude Code, Codex, OpenCode y GitHub Copilot están marcados `smoke_reviewed`: el mantenedor revisó los resultados de prueba registrados para las versiones específicas del [registro de prueba](runtime-smoke-record.md). No es una certificación general de compatibilidad. Gemini CLI, Cursor (fuera del alcance del issue #11) y el fallback genérico siguen como `manual_smoke_required`. Sigue el procedimiento manual de la [guía del starter](../../starter/README.es.md) y completa el [registro de prueba](runtime-smoke-record.md) antes de afirmar compatibilidad. `field init` instala archivos nativos solo para el runtime elegido; `field doctor` los lista, y quitar los archivos nativos de un workspace es decisión del responsable del proyecto.
 
 ## Actualizar y desinstalar
 
-Actualizá la CLI instalada con:
+Actualizá la CLI instalándola desde el tag de la release nueva. `uv tool upgrade` no cambia de versión, porque la instalación queda fija en un tag:
 
 ```sh
-uv tool upgrade field-engagement-cli
+uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git@v0.2.0"
 ```
 
 Desinstalala con:
@@ -78,9 +78,9 @@ Desinstalala con:
 uv tool uninstall field-engagement-cli
 ```
 
-Estas operaciones afectan la instalación de la CLI en tu computadora. No eliminan los workspaces generados. Cada workspace registra en `.field/manifest.json` la versión de F.I.E.L.D. que lo creó; revisá y actualizá sus archivos de forma deliberada al adoptar una versión más nueva.
+Estas operaciones afectan la instalación de la CLI en tu computadora. No eliminan los workspaces generados. Cada workspace registra en `.field/manifest.json` la versión de F.I.E.L.D. que lo creó; usá `field upgrade` para renovar sus archivos del engine.
 
-### Desplegar en un proyecto existente (v0.2.0, sin publicar)
+### Desplegar en un proyecto existente
 
 `field init` puede ejecutarse sin preguntas, por ejemplo en un script:
 
@@ -90,7 +90,7 @@ field init . --runtime claude-code --lang es --name "Mi engagement"
 
 Si el proyecto ya tiene el archivo de instrucciones compartido del runtime (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md` o `.github/copilot-instructions.md`), F.I.E.L.D. agrega un bloque entre `<!-- FIELD:START -->` y `<!-- FIELD:END -->` y deja el resto sin cambios. Cualquier otro archivo destino existente sigue siendo un conflicto y no se escribe nada.
 
-### Actualizar un workspace (v0.2.0, sin publicar)
+### Actualizar un workspace
 
 Actualizar la CLI no cambia los workspaces. Dentro de cada uno, ejecutá:
 
@@ -116,8 +116,8 @@ Cada pull request y cada push a `main` ejecuta [`validate.yml`](../../.github/wo
 Para publicar una release, fijá la versión en `starter/version.json`, mergeala a `main` y después empujá la etiqueta correspondiente:
 
 ```sh
-git tag v0.1.0
-git push origin v0.1.0
+git tag v0.2.0
+git push origin v0.2.0
 ```
 
 [`release.yml`](../../.github/workflows/release.yml) vuelve a ejecutar los checks, rechaza una etiqueta que no coincida con `starter/version.json`, construye y prueba las distribuciones, y crea una release de GitHub con el sdist, el wheel, un archivo `SHA256SUMS` y notas generadas. No necesita secretos ni aprobación manual: solo el job de release recibe `contents: write`, mediante el `GITHUB_TOKEN` incorporado. El paquete no se publica en PyPI.

@@ -63,6 +63,7 @@ Cuando el comando `field` esté disponible, ejecútalo desde la raíz del worksp
 - `field check . [--stage F|I|E|L|D]` — lista artefactos de etapa faltantes o sin completar; el código de salida 1 indica faltantes, no un error. Solo revisa la estructura.
 - `field confirm ID . --by "NOMBRE" --note "ROL O FUENTE"` — registra que una persona confirmó el contenido actual de un artefacto; usa `handoff` como ID cuando quien toma el trabajo confirma que recibió el último handoff. Ejecútalo solo después de que esa persona lo exprese de forma explícita, nunca por ti mismo. No edites un artefacto ya confirmado salvo que el trabajo lo requiera; si lo haces, avísale al usuario que necesita una nueva confirmación.
 - `field gate G0|G1|G2|G3|G4 . --decision go|revise|stop --owner "NOMBRE" --rationale "TEXTO" --evidence "REF"` — registra una decisión que la persona indicada ya expresó de forma explícita. Nunca lo ejecutes por criterio propio.
+- No edites a mano `.field/session.json` ni el texto registrado de `.field/session-handoff.md`; para corregir un handoff, registra otro.
 - `field evaluate PAQUETE.json --workspace .` — registra una evaluación vinculada a evidencia (ver .field/evaluator.md); nunca aprueba trabajo.
 - `field doctor .` — revisa manifiesto, entrada del runtime y archivos gestionados.
 

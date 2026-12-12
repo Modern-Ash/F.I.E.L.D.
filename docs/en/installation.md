@@ -8,7 +8,7 @@
 F.I.E.L.D. is installed as a command-line product, separately from the workspace it initializes. The supported installation uses [uv](https://docs.astral.sh/uv/) to create an isolated tool environment:
 
 ```sh
-uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git"
+uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git@v0.2.0"
 field --help
 ```
 
@@ -60,16 +60,16 @@ The registry in [agents.json](../../starter/agents.json) records the entrypoint 
 
 `Documented` means the generated paths follow the vendor's current official documentation; it is not a smoke result or a compatibility certification. Every skill uses the `name` and `description` frontmatter fields. On 2026-12-10 the Copilot and Gemini CLI skill-creation pages were read: both use `name` and `description`, and Copilot requires a lowercase, hyphenated `name`. Gemini CLI documents project subagents in `.gemini/agents/*.md` with required `name` and `description`, so its evaluator agent sets `name: field-evaluator`. The Gemini CLI site states that Antigravity CLI replaced Gemini CLI on 2026-06-18; Antigravity CLI is not a registered runtime. The evaluator agent is generated only where the runtime documents project-level custom agents.
 
-Runtimes with native skills also get `field-frame` and `field-gate` next to the `field` skill. Each one only points to its procedure in `.field/commands/`, which every workspace has, so Cursor and the generic fallback reach it through the coordinator. These two skills are in development for v0.2.0 and are **not covered** by the recorded smoke runs.
+Runtimes with native skills also get `field-frame` and `field-gate` next to the `field` skill. Each one only points to its procedure in `.field/commands/`, which every workspace has, so Cursor and the generic fallback reach it through the coordinator. Round 3 of the [smoke-test record](runtime-smoke-record.md) covers these two skills and is **pending maintainer review**.
 
 Claude Code, Codex, OpenCode, and GitHub Copilot are marked `smoke_reviewed`: the maintainer reviewed the recorded smoke results for the specific versions listed in the [smoke-test record](runtime-smoke-record.md). That is not a general compatibility certification. Gemini CLI, Cursor (out of scope for issue #11), and the generic fallback remain `manual_smoke_required`. Use the manual procedure in the [starter guide](../../starter/README.md) and complete the [smoke-test record](runtime-smoke-record.md) before making a compatibility claim. `field init` installs native files only for the selected runtime; `field doctor` lists them, and removing a workspace's native files is the project owner's decision.
 
 ## Update and uninstall
 
-Upgrade the installed CLI with:
+Update the CLI by installing from the tag of the new release. `uv tool upgrade` does not move to a new version, because the install is pinned to a tag:
 
 ```sh
-uv tool upgrade field-engagement-cli
+uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git@v0.2.0"
 ```
 
 Remove it with:
@@ -78,9 +78,9 @@ Remove it with:
 uv tool uninstall field-engagement-cli
 ```
 
-Both operations affect the computer-level CLI installation. They do not remove generated workspaces. Each workspace records its generating F.I.E.L.D. version in `.field/manifest.json`; review and regenerate or update workspace files deliberately when adopting a newer release.
+Both operations affect the computer-level CLI installation. They do not remove generated workspaces. Each workspace records its generating F.I.E.L.D. version in `.field/manifest.json`; use `field upgrade` to renew its engine files.
 
-### Deploy into an existing project (v0.2.0, unreleased)
+### Deploy into an existing project
 
 `field init` can run without questions, for example in a script:
 
@@ -90,7 +90,7 @@ field init . --runtime claude-code --lang en --name "My engagement"
 
 If the project already has the runtime's shared instruction file (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, or `.github/copilot-instructions.md`), F.I.E.L.D. appends a block between `<!-- FIELD:START -->` and `<!-- FIELD:END -->` and leaves the rest unchanged. Any other existing target file is still a conflict, and nothing is written.
 
-### Upgrade a workspace (v0.2.0, unreleased)
+### Upgrade a workspace
 
 Upgrading the CLI does not change workspaces. Inside each one, run:
 
@@ -116,8 +116,8 @@ Every pull request and every push to `main` runs [`validate.yml`](../../.github/
 To release, set the version in `starter/version.json`, merge it to `main`, then push a matching tag:
 
 ```sh
-git tag v0.1.0
-git push origin v0.1.0
+git tag v0.2.0
+git push origin v0.2.0
 ```
 
 [`release.yml`](../../.github/workflows/release.yml) reruns the checks, rejects a tag that does not match `starter/version.json`, builds and smoke-tests the distributions, and creates a GitHub release with the sdist, the wheel, a `SHA256SUMS` file, and generated release notes. It needs no secrets or manual approval: only the release job gets `contents: write`, through the built-in `GITHUB_TOKEN`. The package is not published to PyPI.

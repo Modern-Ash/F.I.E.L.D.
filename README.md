@@ -32,17 +32,17 @@ This is the default route, not a mandatory waterfall. The work can loop back whe
 
 ## Quickstart
 
-You need [uv](https://docs.astral.sh/uv/), Git, and Python 3.10 or newer. Install the v0.1.0 CLI once, then create a workspace:
+You need [uv](https://docs.astral.sh/uv/), Git, and Python 3.10 or newer. Install the v0.2.0 CLI once, then create a workspace:
 
 ```sh
-uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git@v0.1.0"
+uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git@v0.2.0"
 field --version
 field init my-engagement
 cd my-engagement
 field doctor
 ```
 
-`field init` asks three questions: documentation language, agent runtime, and engagement name. To use the current directory, run `field init .`. For unreleased changes from `main`, install without `@v0.1.0`. The [releases page](https://github.com/Modern-Ash/F.I.E.L.D./releases) also has the wheel and source distribution for each version.
+`field init` asks three questions: documentation language, agent runtime, and engagement name. To use the current directory, run `field init .`. For unreleased changes from `main`, install without `@v0.2.0`. The [releases page](https://github.com/Modern-Ash/F.I.E.L.D./releases) also has the wheel and source distribution for each version.
 
 Then open your selected agent in the workspace and give it one bounded task, for example: "Start the F stage: draft the mission brief from these notes." Its F.I.E.L.D. skill or instruction file points it to `.field/coordinator.md`. The agent asks about essential gaps, drafts the artifact, and records a handoff for your review.
 
@@ -59,7 +59,7 @@ Then open your selected agent in the workspace and give it one bounded task, for
 | `.field/contracts/`, `.field/manifest.json` | Stage, artifact, and criteria contracts; language, runtime, version, and managed files |
 | Runtime files, such as `CLAUDE.md` and `.claude/skills/field/SKILL.md` | Only the entrypoint and native skill/agent files for the runtime you chose |
 
-Everything is a local file in the workspace; commit it to your own repository if you want history. `field init` never overwrites: if any target file exists it lists the conflicts and writes nothing. From v0.2.0 (unreleased), an existing `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, or `.github/copilot-instructions.md` is not a conflict: your content stays and F.I.E.L.D. adds its own marked block. See the [artifact flow](docs/en/artifact-flow.md) for how artifacts connect.
+Everything is a local file in the workspace; commit it to your own repository if you want history. `field init` never overwrites: if any target file exists it lists the conflicts and writes nothing. From v0.2.0, an existing `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, or `.github/copilot-instructions.md` is not a conflict: your content stays and F.I.E.L.D. adds its own marked block. See the [artifact flow](docs/en/artifact-flow.md) for how artifacts connect.
 
 ## Work through an engagement
 
@@ -68,19 +68,19 @@ Each session follows the same loop: the agent reads the coordinator and `.field/
 | Command | Use it to |
 |---|---|
 | `field init [path]` | Create a workspace |
-| `field upgrade [path]` | Bring new skills, procedures, and templates to an existing workspace (v0.2.0, unreleased) |
+| `field upgrade [path]` | Bring new skills, procedures, and templates to an existing workspace |
 | `field status [path]` | Show stage, gate, status, owners, and next action |
 | `field resume [path]` | Start a new session: status, engagement context, and latest handoff |
 | `field handoff [path] --next-action "..."` | Record what was done and what comes next (`--task`, `--stage`, `--status`, `--artifact`, `--evidence`, `--decision`, `--blocker`, and more; see `field handoff --help`) |
-| `field artifact ID [path]` | Create one artifact from its template, such as `mission-brief` (v0.2.0, unreleased) |
-| `field check [path]` | List missing or unfilled artifacts for the active stage (v0.2.0, unreleased) |
-| `field confirm ID [path] --by "..."` | Record that a named person confirmed an artifact, or received the latest `handoff` (v0.2.0, unreleased) |
-| `field gate G0 [path] --decision go --owner "..." --rationale "..."` | Record the decision a named person made: `go`, `revise`, or `stop` (v0.2.0, unreleased) |
+| `field artifact ID [path]` | Create one artifact from its template, such as `mission-brief` |
+| `field check [path]` | List missing or unfilled artifacts for the active stage |
+| `field confirm ID [path] --by "..."` | Record that a named person confirmed an artifact, or received the latest `handoff` |
+| `field gate G0 [path] --decision go --owner "..." --rationale "..."` | Record the decision a named person made: `go`, `revise`, or `stop` |
 | `field evaluate packet.json` | Record an independent evaluation of an evidence packet; it never approves |
 | `field doctor [path]` | Check version, runtime, and that managed files are present |
 | `field validate` | Check this repository's contracts, docs, and metadata (contributors) |
 
-In `main`, stage F is also available as a guided step: ask your agent for `field-frame` to frame the mission and `field-gate` to review G0 with its owner (in Claude Code, `/field-frame` and `/field-gate`). The other stages use the general `field` skill for now; see [issue #43](https://github.com/Modern-Ash/F.I.E.L.D./issues/43).
+Stage F is available as a guided step: ask your agent for `field-frame` to frame the mission and `field-gate` to review G0 with its owner (in Claude Code, `/field-frame` and `/field-gate`). The other stages use the general `field` skill for now; see [issue #43](https://github.com/Modern-Ash/F.I.E.L.D./issues/43).
 
 To resume later, in a new agent session or with a different person, run `field resume` and continue from the recorded next action. See the [stage-by-stage method](docs/en/method.md), the [governance and handoffs guide](docs/en/guides/governance.md), and the [evaluation guide](docs/en/evaluation.md).
 
@@ -98,11 +98,11 @@ To resume later, in a new agent session or with a different person, run `field r
 ## Update and uninstall
 
 ```sh
-uv tool upgrade field-engagement-cli
+uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git@v0.2.0"  # update: use the tag of the new release
 uv tool uninstall field-engagement-cli
 ```
 
-Neither touches existing workspaces. After upgrading to v0.2.0 (unreleased), run `field upgrade --dry-run` and then `field upgrade` inside a workspace to renew its engine files; artifacts, decisions, evidence, and session state are not touched. Each workspace records the version that created it in `.field/manifest.json`. See [versions, CI, and releases](docs/en/installation.md#versions).
+`uv tool upgrade` does not move to a new version, because the install is pinned to a tag. Neither command touches existing workspaces. After updating the CLI, run `field upgrade --dry-run` and then `field upgrade` inside a workspace to renew its engine files; artifacts, decisions, evidence, and session state are not touched. Each workspace records the version that created it in `.field/manifest.json`. See [versions, CI, and releases](docs/en/installation.md#versions).
 
 ## Troubleshooting
 
@@ -143,7 +143,7 @@ Neither touches existing workspaces. After upgrading to v0.2.0 (unreleased), run
 
 ## Current status
 
-Version 0.1.0. The CLI and workspace scaffold are implemented and tested in CI. Stage and artifact contracts remain proposed. Runtime status is listed under [Runtime support](#runtime-support).
+Version 0.2.0. The CLI and workspace scaffold are implemented and tested in CI. Stage and artifact contracts remain proposed. Runtime status is listed under [Runtime support](#runtime-support).
 
 F.I.E.L.D. is independent and is not affiliated with or endorsed by its design references.
 

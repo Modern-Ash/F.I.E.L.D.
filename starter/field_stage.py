@@ -88,6 +88,7 @@ def changed_artifacts(root, recorded):
     return sorted(key for key, value in recorded.items() if current.get(key) != value)
 
 def seal(text):
+    text = text.rstrip()  # editors and agents trim the final blank lines
     return {"length": len(text), "sha256": fingerprint(text)}
 
 def handoff_warnings(root, data):
