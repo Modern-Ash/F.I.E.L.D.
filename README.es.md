@@ -42,7 +42,7 @@ cd mi-engagement
 field doctor
 ```
 
-`field init` hace tres preguntas: idioma de la documentación, runtime del agente y nombre del engagement. Para usar el directorio actual, ejecutá `field init .`. Para cambios todavía no publicados de `main`, instalá sin `@v0.2.0`. La [página de releases](https://github.com/Modern-Ash/F.I.E.L.D./releases) también tiene el wheel y la distribución fuente de cada versión.
+`field init` hace tres preguntas: idioma de la documentación, runtime del agente y nombre del engagement. Para usar el directorio actual, ejecutá `field init .`. Para cambios todavía no publicados de `main`, instalá sin `@v0.2.0`. La [página de releases](https://github.com/Modern-Ash/F.I.E.L.D./releases) también tiene el wheel y la distribución fuente de cada versión. La publicación en PyPI está en preparación y será optativa; hasta la primera release en PyPI, usa el comando de instalación desde el tag de GitHub. Cuando se publique, instalá con `uv tool install field-engagement-cli`.
 
 Después abrí el agente elegido en el workspace y pedile `field-frame` con lo que sabés del problema (en Claude Code, `/field-frame`). El agente pregunta por las brechas esenciales, redacta el mission brief y registra un handoff para tu revisión. **Siguiente paso: [tu primer engagement, paso a paso](docs/es/guides/primer-engagement.md).**
 

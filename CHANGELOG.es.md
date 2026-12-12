@@ -6,7 +6,8 @@ Cambios que van a notar quienes usan F.I.E.L.D. Para actualizar, ver la [guía d
 
 ## Sin publicar
 
-- Documentación: un primer engagement paso a paso, una referencia de la CLI, una guía para contribuir, una política de seguridad y este registro de cambios.
+- Distribución: agregar verificación optativa en TestPyPI y publicación en PyPI mediante GitHub Trusted Publishing.
+- Documentación: explicar la configuración e instalación desde PyPI en inglés y español.
 
 ## 0.2.0 — 2026-12-12
 
