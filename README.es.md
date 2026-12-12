@@ -32,17 +32,17 @@ Este es el recorrido predeterminado, no una cascada obligatoria. Se puede volver
 
 ## Inicio rápido
 
-Necesitás [uv](https://docs.astral.sh/uv/), Git y Python 3.10 o superior. Instalá la CLI v0.1.0 una vez y después creá un workspace:
+Necesitás [uv](https://docs.astral.sh/uv/), Git y Python 3.10 o superior. Instalá la CLI v0.2.0 una vez y después creá un workspace:
 
 ```sh
-uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git@v0.1.0"
+uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git@v0.2.0"
 field --version
 field init mi-engagement
 cd mi-engagement
 field doctor
 ```
 
-`field init` hace tres preguntas: idioma de la documentación, runtime del agente y nombre del engagement. Para usar el directorio actual, ejecutá `field init .`. Para cambios todavía no publicados de `main`, instalá sin `@v0.1.0`. La [página de releases](https://github.com/Modern-Ash/F.I.E.L.D./releases) también tiene el wheel y la distribución fuente de cada versión.
+`field init` hace tres preguntas: idioma de la documentación, runtime del agente y nombre del engagement. Para usar el directorio actual, ejecutá `field init .`. Para cambios todavía no publicados de `main`, instalá sin `@v0.2.0`. La [página de releases](https://github.com/Modern-Ash/F.I.E.L.D./releases) también tiene el wheel y la distribución fuente de cada versión.
 
 Después abrí el agente elegido en el workspace y dale una tarea acotada, por ejemplo: "Empezá la etapa F: redactá el mission brief a partir de estas notas." Su skill o archivo de instrucciones de F.I.E.L.D. lo dirige a `.field/coordinator.md`. El agente pregunta por las brechas esenciales, redacta el artefacto y registra un handoff para tu revisión.
 
@@ -59,7 +59,7 @@ Después abrí el agente elegido en el workspace y dale una tarea acotada, por e
 | `.field/contracts/`, `.field/manifest.json` | Contratos de etapas, artefactos y criterios; idioma, runtime, versión y archivos gestionados |
 | Archivos del runtime, como `CLAUDE.md` y `.claude/skills/field/SKILL.md` | Solo la entrada y los archivos nativos de skill/agente del runtime elegido |
 
-Todo son archivos locales del workspace; versionalos en tu propio repositorio si querés historial. `field init` nunca sobrescribe: si algún archivo destino existe, lista los conflictos y no escribe nada. Desde v0.2.0 (sin publicar), un `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` o `.github/copilot-instructions.md` existente no es un conflicto: tu contenido queda igual y F.I.E.L.D. agrega su propio bloque marcado. Consultá el [flujo de artefactos](docs/es/flujo-artefactos.md) para ver cómo se conectan.
+Todo son archivos locales del workspace; versionalos en tu propio repositorio si querés historial. `field init` nunca sobrescribe: si algún archivo destino existe, lista los conflictos y no escribe nada. Desde v0.2.0, un `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` o `.github/copilot-instructions.md` existente no es un conflicto: tu contenido queda igual y F.I.E.L.D. agrega su propio bloque marcado. Consultá el [flujo de artefactos](docs/es/flujo-artefactos.md) para ver cómo se conectan.
 
 ## Trabajar un engagement
 
@@ -68,19 +68,19 @@ Cada sesión sigue el mismo ciclo: el agente lee el coordinador y los registros 
 | Comando | Para qué sirve |
 |---|---|
 | `field init [ruta]` | Crear un workspace |
-| `field upgrade [ruta]` | Llevar skills, procedimientos y plantillas nuevas a un workspace existente (v0.2.0, sin publicar) |
+| `field upgrade [ruta]` | Llevar skills, procedimientos y plantillas nuevas a un workspace existente |
 | `field status [ruta]` | Ver etapa, gate, estado, responsables y próxima acción |
 | `field resume [ruta]` | Empezar una sesión nueva: estado, contexto del engagement y último handoff |
 | `field handoff [ruta] --next-action "..."` | Registrar lo hecho y lo que sigue (`--task`, `--stage`, `--status`, `--artifact`, `--evidence`, `--decision`, `--blocker` y más; ver `field handoff --help`) |
-| `field artifact ID [ruta]` | Crear un artefacto desde su plantilla, por ejemplo `mission-brief` (v0.2.0, sin publicar) |
-| `field check [ruta]` | Listar artefactos faltantes o sin completar de la etapa activa (v0.2.0, sin publicar) |
-| `field confirm ID [ruta] --by "..."` | Registrar que una persona confirmó un artefacto o recibió el último `handoff` (v0.2.0, sin publicar) |
-| `field gate G0 [ruta] --decision go --owner "..." --rationale "..."` | Registrar la decisión de una persona identificada: `go`, `revise` o `stop` (v0.2.0, sin publicar) |
+| `field artifact ID [ruta]` | Crear un artefacto desde su plantilla, por ejemplo `mission-brief` |
+| `field check [ruta]` | Listar artefactos faltantes o sin completar de la etapa activa |
+| `field confirm ID [ruta] --by "..."` | Registrar que una persona confirmó un artefacto o recibió el último `handoff` |
+| `field gate G0 [ruta] --decision go --owner "..." --rationale "..."` | Registrar la decisión de una persona identificada: `go`, `revise` o `stop` |
 | `field evaluate paquete.json` | Registrar una evaluación independiente de un paquete de evidencia; nunca aprueba |
 | `field doctor [ruta]` | Revisar versión, runtime y que los archivos gestionados existan |
 | `field validate` | Validar contratos, documentación y metadatos de este repositorio (colaboradores) |
 
-En `main`, la etapa F también está disponible como paso guiado: pedile a tu agente `field-frame` para enmarcar la misión y `field-gate` para revisar G0 con su responsable (en Claude Code, `/field-frame` y `/field-gate`). Por ahora las demás etapas usan la skill general `field`; ver el [issue #43](https://github.com/Modern-Ash/F.I.E.L.D./issues/43).
+La etapa F está disponible como paso guiado: pedile a tu agente `field-frame` para enmarcar la misión y `field-gate` para revisar G0 con su responsable (en Claude Code, `/field-frame` y `/field-gate`). Por ahora las demás etapas usan la skill general `field`; ver el [issue #43](https://github.com/Modern-Ash/F.I.E.L.D./issues/43).
 
 Para retomar más tarde, en una sesión nueva del agente o con otra persona, ejecutá `field resume` y seguí desde la próxima acción registrada. Consultá el [método por etapas](docs/es/method.md), la [guía de gobernanza y handoffs](docs/es/guides/gobernanza.md) y la [guía de evaluación](docs/es/evaluacion.md).
 
@@ -98,11 +98,11 @@ Para retomar más tarde, en una sesión nueva del agente o con otra persona, eje
 ## Actualizar y desinstalar
 
 ```sh
-uv tool upgrade field-engagement-cli
+uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git@v0.2.0"  # actualizar: usá el tag de la release nueva
 uv tool uninstall field-engagement-cli
 ```
 
-Ninguno modifica los workspaces existentes. Después de actualizar a v0.2.0 (sin publicar), ejecutá `field upgrade --dry-run` y luego `field upgrade` dentro de un workspace para renovar sus archivos del engine; no se tocan artefactos, decisiones, evidencia ni estado de sesión. Cada workspace registra en `.field/manifest.json` la versión que lo creó. Consultá [versiones, CI y releases](docs/es/instalacion.md#versiones).
+`uv tool upgrade` no cambia de versión, porque la instalación queda fija en un tag. Ninguno de estos comandos modifica los workspaces existentes. Después de actualizar la CLI, ejecutá `field upgrade --dry-run` y luego `field upgrade` dentro de un workspace para renovar sus archivos del engine; no se tocan artefactos, decisiones, evidencia ni estado de sesión. Cada workspace registra en `.field/manifest.json` la versión que lo creó. Consultá [versiones, CI y releases](docs/es/instalacion.md#versiones).
 
 ## Solución de problemas
 
@@ -143,7 +143,7 @@ Ninguno modifica los workspaces existentes. Después de actualizar a v0.2.0 (sin
 
 ## Estado actual
 
-Versión 0.1.0. La CLI y la generación del workspace están implementadas y se prueban en CI. Los contratos de etapas y artefactos siguen propuestos. El estado de cada runtime figura en [Runtimes soportados](#runtimes-soportados).
+Versión 0.2.0. La CLI y la generación del workspace están implementadas y se prueban en CI. Los contratos de etapas y artefactos siguen propuestos. El estado de cada runtime figura en [Runtimes soportados](#runtimes-soportados).
 
 F.I.E.L.D. es independiente y no está afiliado ni cuenta con el respaldo de sus referencias de diseño.
 

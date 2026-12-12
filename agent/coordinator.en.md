@@ -63,6 +63,7 @@ When the `field` command is available, run it from the workspace root:
 - `field check . [--stage F|I|E|L|D]` — list missing or unfilled stage artifacts; exit code 1 means gaps, not an error. Structure only.
 - `field confirm ID . --by "NAME" --note "ROLE OR SOURCE"` — record that a named person confirmed the current content of an artifact; use `handoff` as the ID when the person taking over confirms they received the latest handoff. Run it only after that person says so explicitly, never for yourself. Do not edit an artifact after it is confirmed unless the work requires it; if you do, tell the user it needs a new confirmation.
 - `field gate G0|G1|G2|G3|G4 . --decision go|revise|stop --owner "NAME" --rationale "TEXT" --evidence "REF"` — record a decision that the named person has explicitly made. Never run it on your own judgment.
+- Do not edit `.field/session.json` or the recorded text of `.field/session-handoff.md` by hand; record a new handoff to correct one.
 - `field evaluate PACKET.json --workspace .` — record an evidence-linked evaluation (see .field/evaluator.md); it never approves work.
 - `field doctor .` — check the manifest, runtime entrypoint, and managed files.
 

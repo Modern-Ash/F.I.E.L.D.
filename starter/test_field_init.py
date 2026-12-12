@@ -299,6 +299,8 @@ class WorkspaceGenerationTest(unittest.TestCase):
             # A new handoff needs its own receipt.
             handoff()
             log = target / ".field/session-handoff.md"
+            log.write_text(log.read_text(encoding="utf-8").rstrip() + "\n", encoding="utf-8")
+            self.assertNotIn("was edited", run("resume", str(target)).stdout)
             log.write_text(log.read_text(encoding="utf-8") + "Manual note\n", encoding="utf-8")
             clean = run("resume", str(target)).stdout
             self.assertNotIn("was edited", clean)
