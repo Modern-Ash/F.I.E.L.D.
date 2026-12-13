@@ -84,7 +84,7 @@ The main commands are below; the [CLI reference](docs/en/cli-reference.md) has e
 | `field doctor [path]` | Check version, runtime, and that managed files are present |
 | `field validate` | Check this repository's contracts, docs, and metadata (contributors) |
 
-Each stage has a guided procedure: ask your agent for `field-frame`, `field-investigate`, `field-engineer`, `field-launch`, or `field-deliver`, and for `field-gate` to review a gate with its owner (in Claude Code, `/field-frame` and so on). `field-frame` and `field-gate` were smoke-tested in v0.2.0, before their latest changes; the other four have not been tested with a runtime yet. For small, low-risk work by one person, ask for the light route: one artifact per stage.
+Each stage has a guided procedure: ask your agent for `field-frame`, `field-investigate`, `field-engineer`, `field-launch`, or `field-deliver`, and for `field-gate` to review a gate with its owner (in Claude Code, `/field-frame` and so on). They were tested with four runtimes in round 4 of the [smoke-test record](docs/en/runtime-smoke-record.md), which is pending maintainer review. For small, low-risk work by one person, ask for the light route: one artifact per stage.
 
 To resume later, in a new agent session or with a different person, run `field resume` and continue from the recorded next action. See the [stage-by-stage method](docs/en/method.md), the [governance and handoffs guide](docs/en/guides/governance.md), and the [evaluation guide](docs/en/evaluation.md).
 

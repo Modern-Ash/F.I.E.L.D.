@@ -9,7 +9,7 @@ Cambios que van a notar quienes usan F.I.E.L.D. Para actualizar, ver la [guía d
 ### Agregado
 
 - `field skip` registra que una persona acordó no escribir un artefacto. `field check` y `field gate` dejan de contarlo como faltante.
-- Procedimientos guiados para las demás etapas: `field-investigate`, `field-engineer`, `field-launch` y `field-deliver`. Todavía no tienen prueba manual con un runtime.
+- Procedimientos guiados para las demás etapas: `field-investigate`, `field-engineer`, `field-launch` y `field-deliver`.
 - Recorrido liviano (propuesto): un artefacto por etapa para trabajos de bajo riesgo que hace y decide una sola persona.
 
 ### Cambiado

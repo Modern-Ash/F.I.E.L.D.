@@ -9,7 +9,7 @@ Changes that users of F.I.E.L.D. will notice. To update, see the [installation g
 ### Added
 
 - `field skip` records that a named person agreed not to write an artifact. `field check` and `field gate` no longer count it as missing.
-- Guided procedures for the other stages: `field-investigate`, `field-engineer`, `field-launch`, and `field-deliver`. They have not been smoke-tested with a runtime yet.
+- Guided procedures for the other stages: `field-investigate`, `field-engineer`, `field-launch`, and `field-deliver`.
 - Light route (proposed): one artifact per stage for low-risk work that one person does and decides.
 
 ### Changed
