@@ -6,7 +6,14 @@ Cambios que van a notar quienes usan F.I.E.L.D. Para actualizar, ver la [guía d
 
 ## Sin publicar
 
-- Distribución: agregar verificación optativa en TestPyPI y publicación en PyPI mediante GitHub Trusted Publishing.
+## 0.2.1 — 2026-12-13
+
+### Agregado
+
+- Distribución: sumar verificación optativa en TestPyPI y publicación en PyPI mediante GitHub Trusted Publishing.
+
+### Cambiado
+
 - Documentación: explicar la configuración e instalación desde PyPI en inglés y español.
 
 ## 0.2.0 — 2026-12-12
