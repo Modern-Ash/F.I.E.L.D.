@@ -6,6 +6,8 @@ Cambios que van a notar quienes usan F.I.E.L.D. Para actualizar, ver la [guía d
 
 ## Sin publicar
 
+## 0.3.0 — 2026-12-13
+
 ### Agregado
 
 - `field skip` registra que una persona acordó no escribir un artefacto. `field check` y `field gate` dejan de contarlo como faltante.
