@@ -6,6 +6,8 @@ Changes that users of F.I.E.L.D. will notice. To update, see the [installation g
 
 ## Unreleased
 
+## 0.3.0 — 2026-12-13
+
 ### Added
 
 - `field skip` records that a named person agreed not to write an artifact. `field check` and `field gate` no longer count it as missing.
