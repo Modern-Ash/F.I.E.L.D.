@@ -6,7 +6,14 @@ Changes that users of F.I.E.L.D. will notice. To update, see the [installation g
 
 ## Unreleased
 
+## 0.2.1 — 2026-12-13
+
+### Added
+
 - Distribution: add opt-in TestPyPI verification and PyPI publishing through GitHub Trusted Publishing.
+
+### Changed
+
 - Documentation: explain PyPI setup and installation in English and Spanish.
 
 ## 0.2.0 — 2026-12-12
