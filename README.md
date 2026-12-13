@@ -101,11 +101,11 @@ To resume later, in a new agent session or with a different person, run `field r
 ## Update and uninstall
 
 ```sh
-uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git@v0.2.0"  # update: use the tag of the new release
+uv tool upgrade field-engagement-cli
 uv tool uninstall field-engagement-cli
 ```
 
-`uv tool upgrade field-engagement-cli` installs the latest PyPI release. If you installed from a GitHub tag, install again using the new tag. Neither command touches existing workspaces. Neither command touches existing workspaces. After updating the CLI, run `field upgrade --dry-run` and then `field upgrade` inside a workspace to renew its engine files; artifacts, decisions, evidence, and session state are not touched. Each workspace records the version that created it in `.field/manifest.json`. See [versions, CI, and releases](docs/en/installation.md#versions).
+`uv tool upgrade field-engagement-cli` installs the latest PyPI release. If you installed from a GitHub tag, install again using the new tag. Neither command touches existing workspaces. After updating the CLI, run `field upgrade --dry-run` and then `field upgrade` inside a workspace to renew its engine files; artifacts, decisions, evidence, and session state are not touched. Each workspace records the version that created it in `.field/manifest.json`. See [versions, CI, and releases](docs/en/installation.md#versions).
 
 ## Troubleshooting
 
