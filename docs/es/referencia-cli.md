@@ -146,7 +146,7 @@ Lista los artefactos de una etapa, por defecto la activa, con uno de estos resul
 | `completado; confirmado por NOMBRE` | Esa persona confirmó el contenido actual |
 | `completado; modificado desde la confirmación de NOMBRE` | El contenido cambió después de la confirmación |
 
-También muestra la decisión del gate, si existe. Solo revisa la estructura, así que un artefacto completado puede estar equivocado.
+También muestra la decisión del gate, si existe. Si un artefacto cambió después de un `go`, quien decidió debe decir si la decisión sigue valiendo o si hay que repetir el gate. Solo revisa la estructura, así que un artefacto completado puede estar equivocado.
 
 ### `field confirm`
 
@@ -178,7 +178,7 @@ Registra una decisión que una persona ya tomó. `--evidence` se puede repetir.
 | `revise` | La etapa de ese gate, `in_progress` |
 | `stop` | La etapa de ese gate, `blocked` |
 
-Junto con la decisión registra los artefactos faltantes, incompletos y sin confirmar, los omitidos, y una huella de cada uno de los existentes. Los faltantes no la impiden. Después de un `go`, el responsable de decisión queda vacío hasta que se conozca el siguiente.
+Junto con la decisión registra los artefactos faltantes, incompletos y sin confirmar, los omitidos, y una huella de cada uno de los existentes. Los faltantes no la impiden. Después de un `go`, el responsable de decisión queda vacío hasta que se conozca el siguiente. Si el gate ya tenía un `go` y el trabajo avanzó, registrar `go` otra vez renueva la decisión y deja la sesión donde está.
 
 ### `field evaluate`
 

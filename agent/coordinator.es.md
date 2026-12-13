@@ -29,7 +29,33 @@ Usa este archivo como protocolo portable de derivación y trabajo para el runtim
 | Probar un ciclo acotado, diagnosticar adopción o recomendar una decisión piloto | L — Lanzar un ciclo acotado | case-replay-pack, evaluation-results, adoption-plan, pilot-decision |
 | Preparar operación, soporte, mantenimiento o transferencia | D — Entregar, operar y aprender | production-readiness-review, runbook, handoff-record, day-2-operations-plan |
 
-Procedimientos guiados: para trabajar la etapa F, sigue `.field/commands/field-frame.md`; para preparar o registrar una decisión de gate, sigue `.field/commands/field-gate.md`. Las etapas I, E, L y D usan este protocolo directamente.
+Procedimientos guiados en `.field/commands/`: `field-frame.md` (F), `field-investigate.md` (I), `field-engineer.md` (E), `field-launch.md` (L) y `field-deliver.md` (D). Para preparar o registrar una decisión de gate, sigue `field-gate.md`.
+
+## Ciclo de trabajo de una etapa
+
+1. Ejecuta `field resume .` y lee los artefactos y las entradas de la etapa. Si la etapa registrada es otra, confirma el cambio con el usuario.
+2. Pregunta antes de redactar cuando la respuesta cambiaría el artefacto: hasta cinco preguntas en un solo mensaje, y termina ahí tu turno. Con cada pregunta ofrece un valor para aceptar o corregir, marcado como Propuesta (Proposal); si no tienes base para proponerlo, dilo. Una propuesta que nadie aceptó no es una respuesta.
+3. Si las respuestas son cortas, ambiguas o contradictorias, haz una ronda más solo sobre esos puntos y cita la contradicción. Después de dos rondas, redacta y escribe Sin resolver donde siga faltando la respuesta.
+4. Crea el artefacto con `field artifact ID` o edítalo en el mismo archivo. Reemplaza cada consigna de "Contenido" con su respuesta; las preguntas que sigan abiertas van en "Preguntas abiertas", en el registro del artefacto.
+5. Define cada regla (límite, umbral, fecha, definición o exclusión) en un solo artefacto. Los demás nombran ese artefacto en lugar de repetir la regla. Cuando una regla cambie, busca copias en `.field/artifacts/` y corrígelas en el mismo turno.
+6. Muestra lo que escribiste y lo que sigue abierto. No hace falta una confirmación después de cada artefacto: antes del gate, lista los artefactos de la etapa con sus puntos clave y pide una sola confirmación explícita que los nombre a todos. Después ejecuta `field confirm` para cada uno.
+7. Ejecuta `field check .`, compara los artefactos entre sí y registra el handoff. Cuando la etapa esté lista para su gate, usa `--status waiting_for_human`.
+
+## Recorrido liviano
+
+**Propuesto.** Ofrécelo cuando una sola persona hace y decide el trabajo, los errores son fáciles de deshacer y no hay datos sensibles, terceros afectados ni gastos importantes. Lo elige el usuario, no tú.
+
+Conserva las cinco etapas y los gates con un artefacto por etapa, que además cubre en pocas líneas lo esencial de los otros:
+
+| Etapa | Artefacto | También cubre |
+|---|---|---|
+| F | `mission-brief` | Quién decide, las opciones consideradas y cómo se mide el éxito |
+| I | `operational-reality-map` | Línea base, fuentes, sistemas y datos |
+| E | `poc-acceptance-contract` | Qué puede hacer la IA, riesgos, salvaguardas y casos de prueba |
+| L | `evaluation-results` | Qué se probó, señales de uso y la recomendación |
+| D | `runbook` | Soporte, mantenimiento y cuándo dejar de usarlo |
+
+Lista los artefactos que quedan afuera y, cuando el usuario esté de acuerdo, registra cada uno con `field skip`. Si alguna de esas condiciones deja de cumplirse, avísale al usuario y vuelve al recorrido completo para el trabajo restante.
 
 ## Requisitos de artefactos y handoffs
 

@@ -20,6 +20,26 @@
           "command": "field-frame"
         },
         {
+          "path": ".agents/skills/field-investigate/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-investigate"
+        },
+        {
+          "path": ".agents/skills/field-engineer/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-engineer"
+        },
+        {
+          "path": ".agents/skills/field-launch/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-launch"
+        },
+        {
+          "path": ".agents/skills/field-deliver/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-deliver"
+        },
+        {
           "path": ".agents/skills/field-gate/SKILL.md",
           "kind": "command_skill",
           "command": "field-gate"
@@ -47,6 +67,26 @@
           "path": ".claude/skills/field-frame/SKILL.md",
           "kind": "command_skill",
           "command": "field-frame"
+        },
+        {
+          "path": ".claude/skills/field-investigate/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-investigate"
+        },
+        {
+          "path": ".claude/skills/field-engineer/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-engineer"
+        },
+        {
+          "path": ".claude/skills/field-launch/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-launch"
+        },
+        {
+          "path": ".claude/skills/field-deliver/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-deliver"
         },
         {
           "path": ".claude/skills/field-gate/SKILL.md",
@@ -85,6 +125,26 @@
           "path": ".opencode/skills/field-frame/SKILL.md",
           "kind": "command_skill",
           "command": "field-frame"
+        },
+        {
+          "path": ".opencode/skills/field-investigate/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-investigate"
+        },
+        {
+          "path": ".opencode/skills/field-engineer/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-engineer"
+        },
+        {
+          "path": ".opencode/skills/field-launch/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-launch"
+        },
+        {
+          "path": ".opencode/skills/field-deliver/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-deliver"
         },
         {
           "path": ".opencode/skills/field-gate/SKILL.md",
@@ -133,6 +193,26 @@
           "command": "field-frame"
         },
         {
+          "path": ".github/skills/field-investigate/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-investigate"
+        },
+        {
+          "path": ".github/skills/field-engineer/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-engineer"
+        },
+        {
+          "path": ".github/skills/field-launch/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-launch"
+        },
+        {
+          "path": ".github/skills/field-deliver/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-deliver"
+        },
+        {
           "path": ".github/skills/field-gate/SKILL.md",
           "kind": "command_skill",
           "command": "field-gate"
@@ -167,6 +247,26 @@
           "path": ".gemini/skills/field-frame/SKILL.md",
           "kind": "command_skill",
           "command": "field-frame"
+        },
+        {
+          "path": ".gemini/skills/field-investigate/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-investigate"
+        },
+        {
+          "path": ".gemini/skills/field-engineer/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-engineer"
+        },
+        {
+          "path": ".gemini/skills/field-launch/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-launch"
+        },
+        {
+          "path": ".gemini/skills/field-deliver/SKILL.md",
+          "kind": "command_skill",
+          "command": "field-deliver"
         },
         {
           "path": ".gemini/skills/field-gate/SKILL.md",

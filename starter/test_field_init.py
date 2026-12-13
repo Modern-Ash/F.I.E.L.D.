@@ -183,6 +183,10 @@ class WorkspaceGenerationTest(unittest.TestCase):
                     errors = []
                     field_validate.check_markdown_links(target, errors)
                     self.assertEqual(errors, [])
+                    commands = {"field-frame", "field-investigate", "field-engineer", "field-launch", "field-deliver", "field-gate"}
+                    self.assertEqual({path.stem for path in (target / ".field/commands").glob("*.md")}, commands)
+                    if agent.get("native_files"):
+                        self.assertEqual({item["command"] for item in agent["native_files"] if item["kind"] == "command_skill"}, commands)
                     for item in agent.get("native_files", []):
                         text = (target / item["path"]).read_text(encoding="utf-8")
                         self.assertTrue(text.startswith("---\n"), item["path"])
@@ -368,6 +372,39 @@ class WorkspaceGenerationTest(unittest.TestCase):
                 record = gate()
                 self.assertEqual(len(record["open_gaps"]), 2)
                 self.assertEqual(len(record["skipped"]), 2)
+
+    def test_reaffirmed_gate_keeps_later_work(self):
+        cli = Path(field_init.__file__).with_name("field.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "ws"
+            field_init.write_workspace(target, field_init.build_outputs("Synthetic", "en", field_init.AGENTS[0]))
+
+            def run(*args):
+                return subprocess.run([sys.executable, str(cli), *args], capture_output=True, text=True)
+
+            def go(gate, owner="Ana"):
+                self.assertEqual(run("gate", gate, str(target), "--decision", "go", "--owner", owner, "--rationale", "R").returncode, 0)
+                return json.loads((target / ".field/session.json").read_text(encoding="utf-8"))
+
+            run("artifact", "mission-brief", str(target))
+            go("G0")
+            self.assertEqual(go("G1")["stage"], "E")
+            run("handoff", str(target), "--task", "Draft eval-pack", "--status", "blocked", "--decision-owner", "Luis",
+                "--blocker", "No cases", "--artifact", "eval-pack", "--next-action", "Collect cases")
+            brief = target / ".field/artifacts/mission-brief.md"
+            brief.write_text(brief.read_text(encoding="utf-8") + "New limit\n", encoding="utf-8")
+            notice = "Ana must say whether the decision still applies"
+            self.assertIn(notice, run("check", str(target), "--stage", "F").stdout)
+
+            session = go("G0")
+            self.assertNotIn(notice, run("check", str(target), "--stage", "F").stdout)
+            kept = ("stage", "gate", "status", "active_task", "decision_owner", "blockers", "expected_artifacts", "next_action")
+            self.assertEqual([session[key] for key in kept],
+                             ["E", "G2", "blocked", "Draft eval-pack", "Luis", ["No cases"], ["eval-pack"], "Collect cases"])
+
+            # After an explicit return to an earlier stage, go advances from there as usual.
+            run("handoff", str(target), "--stage", "F", "--gate", "G0", "--task", "T", "--next-action", "N")
+            self.assertEqual(go("G0")["stage"], "I")
 
     def test_documented_packet_shape_is_accepted(self):
         import field_evaluate

@@ -22,7 +22,7 @@ Usa estas secciones para los artefactos de la etapa I. Conserva el ID tal como e
 ### Notas de trabajo
 [Reemplaza las indicaciones con información respaldada por fuentes. Marca como Propuesto o Sin resolver lo que no esté sustentado. Enlaza evidencia con referencias estables. No inventes responsables, aprobaciones, fechas, políticas ni resultados.]
 
-### Preguntas específicas
+### Contenido (reemplaza cada consigna con su respuesta)
 - Delimita el inicio y fin del workflow
 - Registra disparador, entradas, pasos reales, handoffs, excepciones, fricción, puntos de juicio, responsable actual y fuente de cada afirmación relevante
 
@@ -50,7 +50,7 @@ Usa estas secciones para los artefactos de la etapa I. Conserva el ID tal como e
 ### Notas de trabajo
 [Reemplaza las indicaciones con información respaldada por fuentes. Marca como Propuesto o Sin resolver lo que no esté sustentado. Enlaza evidencia con referencias estables. No inventes responsables, aprobaciones, fechas, políticas ni resultados.]
 
-### Preguntas específicas
+### Contenido (reemplaza cada consigna con su respuesta)
 - Define medida, unidad, cohorte, período de observación, criterios de inclusión/exclusión, fuente, método de recopilación, tamaño de muestra y brechas conocidas
 - Identifica las estimaciones como tales
 
@@ -78,7 +78,7 @@ Usa estas secciones para los artefactos de la etapa I. Conserva el ID tal como e
 ### Notas de trabajo
 [Reemplaza las indicaciones con información respaldada por fuentes. Marca como Propuesto o Sin resolver lo que no esté sustentado. Enlaza evidencia con referencias estables. No inventes responsables, aprobaciones, fechas, políticas ni resultados.]
 
-### Preguntas específicas
+### Contenido (reemplaza cada consigna con su respuesta)
 - Para cada afirmación relevante, registra afirmación, evidencia/fuente, tipo (Hecho, Inferencia, Supuesto, Propuesta o Sin resolver), confianza, límite, fecha y responsable que puede validarla
 
 ### Revisión y handoff
@@ -105,7 +105,7 @@ Usa estas secciones para los artefactos de la etapa I. Conserva el ID tal como e
 ### Notas de trabajo
 [Reemplaza las indicaciones con información respaldada por fuentes. Marca como Propuesto o Sin resolver lo que no esté sustentado. Enlaza evidencia con referencias estables. No inventes responsables, aprobaciones, fechas, políticas ni resultados.]
 
-### Preguntas específicas
+### Contenido (reemplaza cada consigna con su respuesta)
 - Mapea sistemas, categorías de datos, límites de acceso, movimiento/copiado, integraciones, dependencias, restricciones de retención o políticas aportadas por la organización y responsables a consultar
 - No infieras políticas
 

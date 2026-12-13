@@ -56,7 +56,7 @@ Después abrí el agente elegido en el workspace y pedile `field-frame` con lo q
 | `.field/templates/` | Plantillas fuente localizadas; una plantilla no es un artefacto completo |
 | `.field/session.json`, `.field/session-handoff.md` | Estado durable de la sesión e historial legible de handoffs |
 | `.field/mission.md`, `.field/decisions.md`, `.field/evidence.md` | Registros del engagement |
-| `.field/commands/` | Procedimientos guiados `field-frame` y `field-gate` |
+| `.field/commands/` | Procedimientos guiados: uno por etapa y `field-gate` |
 | `.field/contracts/`, `.field/manifest.json` | Contratos de etapas, artefactos y criterios; idioma, runtime, versión y archivos gestionados |
 | Archivos del runtime, como `CLAUDE.md` y `.claude/skills/field/SKILL.md` | Solo la entrada y los archivos nativos de skill/agente del runtime elegido |
 
@@ -84,7 +84,7 @@ Estos son los comandos principales; la [referencia de la CLI](docs/es/referencia
 | `field doctor [ruta]` | Revisar versión, runtime y que los archivos gestionados existan |
 | `field validate` | Validar contratos, documentación y metadatos de este repositorio (colaboradores) |
 
-La etapa F está disponible como paso guiado: pedile a tu agente `field-frame` para enmarcar la misión y `field-gate` para revisar G0 con su responsable (en Claude Code, `/field-frame` y `/field-gate`). Por ahora las demás etapas usan la skill general `field`; ver el [issue #43](https://github.com/Modern-Ash/F.I.E.L.D./issues/43).
+Cada etapa tiene un procedimiento guiado: pedile a tu agente `field-frame`, `field-investigate`, `field-engineer`, `field-launch` o `field-deliver`, y `field-gate` para revisar un gate con su responsable (en Claude Code, `/field-frame` y así). `field-frame` y `field-gate` se probaron en v0.2.0, antes de sus últimos cambios; los otros cuatro todavía no se probaron con un runtime. Para un trabajo chico, de bajo riesgo y de una sola persona, pedí el recorrido liviano: un artefacto por etapa.
 
 Para retomar más tarde, en una sesión nueva del agente o con otra persona, ejecutá `field resume` y seguí desde la próxima acción registrada. Consultá el [método por etapas](docs/es/method.md), la [guía de gobernanza y handoffs](docs/es/guides/gobernanza.md) y la [guía de evaluación](docs/es/evaluacion.md).
 

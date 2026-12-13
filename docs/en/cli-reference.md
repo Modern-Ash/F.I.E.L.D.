@@ -146,7 +146,7 @@ Lists the artifacts of a stage, by default the active one, with one of these res
 | `filled in; confirmed by NAME` | That person confirmed the current content |
 | `filled in; changed since confirmed by NAME` | The content changed after the confirmation |
 
-It also shows the gate decision, if there is one. It checks structure only, so a filled-in artifact can still be wrong.
+It also shows the gate decision, if there is one. If an artifact changed after a `go`, the person who decided must say whether the decision still applies or the gate must be repeated. It checks structure only, so a filled-in artifact can still be wrong.
 
 ### `field confirm`
 
@@ -178,7 +178,7 @@ Records a decision that a person already made. `--evidence` can be repeated.
 | `revise` | The stage of that gate, `in_progress` |
 | `stop` | The stage of that gate, `blocked` |
 
-It records the missing, unfilled, and unconfirmed artifacts with the decision, the skipped ones, and a fingerprint of each existing one. Gaps do not block it. After `go`, the decision owner is empty until the next one is known.
+It records the missing, unfilled, and unconfirmed artifacts with the decision, the skipped ones, and a fingerprint of each existing one. Gaps do not block it. After `go`, the decision owner is empty until the next one is known. If the gate already had a `go` and the work moved past it, recording `go` again renews the decision and leaves the session where it is.
 
 ### `field evaluate`
 

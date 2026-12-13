@@ -56,7 +56,7 @@ Then open your selected agent in the workspace and ask for `field-frame` with wh
 | `.field/templates/` | Localized source templates; a template is not a completed artifact |
 | `.field/session.json`, `.field/session-handoff.md` | Durable session state and readable handoff history |
 | `.field/mission.md`, `.field/decisions.md`, `.field/evidence.md` | Engagement records |
-| `.field/commands/` | Guided procedures `field-frame` and `field-gate` |
+| `.field/commands/` | Guided procedures: one for each stage, and `field-gate` |
 | `.field/contracts/`, `.field/manifest.json` | Stage, artifact, and criteria contracts; language, runtime, version, and managed files |
 | Runtime files, such as `CLAUDE.md` and `.claude/skills/field/SKILL.md` | Only the entrypoint and native skill/agent files for the runtime you chose |
 
@@ -84,7 +84,7 @@ The main commands are below; the [CLI reference](docs/en/cli-reference.md) has e
 | `field doctor [path]` | Check version, runtime, and that managed files are present |
 | `field validate` | Check this repository's contracts, docs, and metadata (contributors) |
 
-Stage F is available as a guided step: ask your agent for `field-frame` to frame the mission and `field-gate` to review G0 with its owner (in Claude Code, `/field-frame` and `/field-gate`). The other stages use the general `field` skill for now; see [issue #43](https://github.com/Modern-Ash/F.I.E.L.D./issues/43).
+Each stage has a guided procedure: ask your agent for `field-frame`, `field-investigate`, `field-engineer`, `field-launch`, or `field-deliver`, and for `field-gate` to review a gate with its owner (in Claude Code, `/field-frame` and so on). `field-frame` and `field-gate` were smoke-tested in v0.2.0, before their latest changes; the other four have not been tested with a runtime yet. For small, low-risk work by one person, ask for the light route: one artifact per stage.
 
 To resume later, in a new agent session or with a different person, run `field resume` and continue from the recorded next action. See the [stage-by-stage method](docs/en/method.md), the [governance and handoffs guide](docs/en/guides/governance.md), and the [evaluation guide](docs/en/evaluation.md).
 

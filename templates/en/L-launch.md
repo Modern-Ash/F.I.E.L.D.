@@ -22,7 +22,7 @@ Use these sections for the L stage artifacts. Keep the artifact ID as written; I
 ### Work notes
 [Replace prompts with sourced information. Mark unsupported items Proposed or Unresolved. Link evidence by stable reference. Do not invent owners, approvals, dates, policies, or results.]
 
-### Artifact-specific prompts
+### Content (replace each prompt with its answer)
 - Describe the smallest end-to-end workflow that can safely test the value hypothesis: trigger, inputs, AI step, human review, output, exception path, logging, and rollback
 
 ### Review and handoff
@@ -49,7 +49,7 @@ Use these sections for the L stage artifacts. Keep the artifact ID as written; I
 ### Work notes
 [Replace prompts with sourced information. Mark unsupported items Proposed or Unresolved. Link evidence by stable reference. Do not invent owners, approvals, dates, policies, or results.]
 
-### Artifact-specific prompts
+### Content (replace each prompt with its answer)
 - List versioned test cases with source, scenario, expected result, boundary/safeguard exercised, reviewer, and whether the case is representative, edge, or exception
 - Use synthetic or approved data only
 
@@ -77,7 +77,7 @@ Use these sections for the L stage artifacts. Keep the artifact ID as written; I
 ### Work notes
 [Replace prompts with sourced information. Mark unsupported items Proposed or Unresolved. Link evidence by stable reference. Do not invent owners, approvals, dates, policies, or results.]
 
-### Artifact-specific prompts
+### Content (replace each prompt with its answer)
 - Record test version, sample and method, observed result per criterion, failures and severity, evidence level, limitations, evaluator, revisions, and re-evaluation result
 - Do not infer business impact from task-level gains alone
 
@@ -105,7 +105,7 @@ Use these sections for the L stage artifacts. Keep the artifact ID as written; I
 ### Work notes
 [Replace prompts with sourced information. Mark unsupported items Proposed or Unresolved. Link evidence by stable reference. Do not invent owners, approvals, dates, policies, or results.]
 
-### Artifact-specific prompts
+### Content (replace each prompt with its answer)
 - Capture dated operator feedback, workflow friction, exceptions, abandonment, incidents, evidence/source, triage, follow-up owner, and resolution
 - Separate observation from interpretation
 
@@ -133,7 +133,7 @@ Use these sections for the L stage artifacts. Keep the artifact ID as written; I
 ### Work notes
 [Replace prompts with sourced information. Mark unsupported items Proposed or Unresolved. Link evidence by stable reference. Do not invent owners, approvals, dates, policies, or results.]
 
-### Artifact-specific prompts
+### Content (replace each prompt with its answer)
 - Define audience and adoption stage, target behavior, primary barrier and supporting evidence, matched support, 30/60/90 focus, measures, operating rhythm, owner, and escalation/support route
 
 ### Review and handoff
@@ -160,7 +160,7 @@ Use these sections for the L stage artifacts. Keep the artifact ID as written; I
 ### Work notes
 [Replace prompts with sourced information. Mark unsupported items Proposed or Unresolved. Link evidence by stable reference. Do not invent owners, approvals, dates, policies, or results.]
 
-### Artifact-specific prompts
+### Content (replace each prompt with its answer)
 - Compare current evidence with baseline and acceptance criteria
 - Recommend Revise, Pause, Stop, Continue, or Expand; identify uncertainty, safeguards, decision owner, approvals required, conditions, and next evidence
 - Recommendation is not approval

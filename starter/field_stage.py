@@ -236,6 +236,10 @@ def run_check(root, data, stage_id):
         changed = changed_artifacts(root, decision["artifact_fingerprints"])
         if changed:
             print(("Modificados o borrados desde esa decisión: " if es else "Changed or deleted since that decision: ") + ", ".join(changed))
+            if decision["decision"] == "go":
+                owner = decision["owner"]
+                print(f"La decisión cubre el contenido anterior: {owner} debe decir si sigue valiendo o si hay que repetir el gate." if es else
+                      f"The decision covers the earlier content: {owner} must say whether the decision still applies or the gate must be repeated.")
     else:
         print("Sin decisión registrada para este gate." if es else "No decision recorded for this gate.")
     print("Solo revisa la estructura: no evalúa el contenido ni aprueba." if es else
@@ -272,6 +276,9 @@ def decide_gate(root, data, gate_id, decision, owner, rationale, evidence, occur
             gaps.append(f"{artifact_id} ({GAP_LABELS[locale][gap]}{'; ' + label if label else ''})")
         elif confirmation_state(data, artifact_id, prints[artifact_id])[0] != "confirmed":
             gaps.append(f"{artifact_id} ({confirmation_label(data, artifact_id, prints[artifact_id])})")
+    previous = (data.get("gate_decisions") or {}).get(gate_id) or {}
+    current, _ = find_stage(stages, "stage", data.get("stage") or "F")
+    reaffirmed = decision == "go" and previous.get("decision") == "go" and current > index
     target, status, blockers = stage, "in_progress", []
     if decision == "go":
         if index + 1 < len(stages):
@@ -307,6 +314,9 @@ def decide_gate(root, data, gate_id, decision, owner, rationale, evidence, occur
         "blockers": blockers,
         "next_action": action,
     }
+    if reaffirmed:  # work already continued after this gate: renew the decision without moving the session
+        kept = ("status", "stage", "gate", "decision_owner", "expected_artifacts", "verification_criteria", "blockers", "next_action")
+        entry.update({key: data.get(key) for key in kept}, task=data.get("active_task"))
     record = {"decision": decision, "owner": owner, "rationale": rationale,
               "evidence_refs": evidence, "open_gaps": gaps, "skipped": skipped, "artifact_fingerprints": prints, "recorded_at": occurred_at}
     return entry, record, gaps

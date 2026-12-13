@@ -9,10 +9,16 @@ Cambios que van a notar quienes usan F.I.E.L.D. Para actualizar, ver la [guía d
 ### Agregado
 
 - `field skip` registra que una persona acordó no escribir un artefacto. `field check` y `field gate` dejan de contarlo como faltante.
+- Procedimientos guiados para las demás etapas: `field-investigate`, `field-engineer`, `field-launch` y `field-deliver`. Todavía no tienen prueba manual con un runtime.
+- Recorrido liviano (propuesto): un artefacto por etapa para trabajos de bajo riesgo que hace y decide una sola persona.
 
 ### Cambiado
 
-- `field-gate` compara las reglas clave de cada artefacto con la fuente completa antes de pedir una decisión y ofrece el evaluador independiente. Ejecutá `field upgrade` para tenerlo en un workspace existente.
+- `field-gate` compara las reglas clave de cada artefacto con la fuente completa antes de pedir una decisión y ofrece el evaluador independiente. También hace una pregunta concreta e indica qué registrar cuando la persona no da un motivo.
+- `field check` dice quién debe revisar un `go` cuando un artefacto cambió después. Registrar `go` otra vez en un gate que el trabajo ya pasó renueva la decisión sin hacer retroceder la sesión.
+- Los procedimientos ofrecen valores propuestos con cada pregunta, dejan de preguntar después de dos rondas, piden una confirmación por etapa y definen cada regla en un solo artefacto.
+- Plantillas: la sección "Preguntas específicas" ahora es "Contenido" e indica que se reemplace cada consigna.
+- Ejecutá `field upgrade` para tener los procedimientos y plantillas nuevos en un workspace existente.
 
 ## 0.2.2 — 2026-12-13
 

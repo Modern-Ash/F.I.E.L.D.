@@ -22,7 +22,7 @@ Usa estas secciones para los artefactos de la etapa L. Conserva el ID tal como e
 ### Notas de trabajo
 [Reemplaza las indicaciones con información respaldada por fuentes. Marca como Propuesto o Sin resolver lo que no esté sustentado. Enlaza evidencia con referencias estables. No inventes responsables, aprobaciones, fechas, políticas ni resultados.]
 
-### Preguntas específicas
+### Contenido (reemplaza cada consigna con su respuesta)
 - Describe el workflow mínimo de punta a punta que permita probar la hipótesis de valor de forma segura: disparador, entradas, paso de IA, revisión humana, salida, excepción, registro y reversión
 
 ### Revisión y handoff
@@ -49,7 +49,7 @@ Usa estas secciones para los artefactos de la etapa L. Conserva el ID tal como e
 ### Notas de trabajo
 [Reemplaza las indicaciones con información respaldada por fuentes. Marca como Propuesto o Sin resolver lo que no esté sustentado. Enlaza evidencia con referencias estables. No inventes responsables, aprobaciones, fechas, políticas ni resultados.]
 
-### Preguntas específicas
+### Contenido (reemplaza cada consigna con su respuesta)
 - Lista casos de prueba versionados con fuente, escenario, resultado esperado, límite/salvaguarda probado, revisor y tipo (representativo, borde o excepción)
 - Usa solo datos sintéticos o aprobados
 
@@ -77,7 +77,7 @@ Usa estas secciones para los artefactos de la etapa L. Conserva el ID tal como e
 ### Notas de trabajo
 [Reemplaza las indicaciones con información respaldada por fuentes. Marca como Propuesto o Sin resolver lo que no esté sustentado. Enlaza evidencia con referencias estables. No inventes responsables, aprobaciones, fechas, políticas ni resultados.]
 
-### Preguntas específicas
+### Contenido (reemplaza cada consigna con su respuesta)
 - Registra versión de prueba, muestra y método, resultado observado por criterio, fallas y severidad, nivel de evidencia, límites, evaluador, revisiones y reevaluación
 - No infieras impacto de negocio solo por mejoras en una tarea
 
@@ -105,7 +105,7 @@ Usa estas secciones para los artefactos de la etapa L. Conserva el ID tal como e
 ### Notas de trabajo
 [Reemplaza las indicaciones con información respaldada por fuentes. Marca como Propuesto o Sin resolver lo que no esté sustentado. Enlaza evidencia con referencias estables. No inventes responsables, aprobaciones, fechas, políticas ni resultados.]
 
-### Preguntas específicas
+### Contenido (reemplaza cada consigna con su respuesta)
 - Registra feedback fechado de operadores, fricción, excepciones, abandono, incidentes, evidencia/fuente, clasificación, responsable del seguimiento y resolución
 - Separa observación de interpretación
 
@@ -133,7 +133,7 @@ Usa estas secciones para los artefactos de la etapa L. Conserva el ID tal como e
 ### Notas de trabajo
 [Reemplaza las indicaciones con información respaldada por fuentes. Marca como Propuesto o Sin resolver lo que no esté sustentado. Enlaza evidencia con referencias estables. No inventes responsables, aprobaciones, fechas, políticas ni resultados.]
 
-### Preguntas específicas
+### Contenido (reemplaza cada consigna con su respuesta)
 - Define audiencia y etapa de adopción, conducta objetivo, barrera principal y evidencia, soporte correspondiente, foco 30/60/90, medidas, ritmo operativo, responsable y ruta de soporte/escalamiento
 
 ### Revisión y handoff
@@ -160,7 +160,7 @@ Usa estas secciones para los artefactos de la etapa L. Conserva el ID tal como e
 ### Notas de trabajo
 [Reemplaza las indicaciones con información respaldada por fuentes. Marca como Propuesto o Sin resolver lo que no esté sustentado. Enlaza evidencia con referencias estables. No inventes responsables, aprobaciones, fechas, políticas ni resultados.]
 
-### Preguntas específicas
+### Contenido (reemplaza cada consigna con su respuesta)
 - Compara evidencia actual con línea base y criterios de aceptación
 - Recomienda Revise, Pause, Stop, Continue o Expand; identifica incertidumbre, salvaguardas, responsable de decisión, aprobaciones requeridas, condiciones y próxima evidencia
 - La recomendación no es una aprobación

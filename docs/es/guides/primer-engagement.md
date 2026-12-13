@@ -98,14 +98,14 @@ Después abrí el agente y pedile: "Retomá el engagement F.I.E.L.D. y decime la
 
 ## 6. Seguir con las demás etapas
 
-Hoy solo Frame tiene su propio procedimiento guiado; los demás están en el [issue #43](https://github.com/Modern-Ash/F.I.E.L.D./issues/43). En las etapas I, E, L y D, pedile a la skill general `field` **un artefacto por vez**. `field-gate` sirve para todos los gates.
+Cada etapa tiene su propio procedimiento guiado. Pedí **un artefacto por vez**. `field-gate` sirve para todos los gates.
 
 | Etapa | Pedido de ejemplo | Gate |
 |---|---|---|
-| **I** Investigar | "Usá field. Redactá `operational-reality-map` a partir de estas notas de entrevistas." | G1 |
-| **E** Diseñar | "Usá field. Redactá `ai-human-boundary` a partir del mapa de realidad confirmado." | G2 |
-| **L** Lanzar | "Usá field. Redactá `evaluation-results` con estos resultados de prueba y comparalos con la línea base." | G3 |
-| **D** Entregar | "Usá field. Redactá `runbook` para el responsable operativo." | G4 |
+| **I** Investigar | "Usá field-investigate. Redactá `operational-reality-map` a partir de estas notas de entrevistas." | G1 |
+| **E** Diseñar | "Usá field-engineer. Redactá `ai-human-boundary` a partir del mapa de realidad confirmado." | G2 |
+| **L** Lanzar | "Usá field-launch. Redactá `evaluation-results` con estos resultados de prueba y comparalos con la línea base." | G3 |
+| **D** Entregar | "Usá field-deliver. Redactá `runbook` para el responsable operativo." | G4 |
 
 En cada etapa repetí el mismo ciclo: redactar, revisar, confirmar, `field check`, `field-gate` y handoff. El [flujo de artefactos](../flujo-artefactos.md#mapa-por-etapa) enumera los artefactos de cada etapa y las entradas que necesitan, y el [playbook operativo](playbook-fin-a-fin.md) describe el trabajo en sí.
 
@@ -123,6 +123,10 @@ Antes de un gate importante, pedí el agente `field-evaluator`, o pedile a otra 
 ## Preguntas frecuentes
 
 **¿Tengo que producir todos los artefactos?** No. Dejá afuera lo que no aplica y registrá quién lo acordó y por qué: `field skip ID --by "Ana Ejemplo" --reason "..."`. Sin ese registro, `field check` lo muestra como faltante y el gate lo registra como tal.
+
+**¿Hay un recorrido más corto?** Sí, propuesto para trabajos de bajo riesgo que hace y decide una sola persona, sin datos sensibles. Pedile al agente el recorrido liviano: las mismas etapas y gates, con un artefacto por etapa. Registra los demás con `field skip` cuando estés de acuerdo.
+
+**¿Qué pasa si cambio un documento después de un `go`?** Quien decidió dice si la decisión sigue valiendo o si hay que repetir el gate. Si sigue valiendo, registrá `go` otra vez con el motivo; la sesión queda donde está.
 
 **¿Pueden trabajar varias personas en el mismo workspace?** Sí, de a una, mediante Git y handoffs. F.I.E.L.D. no bloquea archivos ni combina sesiones simultáneas.
 
