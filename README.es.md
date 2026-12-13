@@ -101,11 +101,11 @@ Para retomar más tarde, en una sesión nueva del agente o con otra persona, eje
 ## Actualizar y desinstalar
 
 ```sh
-uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git@v0.2.0"  # actualizar: usá el tag de la release nueva
+uv tool upgrade field-engagement-cli
 uv tool uninstall field-engagement-cli
 ```
 
-`uv tool upgrade` no cambia de versión, porque la instalación queda fija en un tag. Ninguno de estos comandos modifica los workspaces existentes. Después de actualizar la CLI, ejecutá `field upgrade --dry-run` y luego `field upgrade` dentro de un workspace para renovar sus archivos del engine; no se tocan artefactos, decisiones, evidencia ni estado de sesión. Cada workspace registra en `.field/manifest.json` la versión que lo creó. Consultá [versiones, CI y releases](docs/es/instalacion.md#versiones).
+`uv tool upgrade field-engagement-cli` instala la última release de PyPI. Si instalaste desde un tag de GitHub, volvé a instalar indicando el tag nuevo. Ninguno de estos comandos modifica los workspaces existentes. Después de actualizar la CLI, ejecutá `field upgrade --dry-run` y luego `field upgrade` dentro de un workspace para renovar sus archivos del engine; no se tocan artefactos, decisiones, evidencia ni estado de sesión. Cada workspace registra en `.field/manifest.json` la versión que lo creó. Consultá [versiones, CI y releases](docs/es/instalacion.md#versiones).
 
 ## Solución de problemas
 
