@@ -22,7 +22,7 @@ Use these sections for the F stage artifacts. Keep the artifact ID as written; I
 ### Work notes
 [Replace prompts with sourced information. Mark unsupported items Proposed or Unresolved. Link evidence by stable reference. Do not invent owners, approvals, dates, policies, or results.]
 
-### Artifact-specific prompts
+### Content (replace each prompt with its answer)
 - State the business priority, the decision to inform, affected operators, bounded scope, intended outcome, accountable owner, and the evidence question
 
 ### Review and handoff
@@ -49,7 +49,7 @@ Use these sections for the F stage artifacts. Keep the artifact ID as written; I
 ### Work notes
 [Replace prompts with sourced information. Mark unsupported items Proposed or Unresolved. Link evidence by stable reference. Do not invent owners, approvals, dates, policies, or results.]
 
-### Artifact-specific prompts
+### Content (replace each prompt with its answer)
 - List each role/person, contribution, accountable decision, input needed, approval authority, escalation route, and handoff recipient
 - Mark unknown authority Unresolved
 
@@ -77,7 +77,7 @@ Use these sections for the F stage artifacts. Keep the artifact ID as written; I
 ### Work notes
 [Replace prompts with sourced information. Mark unsupported items Proposed or Unresolved. Link evidence by stable reference. Do not invent owners, approvals, dates, policies, or results.]
 
-### Artifact-specific prompts
+### Content (replace each prompt with its answer)
 - For each candidate, record the work problem, expected value, impact hypothesis, effort estimate, confidence, evidence, assumptions, and dependencies
 - Sequence at most three as First, Next, Later; leave unavailable slots Unresolved
 
@@ -105,7 +105,7 @@ Use these sections for the F stage artifacts. Keep the artifact ID as written; I
 ### Work notes
 [Replace prompts with sourced information. Mark unsupported items Proposed or Unresolved. Link evidence by stable reference. Do not invent owners, approvals, dates, policies, or results.]
 
-### Artifact-specific prompts
+### Content (replace each prompt with its answer)
 - State the observable workflow change and intended business contribution
 - Name the baseline, measure, population, comparison point, and what would count as failure
 - Separate expected contribution from demonstrated causation

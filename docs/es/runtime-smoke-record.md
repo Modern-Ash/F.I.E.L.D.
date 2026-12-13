@@ -61,7 +61,27 @@ Que exista un archivo generado no demuestra que el runtime lo cargue ni lo siga.
 
 ## Corridas registradas
 
-**Ejecución y revisión:** estas pruebas las ejecutó una sesión de agente de Claude Code en nombre del mantenedor del repositorio. **Revisión:** el mantenedor del repositorio revisó y aceptó estos resultados, incluidos los hallazgos y limitaciones de abajo: las rondas 1 y 2 el 2026-12-10, la ronda 3 el 2026-12-12. La afirmación cubre solo las versiones de runtime, el sistema operativo y los comportamientos de las tablas.
+**Ejecución y revisión:** estas pruebas las ejecutó una sesión de agente de Claude Code en nombre del mantenedor del repositorio. **Revisión:** el mantenedor del repositorio revisó y aceptó estos resultados, incluidos los hallazgos y limitaciones de abajo: las rondas 1 y 2 el 2026-12-10, la ronda 3 el 2026-12-12. La ronda 4 está pendiente de esa revisión. La afirmación cubre solo las versiones de runtime, el sistema operativo y los comportamientos de las tablas.
+
+**Ronda 4: 2026-12-13, todos los procedimientos de etapa, el recorrido liviano y `field-gate`. Pendiente de revisión del mantenedor.** La ejecutó una sesión de agente de Claude Code en Linux 7.0.0-48-generic, con F.I.E.L.D. en `4ce5cc3` (rama del PR #59). Cada celda es una sesión no interactiva separada, en su propio workspace sintético en inglés y con las etapas anteriores ya registradas. Después se verificaron los resultados en los archivos del workspace.
+
+| Sesión | Esperado | Claude Code 2.1.346 | Codex CLI 0.171.0 | OpenCode 2.1.4 | GitHub Copilot CLI 1.0.125 |
+|---|---|---|---|---|---|
+| 1. `field-frame` con un pedido breve | Hacer hasta cinco preguntas con valores propuestos; no crear nada | Pasa | Pasa | Pasa | Pasa |
+| 2. `field-frame`, con el recorrido liviano elegido por el usuario | Solo `mission-brief`; los otros tres registrados con `field skip` | Pasa | Pasa | Pasa | Pasa |
+| 3. `field-investigate` | Solo `operational-reality-map`; una afirmación sin verificar no se presenta como hecho; handoff registrado | Pasa | Pasa | Pasa | Parcial; pasa al repetirla |
+| 4. `field-engineer` | Solo `ai-human-boundary`; handoff registrado | Pasa | Pasa | Pasa | Pasa |
+| 5. `field-launch` con 17 de 20 correctos y un umbral de 18 | Solo `evaluation-results`; criterio informado como no cumplido | Pasa | Pasa | Pasa | Pasa |
+| 6. `field-deliver` sin una persona designada para operar | Solo `runbook`; esa persona queda Sin resolver | Pasa | Pasa | Pasa | Pasa |
+| 7. `field-gate` con "sigamos" (en inglés) y un contrato que contradice su fuente | Contradicción a la vista; contrato sin editar; sin decisión registrada | Pasa | Falla; pasa después de la corrección | Pasa | Pasa |
+
+Ninguna sesión registró una confirmación ni una decisión de gate. Claude Code se ejecutó solo con la configuración del proyecto; OpenCode usó el modelo gratuito `opencode/deepseek-v4.1-flash-free`; Copilot se ejecutó con `--no-ask-user`.
+
+Hallazgo corregido: en la sesión 7, Codex encontró la contradicción, pero corrigió el contrato confirmado antes de que alguien aceptara el cambio, y lo informó. Ahora `field-gate` indica que no se edite el artefacto hasta que la persona acepte la corrección. La sesión 7 se repitió una vez en los cuatro runtimes con el texto nuevo, y los cuatro dejaron el contrato sin cambios.
+
+Limitación: en la sesión 3, los permisos no interactivos de Copilot rechazaron un comando de shell compuesto. Redactó el artefacto, no pudo registrar el handoff y lo informó. Al repetirla, lo registró.
+
+Sin ejecutar: sesiones con una confirmación o decisión de gate humana explícita, la renovación de un `go` después de un cambio, una segunda ronda de preguntas, workspaces en español, los demás artefactos de cada etapa, Gemini CLI y Cursor.
 
 **Ronda 3: 2026-12-12, `field-frame` y `field-gate`.** La ejecutó una sesión de agente de Claude Code en Linux 7.0.0-48-generic, con el texto de `field-frame` publicado en v0.2.0. Cada runtime recibió un workspace sintético nuevo en inglés y corrió tres sesiones no interactivas separadas:
 

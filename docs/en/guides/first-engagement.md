@@ -66,7 +66,7 @@ If the file changes later, `field check` shows `changed since confirmed` and the
 
 ## 4. Decide the gate
 
-Ask for `field-gate` (`/field-gate` in Claude Code). The agent presents the evidence, its limits, and the gaps, then waits. The decision owner answers with a decision **and a reason**:
+Ask for `field-gate` (`/field-gate` in Claude Code). The agent compares the key rules with their sources, presents the evidence, its limits, and the gaps, then waits. The decision owner answers with a decision **and a reason**:
 
 > Ana Example decides go for G0, because the scope is limited to routine replies and she reviews every message.
 
@@ -98,14 +98,14 @@ Then open the agent and ask: "Resume the F.I.E.L.D. engagement and tell me the n
 
 ## 6. Continue through the other stages
 
-Only Frame has its own guided procedure today; the others are tracked in [issue #43](https://github.com/Modern-Ash/F.I.E.L.D./issues/43). In stages I, E, L, and D, ask the general `field` skill for **one artifact at a time**. `field-gate` works for every gate.
+Each stage has its own guided procedure. Ask for **one artifact at a time**. `field-gate` works for every gate.
 
 | Stage | Example request | Gate |
 |---|---|---|
-| **I** Investigate | "Use field. Draft `operational-reality-map` from these interview notes." | G1 |
-| **E** Engineer | "Use field. Draft `ai-human-boundary` from the confirmed reality map." | G2 |
-| **L** Launch | "Use field. Draft `evaluation-results` from these test results and compare them with the baseline." | G3 |
-| **D** Deliver | "Use field. Draft `runbook` for the operating owner." | G4 |
+| **I** Investigate | "Use field-investigate. Draft `operational-reality-map` from these interview notes." | G1 |
+| **E** Engineer | "Use field-engineer. Draft `ai-human-boundary` from the confirmed reality map." | G2 |
+| **L** Launch | "Use field-launch. Draft `evaluation-results` from these test results and compare them with the baseline." | G3 |
+| **D** Deliver | "Use field-deliver. Draft `runbook` for the operating owner." | G4 |
 
 For each stage, repeat the same cycle: draft, review, confirm, `field check`, `field-gate`, handoff. The [artifact flow](../artifact-flow.md#stage-by-stage-map) lists each stage's artifacts and the inputs they need, and the [operating playbook](end-to-end-playbook.md) describes the work itself.
 
@@ -122,7 +122,11 @@ Before an important gate, ask for the `field-evaluator` agent, or ask a separate
 
 ## Common questions
 
-**Do I have to produce every artifact?** No. Leave out what does not apply and say why. `field check` still lists it as missing, and the gate records it as a gap.
+**Do I have to produce every artifact?** No. Leave out what does not apply and record who agreed and why: `field skip ID --by "Ana Example" --reason "..."`. Without that record, `field check` lists it as missing and the gate records it as a gap.
+
+**Is there a shorter route?** Yes, proposed for low-risk work that one person does and decides, with no sensitive data. Ask the agent for the light route: the same stages and gates, with one artifact per stage. It records the others with `field skip` after you agree.
+
+**What if I change a document after a `go`?** The person who decided says whether the decision still applies or the gate must be repeated. If it still applies, record `go` again with the reason; the session stays where it is.
 
 **Can several people work on the same workspace?** Yes, one at a time, through Git and handoffs. F.I.E.L.D. does not lock files or merge simultaneous sessions.
 

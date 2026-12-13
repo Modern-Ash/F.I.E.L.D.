@@ -22,7 +22,7 @@ Use these sections for the I stage artifacts. Keep the artifact ID as written; I
 ### Work notes
 [Replace prompts with sourced information. Mark unsupported items Proposed or Unresolved. Link evidence by stable reference. Do not invent owners, approvals, dates, policies, or results.]
 
-### Artifact-specific prompts
+### Content (replace each prompt with its answer)
 - Bound the workflow start and end
 - Record trigger, inputs, actual steps, handoffs, exceptions, friction, judgment points, current owner, and evidence/source for each material claim
 
@@ -50,7 +50,7 @@ Use these sections for the I stage artifacts. Keep the artifact ID as written; I
 ### Work notes
 [Replace prompts with sourced information. Mark unsupported items Proposed or Unresolved. Link evidence by stable reference. Do not invent owners, approvals, dates, policies, or results.]
 
-### Artifact-specific prompts
+### Content (replace each prompt with its answer)
 - Define the measure, unit, cohort, observation window, inclusion/exclusion rules, source, collection method, sample size, and known data gaps
 - Label estimates as estimates
 
@@ -78,7 +78,7 @@ Use these sections for the I stage artifacts. Keep the artifact ID as written; I
 ### Work notes
 [Replace prompts with sourced information. Mark unsupported items Proposed or Unresolved. Link evidence by stable reference. Do not invent owners, approvals, dates, policies, or results.]
 
-### Artifact-specific prompts
+### Content (replace each prompt with its answer)
 - For every material claim, record claim, evidence/source, type (Fact, Inference, Assumption, Proposal, or Unresolved), confidence, limitation, date, and owner who can validate it
 
 ### Review and handoff
@@ -105,7 +105,7 @@ Use these sections for the I stage artifacts. Keep the artifact ID as written; I
 ### Work notes
 [Replace prompts with sourced information. Mark unsupported items Proposed or Unresolved. Link evidence by stable reference. Do not invent owners, approvals, dates, policies, or results.]
 
-### Artifact-specific prompts
+### Content (replace each prompt with its answer)
 - Map systems, data categories, access boundaries, movement/copying, integrations, dependencies, retention or policy constraints supplied by the organization, and owners to consult
 - Do not infer policy
 

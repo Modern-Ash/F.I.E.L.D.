@@ -29,6 +29,7 @@ Cada artefacto es un único archivo Markdown. Lo editan el agente o una persona;
 | Paso | Comando | Qué cambia |
 |---|---|---|
 | Crear | `field artifact mission-brief` | Aparece un borrador en `.field/artifacts/`, copiado de la plantilla |
+| U omitir | `field skip mission-brief --by "NOMBRE" --reason "TEXTO"` | Se registra el acuerdo; no se crea un archivo y deja de contar como faltante |
 | Completar | El agente o una persona edita el archivo | `field check` deja de informar campos de la plantilla sin completar |
 | Confirmar | `field confirm mission-brief --by "NOMBRE"` | Se registra una confirmación; el archivo no se modifica |
 | Entregar | `field handoff --artifact mission-brief ...` | El handoff guarda una huella del archivo tal como se entregó |

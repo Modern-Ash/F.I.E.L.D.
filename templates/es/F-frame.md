@@ -22,7 +22,7 @@ Usa estas secciones para los artefactos de la etapa F. Conserva el ID tal como e
 ### Notas de trabajo
 [Reemplaza las indicaciones con información respaldada por fuentes. Marca como Propuesto o Sin resolver lo que no esté sustentado. Enlaza evidencia con referencias estables. No inventes responsables, aprobaciones, fechas, políticas ni resultados.]
 
-### Preguntas específicas
+### Contenido (reemplaza cada consigna con su respuesta)
 - Describe la prioridad de negocio, la decisión que se busca informar, los operadores afectados, el alcance acotado, el resultado esperado, la persona responsable y la pregunta de evidencia
 
 ### Revisión y handoff
@@ -49,7 +49,7 @@ Usa estas secciones para los artefactos de la etapa F. Conserva el ID tal como e
 ### Notas de trabajo
 [Reemplaza las indicaciones con información respaldada por fuentes. Marca como Propuesto o Sin resolver lo que no esté sustentado. Enlaza evidencia con referencias estables. No inventes responsables, aprobaciones, fechas, políticas ni resultados.]
 
-### Preguntas específicas
+### Contenido (reemplaza cada consigna con su respuesta)
 - Lista cada rol/persona, contribución, decisión a su cargo, aportes requeridos, autoridad de aprobación, ruta de escalamiento y destinatario del handoff
 - Marca como Sin resolver la autoridad desconocida
 
@@ -77,7 +77,7 @@ Usa estas secciones para los artefactos de la etapa F. Conserva el ID tal como e
 ### Notas de trabajo
 [Reemplaza las indicaciones con información respaldada por fuentes. Marca como Propuesto o Sin resolver lo que no esté sustentado. Enlaza evidencia con referencias estables. No inventes responsables, aprobaciones, fechas, políticas ni resultados.]
 
-### Preguntas específicas
+### Contenido (reemplaza cada consigna con su respuesta)
 - Para cada candidata, registra el problema de trabajo, valor esperado, hipótesis de impacto, esfuerzo estimado, confianza, evidencia, supuestos y dependencias
 - Ordena hasta tres como First, Next y Later; deja Sin resolver los espacios sin oportunidad confirmada
 
@@ -105,7 +105,7 @@ Usa estas secciones para los artefactos de la etapa F. Conserva el ID tal como e
 ### Notas de trabajo
 [Reemplaza las indicaciones con información respaldada por fuentes. Marca como Propuesto o Sin resolver lo que no esté sustentado. Enlaza evidencia con referencias estables. No inventes responsables, aprobaciones, fechas, políticas ni resultados.]
 
-### Preguntas específicas
+### Contenido (reemplaza cada consigna con su respuesta)
 - Describe el cambio observable del workflow y la contribución de negocio buscada
 - Indica línea base, medida, población, punto de comparación y qué contaría como falla
 - Separa la contribución esperada de una causalidad demostrada

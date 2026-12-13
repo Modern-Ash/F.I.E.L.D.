@@ -22,7 +22,7 @@ Use these sections for the D stage artifacts. Keep the artifact ID as written; I
 ### Work notes
 [Replace prompts with sourced information. Mark unsupported items Proposed or Unresolved. Link evidence by stable reference. Do not invent owners, approvals, dates, policies, or results.]
 
-### Artifact-specific prompts
+### Content (replace each prompt with its answer)
 - Review technical reliability, security/privacy/data approvals, workflow-owner acceptance, human review, monitoring, support, incident response, rollback, capacity, and unresolved risks
 - Record evidence and named approvers; do not infer readiness
 
@@ -50,7 +50,7 @@ Use these sections for the D stage artifacts. Keep the artifact ID as written; I
 ### Work notes
 [Replace prompts with sourced information. Mark unsupported items Proposed or Unresolved. Link evidence by stable reference. Do not invent owners, approvals, dates, policies, or results.]
 
-### Artifact-specific prompts
+### Content (replace each prompt with its answer)
 - Define ongoing owner, monitoring signals and thresholds (if approved), review cadence, maintenance, change control, support coverage, incident/escalation routes, access review, and retirement criteria
 
 ### Review and handoff
@@ -77,7 +77,7 @@ Use these sections for the D stage artifacts. Keep the artifact ID as written; I
 ### Work notes
 [Replace prompts with sourced information. Mark unsupported items Proposed or Unresolved. Link evidence by stable reference. Do not invent owners, approvals, dates, policies, or results.]
 
-### Artifact-specific prompts
+### Content (replace each prompt with its answer)
 - Document normal operation, human checks, exception handling, failure recovery, escalation contacts/roles, evidence to capture, rollback steps, and last review
 - Link authoritative organizational procedures instead of inventing them
 
@@ -105,7 +105,7 @@ Use these sections for the D stage artifacts. Keep the artifact ID as written; I
 ### Work notes
 [Replace prompts with sourced information. Mark unsupported items Proposed or Unresolved. Link evidence by stable reference. Do not invent owners, approvals, dates, policies, or results.]
 
-### Artifact-specific prompts
+### Content (replace each prompt with its answer)
 - Record trigger, inputs, recipient, next action, decision authority, transferred artifacts, known limitations, owner acceptance, support route, and unresolved items
 - Acceptance requires explicit confirmation
 
@@ -133,7 +133,7 @@ Use these sections for the D stage artifacts. Keep the artifact ID as written; I
 ### Work notes
 [Replace prompts with sourced information. Mark unsupported items Proposed or Unresolved. Link evidence by stable reference. Do not invent owners, approvals, dates, policies, or results.]
 
-### Artifact-specific prompts
+### Content (replace each prompt with its answer)
 - Sequence candidate next scopes with evidence gates, dependencies, risk/safeguard review, capacity, decision owners, approval points, and stop conditions
 - Keep unapproved timing and scope labeled Proposed
 
@@ -161,7 +161,7 @@ Use these sections for the D stage artifacts. Keep the artifact ID as written; I
 ### Work notes
 [Replace prompts with sourced information. Mark unsupported items Proposed or Unresolved. Link evidence by stable reference. Do not invent owners, approvals, dates, policies, or results.]
 
-### Artifact-specific prompts
+### Content (replace each prompt with its answer)
 - Capture reusable patterns, eval cases, safeguards, instructions, tooling, lessons, provenance/permissions, maintenance owner, version, and context where reuse is safe
 - Exclude client-specific or unapproved data
 

@@ -22,7 +22,7 @@ Use these sections for the E stage artifacts. Keep the artifact ID as written; I
 ### Work notes
 [Replace prompts with sourced information. Mark unsupported items Proposed or Unresolved. Link evidence by stable reference. Do not invent owners, approvals, dates, policies, or results.]
 
-### Artifact-specific prompts
+### Content (replace each prompt with its answer)
 - Translate observed friction into a bounded problem
 - Specify operators, trigger, scope/out of scope, desired work change, evidence basis, constraints, and unresolved conditions
 - Do not start from a preferred tool
@@ -51,7 +51,7 @@ Use these sections for the E stage artifacts. Keep the artifact ID as written; I
 ### Work notes
 [Replace prompts with sourced information. Mark unsupported items Proposed or Unresolved. Link evidence by stable reference. Do not invent owners, approvals, dates, policies, or results.]
 
-### Artifact-specific prompts
+### Content (replace each prompt with its answer)
 - For each workflow step, identify whether AI completes bounded work, supports work subject to human review/approval, or a person completes it
 - Specify required checks, accountable human, exception route, and what must never be automated
 
@@ -79,7 +79,7 @@ Use these sections for the E stage artifacts. Keep the artifact ID as written; I
 ### Work notes
 [Replace prompts with sourced information. Mark unsupported items Proposed or Unresolved. Link evidence by stable reference. Do not invent owners, approvals, dates, policies, or results.]
 
-### Artifact-specific prompts
+### Content (replace each prompt with its answer)
 - Describe relevant states, permitted actors/actions, preconditions, authorization checks, evidence captured, state transitions, failure states, recovery, and audit trail
 - Keep permissions explicit
 
@@ -107,7 +107,7 @@ Use these sections for the E stage artifacts. Keep the artifact ID as written; I
 ### Work notes
 [Replace prompts with sourced information. Mark unsupported items Proposed or Unresolved. Link evidence by stable reference. Do not invent owners, approvals, dates, policies, or results.]
 
-### Artifact-specific prompts
+### Content (replace each prompt with its answer)
 - For each risk, record affected party, cause, likelihood/impact only when supported, prevention/detection control, owner, required input/approval, escalation route, residual uncertainty, and stop condition
 
 ### Review and handoff
@@ -134,7 +134,7 @@ Use these sections for the E stage artifacts. Keep the artifact ID as written; I
 ### Work notes
 [Replace prompts with sourced information. Mark unsupported items Proposed or Unresolved. Link evidence by stable reference. Do not invent owners, approvals, dates, policies, or results.]
 
-### Artifact-specific prompts
+### Content (replace each prompt with its answer)
 - Record context, constraints, options considered, evidence, trade-offs, proposed/selected decision, consequences, owner/approval status, and revisit trigger
 - Do not mark Accepted without explicit approval
 
@@ -162,7 +162,7 @@ Use these sections for the E stage artifacts. Keep the artifact ID as written; I
 ### Work notes
 [Replace prompts with sourced information. Mark unsupported items Proposed or Unresolved. Link evidence by stable reference. Do not invent owners, approvals, dates, policies, or results.]
 
-### Artifact-specific prompts
+### Content (replace each prompt with its answer)
 - Define representative and exception cases, source/provenance, expected behavior, measurable criteria, severity, human reviewer, pass/fail interpretation, and known coverage gaps
 - Include adversarial cases only when relevant and safe
 
@@ -190,7 +190,7 @@ Use these sections for the E stage artifacts. Keep the artifact ID as written; I
 ### Work notes
 [Replace prompts with sourced information. Mark unsupported items Proposed or Unresolved. Link evidence by stable reference. Do not invent owners, approvals, dates, policies, or results.]
 
-### Artifact-specific prompts
+### Content (replace each prompt with its answer)
 - Define pilot scope, users, permitted data, workflow boundary, acceptance measures, human checks, stop/pause conditions, evidence owner, decision owner, required approvals, and what the POC cannot establish
 
 ### Review and handoff

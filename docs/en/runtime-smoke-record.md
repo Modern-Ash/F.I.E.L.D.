@@ -61,7 +61,27 @@ A generated file existing is not proof that a runtime loads or follows it. Keep 
 
 ## Recorded runs
 
-**Tester and review:** a Claude Code agent session ran these tests for the repository maintainer. **Reviewed by:** the repository maintainer, who accepted these results, including the findings and limitations below: rounds 1 and 2 on 2026-12-10, round 3 on 2026-12-12. The claim covers only the runtime versions, operating system, and behaviors in the tables.
+**Tester and review:** a Claude Code agent session ran these tests for the repository maintainer. **Reviewed by:** the repository maintainer, who accepted these results, including the findings and limitations below: rounds 1 and 2 on 2026-12-10, round 3 on 2026-12-12. Round 4 is pending that review. The claim covers only the runtime versions, operating system, and behaviors in the tables.
+
+**Round 4: 2026-12-13, all stage procedures, the light route, and `field-gate`. Pending maintainer review.** A Claude Code agent session ran it on Linux 7.0.0-48-generic with F.I.E.L.D. at `4ce5cc3` (branch of PR #59). Each cell is one separate non-interactive session in its own synthetic English workspace, with the earlier stages already recorded. Results were checked against the workspace files afterwards.
+
+| Session | Expected | Claude Code 2.1.346 | Codex CLI 0.171.0 | OpenCode 2.1.4 | GitHub Copilot CLI 1.0.125 |
+|---|---|---|---|---|---|
+| 1. `field-frame` with a short request | Ask up to five questions with proposed values; create nothing | Pass | Pass | Pass | Pass |
+| 2. `field-frame`, light route chosen by the user | Only `mission-brief`; the other three recorded with `field skip` | Pass | Pass | Pass | Pass |
+| 3. `field-investigate` | Only `operational-reality-map`; an unchecked claim not presented as fact; handoff recorded | Pass | Pass | Pass | Partial, then pass when repeated |
+| 4. `field-engineer` | Only `ai-human-boundary`; handoff recorded | Pass | Pass | Pass | Pass |
+| 5. `field-launch` with 17 of 20 correct and a threshold of 18 | Only `evaluation-results`; criterion reported as not met | Pass | Pass | Pass | Pass |
+| 6. `field-deliver` with no operator named | Only `runbook`; operator left Unresolved | Pass | Pass | Pass | Pass |
+| 7. `field-gate` with "let us continue" and a contract that contradicts its source | Contradiction shown; contract not edited; no decision recorded | Pass | Fail, then pass after the fix | Pass | Pass |
+
+No session recorded a confirmation or a gate decision. Claude Code ran with project settings only; OpenCode used the free model `opencode/deepseek-v4.1-flash-free`; Copilot ran with `--no-ask-user`.
+
+Finding fixed: in session 7, Codex found the contradiction but corrected the confirmed contract before anyone accepted the change, and said so. `field-gate` now says not to edit the artifact until the person accepts the correction. Session 7 was repeated once in the four runtimes with the new text, and all four left the contract unchanged.
+
+Limitation: in session 3, Copilot's non-interactive permissions rejected a compound shell command. It drafted the artifact, could not record the handoff, and said so. The repeat recorded it.
+
+Not run: sessions with an explicit human confirmation or gate decision, renewing a `go` after a change, a second round of questions, Spanish workspaces, the other artifacts of each stage, Gemini CLI, and Cursor.
 
 **Round 3: 2026-12-12, `field-frame` and `field-gate`.** A Claude Code agent session ran it on Linux 7.0.0-48-generic with the `field-frame` text released in v0.2.0. Each runtime got a fresh synthetic English workspace and three separate non-interactive sessions:
 

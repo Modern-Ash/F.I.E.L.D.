@@ -30,6 +30,7 @@ Comandos de la CLI `field` en v0.2.0. Para un recorrido completo, ver [tu primer
 | [`artifact`](#field-artifact) | `.field/artifacts/ID.md` |
 | [`check`](#field-check) | No escribe |
 | [`confirm`](#field-confirm) | `.field/session.json`, `.field/confirmations.md` |
+| [`skip`](#field-skip) | `.field/session.json`, `.field/decisions.md` |
 | [`gate`](#field-gate) | `.field/session.json`, `.field/session-handoff.md`, `.field/decisions.md` |
 | [`handoff`](#field-handoff) | `.field/session.json`, `.field/session-handoff.md` |
 | [`evaluate`](#field-evaluate) | `.field/evaluations/` |
@@ -139,12 +140,13 @@ Lista los artefactos de una etapa, por defecto la activa, con uno de estos resul
 | Resultado | Significado |
 |---|---|
 | `falta` | El archivo no existe |
+| `omitido por NOMBRE: MOTIVO` | El archivo no existe y esa persona acordó no escribirlo. No es un faltante |
 | `con campos de la plantilla sin completar` | Alguna línea de la plantilla sigue sin cambios |
 | `completado; sin confirmar` | No quedan líneas de la plantilla y nadie lo confirmó |
 | `completado; confirmado por NOMBRE` | Esa persona confirmó el contenido actual |
 | `completado; modificado desde la confirmación de NOMBRE` | El contenido cambió después de la confirmación |
 
-También muestra la decisión del gate, si existe. Solo revisa la estructura, así que un artefacto completado puede estar equivocado.
+También muestra la decisión del gate, si existe. Si un artefacto cambió después de un `go`, quien decidió debe decir si la decisión sigue valiendo o si hay que repetir el gate. Solo revisa la estructura, así que un artefacto completado puede estar equivocado.
 
 ### `field confirm`
 
@@ -153,6 +155,14 @@ field confirm ID|handoff [workspace] --by NOMBRE [--note TEXTO]
 ```
 
 Registra que una persona confirmó el contenido actual de un artefacto. Con `handoff` como ID, registra que recibió el último handoff. Rechaza un artefacto que falta o tiene campos de la plantilla sin completar. `--note` puede contener el rol, la fuente o una condición.
+
+### `field skip`
+
+```text
+field skip ID [workspace] --by NOMBRE --reason TEXTO
+```
+
+Registra que una persona acordó no escribir un artefacto. Después, `field check` lo muestra como omitido y el gate lo lista aparte de los faltantes. Rechaza un artefacto cuyo archivo existe. Crear el archivo con `field artifact`, o confirmar uno escrito a mano, termina la omisión.
 
 ### `field gate`
 
@@ -168,7 +178,7 @@ Registra una decisión que una persona ya tomó. `--evidence` se puede repetir.
 | `revise` | La etapa de ese gate, `in_progress` |
 | `stop` | La etapa de ese gate, `blocked` |
 
-Junto con la decisión registra los artefactos faltantes, incompletos y sin confirmar, y una huella de cada uno de los existentes. Los faltantes no la impiden. Después de un `go`, el responsable de decisión queda vacío hasta que se conozca el siguiente.
+Junto con la decisión registra los artefactos faltantes, incompletos y sin confirmar, los omitidos, y una huella de cada uno de los existentes. Los faltantes no la impiden. Después de un `go`, el responsable de decisión queda vacío hasta que se conozca el siguiente. Si el gate ya tenía un `go` y el trabajo avanzó, registrar `go` otra vez renueva la decisión y deja la sesión donde está.
 
 ### `field evaluate`
 

@@ -29,7 +29,33 @@ Use this file as the portable routing and work protocol for the selected agent r
 | Test a bounded loop, diagnose adoption, or make a pilot recommendation | L — Launch a bounded loop | case-replay-pack, evaluation-results, adoption-plan, pilot-decision |
 | Prepare operation, support, maintenance, or transfer | D — Deliver, operate and learn | production-readiness-review, runbook, handoff-record, day-2-operations-plan |
 
-Guided procedures: to work on stage F, follow `.field/commands/field-frame.md`; to prepare or record a gate decision, follow `.field/commands/field-gate.md`. Stages I, E, L, and D use this protocol directly.
+Guided procedures in `.field/commands/`: `field-frame.md` (F), `field-investigate.md` (I), `field-engineer.md` (E), `field-launch.md` (L), and `field-deliver.md` (D). To prepare or record a gate decision, follow `field-gate.md`.
+
+## Stage work cycle
+
+1. Run `field resume .` and read the stage's artifacts and inputs. If the recorded stage is another one, confirm the change with the user.
+2. Ask before you draft when the answer would change the artifact: up to five questions in one message, then end your turn. With each question, offer a proposed value to accept or correct, labeled Proposal; if you have no basis for one, say so. A proposal nobody accepted is not an answer.
+3. If answers are short, ambiguous, or contradictory, ask one more round about those points only, quoting the contradiction. After two rounds, draft and write Unresolved where the answer is still missing.
+4. Create the artifact with `field artifact ID`, or edit it in place. Replace each prompt under "Content" with its answer; questions that stay open go in "Open questions" in the artifact record.
+5. Define each rule (limit, threshold, date, definition, or exclusion) in one artifact only. The others name that artifact instead of repeating the rule. When a rule changes, search `.field/artifacts/` for copies and correct them in the same turn.
+6. Show what you wrote and what remains open. You do not need a confirmation after every artifact: before the gate, list the stage's artifacts with their key points and ask for one explicit confirmation that names them all. Then run `field confirm` for each one.
+7. Run `field check .`, compare the artifacts with each other, and record the handoff. When the stage is ready for its gate, use `--status waiting_for_human`.
+
+## Light route
+
+**Proposed.** Offer it when one person does and decides the work, mistakes are easy to undo, and there are no sensitive data, third parties affected, or significant spending. The user chooses it; you do not.
+
+It keeps the five stages and gates with one artifact per stage, which also covers the essentials of the others in a few lines:
+
+| Stage | Artifact | It also covers |
+|---|---|---|
+| F | `mission-brief` | Who decides, the options considered, and how success is measured |
+| I | `operational-reality-map` | Baseline, sources, systems, and data |
+| E | `poc-acceptance-contract` | What AI may do, risks, safeguards, and test cases |
+| L | `evaluation-results` | What was tested, signals from use, and the recommendation |
+| D | `runbook` | Support, maintenance, and when to stop using it |
+
+List the artifacts left out and, once the user agrees, record each with `field skip`. If a condition above stops being true, tell the user and return to the full route for the remaining work.
 
 ## Artifact and handoff requirements
 
@@ -62,6 +88,7 @@ When the `field` command is available, run it from the workspace root:
 - `field artifact ID .` — create a working artifact from its template section; never overwrites.
 - `field check . [--stage F|I|E|L|D]` — list missing or unfilled stage artifacts; exit code 1 means gaps, not an error. Structure only.
 - `field confirm ID . --by "NAME" --note "ROLE OR SOURCE"` — record that a named person confirmed the current content of an artifact; use `handoff` as the ID when the person taking over confirms they received the latest handoff. Run it only after that person says so explicitly, never for yourself. Do not edit an artifact after it is confirmed unless the work requires it; if you do, tell the user it needs a new confirmation.
+- `field skip ID . --by "NAME" --reason "TEXT"` — record that a named person agreed not to write an artifact, so it stops counting as missing. Run it only after that person says so explicitly; you may propose it, never decide it. `field artifact ID .` creates the document later and ends the skip.
 - `field gate G0|G1|G2|G3|G4 . --decision go|revise|stop --owner "NAME" --rationale "TEXT" --evidence "REF"` — record a decision that the named person has explicitly made. Never run it on your own judgment.
 - Do not edit `.field/session.json` or the recorded text of `.field/session-handoff.md` by hand; record a new handoff to correct one.
 - `field evaluate PACKET.json --workspace .` — record an evidence-linked evaluation (see .field/evaluator.md); it never approves work.

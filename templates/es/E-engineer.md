@@ -22,7 +22,7 @@ Usa estas secciones para los artefactos de la etapa E. Conserva el ID tal como e
 ### Notas de trabajo
 [Reemplaza las indicaciones con información respaldada por fuentes. Marca como Propuesto o Sin resolver lo que no esté sustentado. Enlaza evidencia con referencias estables. No inventes responsables, aprobaciones, fechas, políticas ni resultados.]
 
-### Preguntas específicas
+### Contenido (reemplaza cada consigna con su respuesta)
 - Traduce la fricción observada a un problema acotado
 - Especifica operadores, disparador, alcance/fuera de alcance, cambio de trabajo deseado, evidencia, restricciones y condiciones sin resolver
 - No partas de una herramienta preferida
@@ -51,7 +51,7 @@ Usa estas secciones para los artefactos de la etapa E. Conserva el ID tal como e
 ### Notas de trabajo
 [Reemplaza las indicaciones con información respaldada por fuentes. Marca como Propuesto o Sin resolver lo que no esté sustentado. Enlaza evidencia con referencias estables. No inventes responsables, aprobaciones, fechas, políticas ni resultados.]
 
-### Preguntas específicas
+### Contenido (reemplaza cada consigna con su respuesta)
 - Para cada paso, indica si la IA completa trabajo acotado, apoya trabajo sujeto a revisión/aprobación humana o si lo completa una persona
 - Especifica controles, responsable humano, ruta de excepción y qué nunca debe automatizarse
 
@@ -79,7 +79,7 @@ Usa estas secciones para los artefactos de la etapa E. Conserva el ID tal como e
 ### Notas de trabajo
 [Reemplaza las indicaciones con información respaldada por fuentes. Marca como Propuesto o Sin resolver lo que no esté sustentado. Enlaza evidencia con referencias estables. No inventes responsables, aprobaciones, fechas, políticas ni resultados.]
 
-### Preguntas específicas
+### Contenido (reemplaza cada consigna con su respuesta)
 - Describe estados relevantes, actores/acciones permitidos, precondiciones, controles de autorización, evidencia capturada, transiciones, estados de falla, recuperación y rastro de auditoría
 - Explicita los permisos
 
@@ -107,7 +107,7 @@ Usa estas secciones para los artefactos de la etapa E. Conserva el ID tal como e
 ### Notas de trabajo
 [Reemplaza las indicaciones con información respaldada por fuentes. Marca como Propuesto o Sin resolver lo que no esté sustentado. Enlaza evidencia con referencias estables. No inventes responsables, aprobaciones, fechas, políticas ni resultados.]
 
-### Preguntas específicas
+### Contenido (reemplaza cada consigna con su respuesta)
 - Para cada riesgo, registra parte afectada, causa, probabilidad/impacto solo si hay evidencia, control preventivo/detectivo, responsable, aporte/aprobación requerida, ruta de escalamiento, incertidumbre residual y condición de detención
 
 ### Revisión y handoff
@@ -134,7 +134,7 @@ Usa estas secciones para los artefactos de la etapa E. Conserva el ID tal como e
 ### Notas de trabajo
 [Reemplaza las indicaciones con información respaldada por fuentes. Marca como Propuesto o Sin resolver lo que no esté sustentado. Enlaza evidencia con referencias estables. No inventes responsables, aprobaciones, fechas, políticas ni resultados.]
 
-### Preguntas específicas
+### Contenido (reemplaza cada consigna con su respuesta)
 - Registra contexto, restricciones, opciones consideradas, evidencia, trade-offs, decisión propuesta/elegida, consecuencias, responsable/estado de aprobación y condición de revisión
 - No marques Aceptada sin aprobación explícita
 
@@ -162,7 +162,7 @@ Usa estas secciones para los artefactos de la etapa E. Conserva el ID tal como e
 ### Notas de trabajo
 [Reemplaza las indicaciones con información respaldada por fuentes. Marca como Propuesto o Sin resolver lo que no esté sustentado. Enlaza evidencia con referencias estables. No inventes responsables, aprobaciones, fechas, políticas ni resultados.]
 
-### Preguntas específicas
+### Contenido (reemplaza cada consigna con su respuesta)
 - Define casos representativos y excepciones, fuente/procedencia, comportamiento esperado, criterios medibles, severidad, revisor humano, interpretación de aprobado/reprobado y brechas de cobertura
 - Incluye casos adversariales solo si son pertinentes y seguros
 
@@ -190,7 +190,7 @@ Usa estas secciones para los artefactos de la etapa E. Conserva el ID tal como e
 ### Notas de trabajo
 [Reemplaza las indicaciones con información respaldada por fuentes. Marca como Propuesto o Sin resolver lo que no esté sustentado. Enlaza evidencia con referencias estables. No inventes responsables, aprobaciones, fechas, políticas ni resultados.]
 
-### Preguntas específicas
+### Contenido (reemplaza cada consigna con su respuesta)
 - Define alcance del piloto, usuarios, datos permitidos, límite del workflow, medidas de aceptación, controles humanos, condiciones de pausa/detención, responsable de evidencia, responsable de decisión, aprobaciones requeridas y qué no puede demostrar el POC
 
 ### Revisión y handoff
