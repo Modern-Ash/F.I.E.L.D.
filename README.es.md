@@ -32,17 +32,17 @@ Este es el recorrido predeterminado, no una cascada obligatoria. Se puede volver
 
 ## Inicio rápido
 
-Necesitás [uv](https://docs.astral.sh/uv/), Git y Python 3.10 o superior. Instalá la CLI v0.2.0 una vez y después creá un workspace:
+Necesitás [uv](https://docs.astral.sh/uv/) y Python 3.10 o superior. Instalá la CLI publicada en PyPI y después creá un workspace:
 
 ```sh
-uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git@v0.2.0"
+uv tool install field-engagement-cli
 field --version
 field init mi-engagement
 cd mi-engagement
 field doctor
 ```
 
-`field init` hace tres preguntas: idioma de la documentación, runtime del agente y nombre del engagement. Para usar el directorio actual, ejecutá `field init .`. Para cambios todavía no publicados de `main`, instalá sin `@v0.2.0`. La [página de releases](https://github.com/Modern-Ash/F.I.E.L.D./releases) también tiene el wheel y la distribución fuente de cada versión. La publicación en PyPI está en preparación y será optativa; hasta la primera release en PyPI, usa el comando de instalación desde el tag de GitHub. Cuando se publique, instalá con `uv tool install field-engagement-cli`.
+`field init` hace tres preguntas: idioma de la documentación, runtime del agente y nombre del engagement. Para usar el directorio actual, ejecutá `field init .`. Para probar cambios todavía no publicados de la rama principal del repositorio público, instalá con `uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git"`. La [página de releases](https://github.com/Modern-Ash/F.I.E.L.D./releases) también ofrece wheels y distribuciones fuente.
 
 Después abrí el agente elegido en el workspace y pedile `field-frame` con lo que sabés del problema (en Claude Code, `/field-frame`). El agente pregunta por las brechas esenciales, redacta el mission brief y registra un handoff para tu revisión. **Siguiente paso: [tu primer engagement, paso a paso](docs/es/guides/primer-engagement.md).**
 
@@ -111,7 +111,7 @@ uv tool uninstall field-engagement-cli
 
 | Problema | Qué hacer |
 |---|---|
-| La instalación falla con `Repository not found` o pide un usuario de GitHub | El repositorio es privado. Tu cuenta de GitHub necesita acceso y Git tiene que estar autenticado en tu computadora, por ejemplo con `gh auth login` y `gh auth setup-git` |
+| Falla la instalación desde un fork privado o un repositorio fuente con `Repository not found` | Confirmá que tu cuenta tenga acceso y que Git esté autenticado, por ejemplo con `gh auth login` y `gh auth setup-git`. El paquete publicado en PyPI no requiere acceso a GitHub |
 | `field: command not found` después de instalar | Ejecutá `uv tool update-shell` y abrí una terminal nueva |
 | `field init` lista archivos y no escribe nada | Esos archivos ya existen. Elegí un directorio vacío o mové los archivos listados |
 | `field doctor` informa archivos faltantes | Ejecutá `field upgrade`: vuelve a crear los archivos del engine que faltan. Restaurá los registros del engagement, como `.field/mission.md`, desde el control de versiones |
