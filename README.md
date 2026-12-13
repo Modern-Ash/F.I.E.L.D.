@@ -1,13 +1,6 @@
 # F.I.E.L.D.
 
 [![Validate F.I.E.L.D.](https://github.com/Modern-Ash/F.I.E.L.D./actions/workflows/validate.yml/badge.svg)](https://github.com/Modern-Ash/F.I.E.L.D./actions/workflows/validate.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-<p align="center">
-  <img src="https://raw.githubusercontent.com/Modern-Ash/F.I.E.L.D./main/assets/branding/field-logo.png" width="76" alt="F.I.E.L.D. logo: five connected workflow nodes" />
-</p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/Modern-Ash/F.I.E.L.D./main/assets/branding/field-banner.jpg" alt="F.I.E.L.D. workflow across Frame, Investigate, Engineer, Launch, and Deliver, with a human decision gate before delivery" width="100%" />
-</p>
 
 **Forward-deployed Implementation, Engineering, Learning & Delivery**
 
@@ -158,7 +151,7 @@ uv tool uninstall field-engagement-cli
 
 ## Current status
 
-Version 0.2.1. The CLI and workspace scaffold are implemented and tested in CI. Stage and artifact contracts remain proposed. Runtime status is listed under [Runtime support](#runtime-support).
+The CLI and workspace scaffold are implemented and tested in CI. Stage and artifact contracts remain proposed. Runtime status is listed under [Runtime support](#runtime-support). See the [changelog](CHANGELOG.md) for the current version.
 
 F.I.E.L.D. is independent and is not affiliated with or endorsed by its design references.
 
