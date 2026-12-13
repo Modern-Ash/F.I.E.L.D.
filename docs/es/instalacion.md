@@ -8,7 +8,7 @@
 F.I.E.L.D. se instala como un producto de línea de comandos, separado del workspace que inicializa. La instalación recomendada usa [uv](https://docs.astral.sh/uv/) para crear un entorno aislado:
 
 ```sh
-uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git@v0.2.0"
+uv tool install field-engagement-cli
 field --help
 ```
 
@@ -132,15 +132,15 @@ Cada pull request y cada push a `main` ejecuta [`validate.yml`](../../.github/wo
 Para publicar una release, fijá la versión en `starter/version.json`, mergeala a `main` y después empujá la etiqueta correspondiente:
 
 ```sh
-git tag v0.2.0
-git push origin v0.2.0
+git tag vX.Y.Z
+git push origin vX.Y.Z
 ```
 
 [`release.yml`](../../.github/workflows/release.yml) vuelve a ejecutar los checks, rechaza una etiqueta que no coincida con `starter/version.json`, construye y prueba las distribuciones, y crea una release de GitHub con el sdist, el wheel, un archivo `SHA256SUMS` y notas generadas. No necesita tokens de PyPI. Las releases de GitHub siempre se crean después de validar. La publicación en PyPI es opcional y protegida: el workflow publica en TestPyPI, instala y prueba esa versión, y luego espera la aprobación en el entorno GitHub `pypi` antes de publicar en PyPI las mismas distribuciones ya probadas. Si faltan las variables requeridas del repositorio, se omiten los jobs de PyPI.
 
-### Habilitar publicación en PyPI
+### Configuración de publicación en PyPI
 
-El nombre del paquete es `field-engagement-cli`; el comando instalado sigue siendo `field`. Antes de la primera publicación, confirma que el nombre esté disponible tanto en PyPI como en TestPyPI.
+El nombre del paquete es `field-engagement-cli`; el comando instalado sigue siendo `field`. Este repositorio publicó la versión 0.2.1 en PyPI. Los pasos siguientes sirven para que quienes mantienen el proyecto configuren el workflow en otro repositorio o revisen la configuración de releases de este repositorio.
 
 1. En **PyPI y TestPyPI**, agrega un Trusted Publisher de GitHub Actions para el proyecto `field-engagement-cli`, propietario `Modern-Ash`, repositorio `F.I.E.L.D.`, workflow `release.yml` y entorno `testpypi` o `pypi`. PyPI puede crear un proyecto nuevo cuando se usa por primera vez su publisher pendiente.
 2. En la configuración del repositorio de GitHub, crea los entornos `testpypi` y `pypi`. Exige aprobación de un mantenedor para el entorno `pypi` y limita las ramas/tags que pueden desplegar según la política de releases.
