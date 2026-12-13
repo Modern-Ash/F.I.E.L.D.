@@ -6,6 +6,12 @@ Cambios que van a notar quienes usan F.I.E.L.D. Para actualizar, ver la [guía d
 
 ## Sin publicar
 
+## 0.2.2 — 2026-12-13
+
+### Cambiado
+
+- Documentación: usar PyPI como vía de instalación predeterminada y corregir las indicaciones posteriores a la publicación, actualización y releases.
+
 ## 0.2.1 — 2026-12-13
 
 ### Agregado

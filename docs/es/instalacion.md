@@ -8,7 +8,7 @@
 F.I.E.L.D. se instala como un producto de línea de comandos, separado del workspace que inicializa. La instalación recomendada usa [uv](https://docs.astral.sh/uv/) para crear un entorno aislado:
 
 ```sh
-uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git@v0.2.0"
+uv tool install field-engagement-cli
 field --help
 ```
 
@@ -40,15 +40,15 @@ La elección del runtime se registra en `.field/manifest.json` y controla qué a
 
 La CLI requiere Python 3.10 o superior. No solicita credenciales del modelo ni llama APIs de modelos. Configurá el modelo y proveedor dentro del runtime elegido.
 
-### Instalar desde PyPI (después de la primera publicación)
+### Instalar desde PyPI (recomendado)
 
-Cuando esté disponible la primera release en PyPI, instalá el paquete publicado con:
+El paquete `field-engagement-cli` instala el comando `field`. Para fijar una release publicada específica, indicá su versión, por ejemplo `uv tool install "field-engagement-cli==0.2.1"`.
+
+Para probar cambios todavía no publicados de la rama principal del repositorio público, usá:
 
 ```sh
-uv tool install field-engagement-cli
+uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git"
 ```
-
-Hasta entonces, usa la instalación desde el tag de GitHub indicada arriba. El paquete `field-engagement-cli` instala el comando `field`.
 
 ### Checkout para colaboradores
 
@@ -76,10 +76,16 @@ Claude Code, Codex, OpenCode y GitHub Copilot están marcados `smoke_reviewed`: 
 
 ## Actualizar y desinstalar
 
-Actualizá la CLI instalándola desde el tag de la release nueva. `uv tool upgrade` no cambia de versión, porque la instalación queda fija en un tag:
+Para actualizar una instalación desde PyPI a la última release, ejecutá:
 
 ```sh
-uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git@v0.2.0"
+uv tool upgrade field-engagement-cli
+```
+
+Si instalaste desde un tag de GitHub, indicá el tag nuevo al instalar. Reemplazá `X.Y.Z` por la versión que quieras:
+
+```sh
+uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git@vX.Y.Z"
 ```
 
 Desinstalala con:
@@ -126,20 +132,20 @@ Cada pull request y cada push a `main` ejecuta [`validate.yml`](../../.github/wo
 Para publicar una release, fijá la versión en `starter/version.json`, mergeala a `main` y después empujá la etiqueta correspondiente:
 
 ```sh
-git tag v0.2.0
-git push origin v0.2.0
+git tag vX.Y.Z
+git push origin vX.Y.Z
 ```
 
 [`release.yml`](../../.github/workflows/release.yml) vuelve a ejecutar los checks, rechaza una etiqueta que no coincida con `starter/version.json`, construye y prueba las distribuciones, y crea una release de GitHub con el sdist, el wheel, un archivo `SHA256SUMS` y notas generadas. No necesita tokens de PyPI. Las releases de GitHub siempre se crean después de validar. La publicación en PyPI es opcional y protegida: el workflow publica en TestPyPI, instala y prueba esa versión, y luego espera la aprobación en el entorno GitHub `pypi` antes de publicar en PyPI las mismas distribuciones ya probadas. Si faltan las variables requeridas del repositorio, se omiten los jobs de PyPI.
 
-### Habilitar publicación en PyPI
+### Configuración de publicación en PyPI
 
-El nombre del paquete es `field-engagement-cli`; el comando instalado sigue siendo `field`. Antes de la primera publicación, confirma que el nombre esté disponible tanto en PyPI como en TestPyPI.
+El nombre del paquete es `field-engagement-cli`; el comando instalado sigue siendo `field`. Este repositorio publicó la versión 0.2.1 en PyPI. Los pasos siguientes sirven para que quienes mantienen el proyecto configuren el workflow en otro repositorio o revisen la configuración de releases de este repositorio.
 
 1. En **PyPI y TestPyPI**, agrega un Trusted Publisher de GitHub Actions para el proyecto `field-engagement-cli`, propietario `Modern-Ash`, repositorio `F.I.E.L.D.`, workflow `release.yml` y entorno `testpypi` o `pypi`. PyPI puede crear un proyecto nuevo cuando se usa por primera vez su publisher pendiente.
 2. En la configuración del repositorio de GitHub, crea los entornos `testpypi` y `pypi`. Exige aprobación de un mantenedor para el entorno `pypi` y limita las ramas/tags que pueden desplegar según la política de releases.
 3. En **Settings → Secrets and variables → Actions → Variables**, agrega `TEST_PYPI_PUBLISH_ENABLED=true` y `PYPI_PUBLISH_ENABLED=true`. Son variables del repositorio, no secretos. Ambas deben estar en `true` para publicar en producción.
-4. Prepara una versión nueva en `starter/version.json`, actualiza ambos changelogs y los ejemplos de instalación, mergeala y envía el tag correspondiente `v<version>`. La release existente `v0.2.0` es anterior a este workflow y no se publicará retroactivamente.
+4. Prepara una versión nueva en `starter/version.json`, actualiza ambos changelogs y los ejemplos de instalación, mergeala y envía el tag correspondiente `v<version>`. Las releases creadas antes del workflow de publicación no se publican retroactivamente.
 5. Revisa los jobs de publicación e instalación de prueba en TestPyPI. Después, el job `pypi` espera la aprobación del entorno protegido; aprobalo solo cuando el resultado de TestPyPI y la release estén listos.
 
 El workflow usa credenciales OIDC de corta duración mediante [PyPI Trusted Publishing](https://docs.pypi.org/trusted-publishers/); no guarda un API token permanente de PyPI. TestPyPI y PyPI requieren registros de publisher separados. Consulta la [guía de PyPA para publicar con GitHub Actions](https://packaging.python.org/en/latest/guides/publishing-package-distribution-releases-using-github-actions-ci-cd-workflows/).

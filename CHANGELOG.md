@@ -6,6 +6,12 @@ Changes that users of F.I.E.L.D. will notice. To update, see the [installation g
 
 ## Unreleased
 
+## 0.2.2 — 2026-12-13
+
+### Changed
+
+- Documentation: make PyPI the default installation path and correct post-publication installation, upgrade, and release guidance.
+
 ## 0.2.1 — 2026-12-13
 
 ### Added

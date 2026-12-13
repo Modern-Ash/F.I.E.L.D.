@@ -32,17 +32,17 @@ This is the default route, not a mandatory waterfall. The work can loop back whe
 
 ## Quickstart
 
-You need [uv](https://docs.astral.sh/uv/), Git, and Python 3.10 or newer. Install the v0.2.0 CLI once, then create a workspace:
+You need [uv](https://docs.astral.sh/uv/) and Python 3.10 or newer. Install the published CLI from PyPI, then create a workspace:
 
 ```sh
-uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git@v0.2.0"
+uv tool install field-engagement-cli
 field --version
 field init my-engagement
 cd my-engagement
 field doctor
 ```
 
-`field init` asks three questions: documentation language, agent runtime, and engagement name. To use the current directory, run `field init .`. For unreleased changes from `main`, install without `@v0.2.0`. The [releases page](https://github.com/Modern-Ash/F.I.E.L.D./releases) also has the wheel and source distribution for each version. PyPI publication is being prepared and remains opt-in; until the first PyPI release, use the GitHub-tag command above. Once published, install with `uv tool install field-engagement-cli`.
+`field init` asks three questions: documentation language, agent runtime, and engagement name. To use the current directory, run `field init .`. For unreleased changes from the public GitHub repository, install its default branch with `uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git"`. The [releases page](https://github.com/Modern-Ash/F.I.E.L.D./releases) also provides wheels and source distributions.
 
 Then open your selected agent in the workspace and ask for `field-frame` with what you know about the problem (in Claude Code, `/field-frame`). The agent asks about essential gaps, drafts the mission brief, and records a handoff for your review. **Next: [your first engagement, step by step](docs/en/guides/first-engagement.md).**
 
@@ -101,17 +101,17 @@ To resume later, in a new agent session or with a different person, run `field r
 ## Update and uninstall
 
 ```sh
-uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git@v0.2.0"  # update: use the tag of the new release
+uv tool upgrade field-engagement-cli
 uv tool uninstall field-engagement-cli
 ```
 
-`uv tool upgrade` does not move to a new version, because the install is pinned to a tag. Neither command touches existing workspaces. After updating the CLI, run `field upgrade --dry-run` and then `field upgrade` inside a workspace to renew its engine files; artifacts, decisions, evidence, and session state are not touched. Each workspace records the version that created it in `.field/manifest.json`. See [versions, CI, and releases](docs/en/installation.md#versions).
+`uv tool upgrade field-engagement-cli` installs the latest PyPI release. If you installed from a GitHub tag, install again using the new tag. Neither command touches existing workspaces. After updating the CLI, run `field upgrade --dry-run` and then `field upgrade` inside a workspace to renew its engine files; artifacts, decisions, evidence, and session state are not touched. Each workspace records the version that created it in `.field/manifest.json`. See [versions, CI, and releases](docs/en/installation.md#versions).
 
 ## Troubleshooting
 
 | Problem | What to do |
 |---|---|
-| The install fails with `Repository not found` or asks for a GitHub user | The repository is private. Your GitHub account needs access, and Git must be signed in on your computer, for example with `gh auth login` and `gh auth setup-git` |
+| Installing from a private fork or source repository fails with `Repository not found` | Confirm your GitHub account has access and Git is authenticated, for example with `gh auth login` and `gh auth setup-git`. The published PyPI package does not require GitHub access |
 | `field: command not found` after install | Run `uv tool update-shell`, then open a new terminal |
 | `field init` lists files and writes nothing | Those files already exist. Choose an empty directory or move the listed files |
 | `field doctor` reports missing files | Run `field upgrade`: it recreates missing engine files. Restore engagement records, such as `.field/mission.md`, from version control |
@@ -150,7 +150,7 @@ uv tool uninstall field-engagement-cli
 
 ## Current status
 
-Version 0.2.0. The CLI and workspace scaffold are implemented and tested in CI. Stage and artifact contracts remain proposed. Runtime status is listed under [Runtime support](#runtime-support).
+Version 0.2.1. The CLI and workspace scaffold are implemented and tested in CI. Stage and artifact contracts remain proposed. Runtime status is listed under [Runtime support](#runtime-support).
 
 F.I.E.L.D. is independent and is not affiliated with or endorsed by its design references.
 
