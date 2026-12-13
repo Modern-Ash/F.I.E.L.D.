@@ -6,6 +6,14 @@ Cambios que van a notar quienes usan F.I.E.L.D. Para actualizar, ver la [guía d
 
 ## Sin publicar
 
+### Agregado
+
+- `field skip` registra que una persona acordó no escribir un artefacto. `field check` y `field gate` dejan de contarlo como faltante.
+
+### Cambiado
+
+- `field-gate` compara las reglas clave de cada artefacto con la fuente completa antes de pedir una decisión y ofrece el evaluador independiente. Ejecutá `field upgrade` para tenerlo en un workspace existente.
+
 ## 0.2.2 — 2026-12-13
 
 ### Cambiado

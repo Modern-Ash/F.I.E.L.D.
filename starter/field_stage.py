@@ -154,6 +154,37 @@ def append_confirmation(root, record, locale):
         stream.write(f"{header}\n## {record['target']} — {record['confirmed_at']}\n\n")
         stream.writelines(f"- **{label}:** {value}\n" for label, value in rows)
 
+def skip(root, artifact_id, by, reason, recorded_at):
+    """Return the record of a named person's agreement not to write an artifact."""
+    by, reason = by.strip(), reason.strip()
+    if not by or not reason:
+        raise ValueError("A skip needs a named person and a reason / Una omisión necesita una persona identificada y un motivo.")
+    if not any(artifact_id in item["artifacts"] for item in load_stages(root)):
+        raise ValueError(f"Unknown artifact / Artefacto desconocido: {artifact_id}")
+    path = artifact_path(root, artifact_id)
+    if path.exists():
+        raise ValueError(f"Cannot skip an artifact that exists / No se puede omitir un artefacto que existe: {path}")
+    return {"by": by, "reason": reason, "recorded_at": recorded_at}
+
+def skip_label(data, artifact_id):
+    """Describe a recorded skip; empty if there is none. It only applies while the file is missing."""
+    record = (data.get("skipped_artifacts") or {}).get(artifact_id)
+    if not record:
+        return ""
+    verb = "omitido por" if data.get("locale") == "es" else "skipped by"
+    return f"{verb} {record['by']} ({record['recorded_at'][:10]}): {record['reason']}"
+
+def append_skip(root, artifact_id, record, locale):
+    es = locale == "es"
+    rows = (
+        ("Decisión" if es else "Decision", "omitir este artefacto" if es else "skip this artifact"),
+        ("Responsable" if es else "Decision owner", record["by"]),
+        ("Justificación" if es else "Rationale", record["reason"]),
+    )
+    with (root / ".field" / "decisions.md").open("a", encoding="utf-8") as stream:
+        stream.write(f"\n## {artifact_id} — {record['recorded_at']}\n\n")
+        stream.writelines(f"- **{label}:** {value}\n" for label, value in rows)
+
 def stage_gaps(root, stage):
     """Return (artifact_id, gap) pairs; gap is None, "missing", or "unfilled".
 
@@ -186,9 +217,14 @@ def run_check(root, data, stage_id):
     locale = "es" if es else "en"
     gate = stage["gate"]
     print(f"{stage['id']} — {stage['labels'][locale]} | {gate['id']} — {gate['labels'][locale]}")
-    gaps = stage_gaps(root, stage)
+    open_gaps = False
     prints = artifact_fingerprints(root, stage["artifacts"])
-    for artifact_id, gap in gaps:
+    for artifact_id, gap in stage_gaps(root, stage):
+        skipped = skip_label(data, artifact_id) if gap == "missing" else ""
+        if skipped:
+            print(f"- {artifact_id}: {skipped}")
+            continue
+        open_gaps = open_gaps or bool(gap)
         text = GAP_LABELS[locale][gap] if gap else ("completado" if es else "filled in")
         label = missing_label(data, artifact_id) if gap == "missing" else confirmation_label(data, artifact_id, prints[artifact_id])
         text += f"; {label}" if label else ""
@@ -204,7 +240,7 @@ def run_check(root, data, stage_id):
         print("Sin decisión registrada para este gate." if es else "No decision recorded for this gate.")
     print("Solo revisa la estructura: no evalúa el contenido ni aprueba." if es else
           "Structure only: this does not assess content or approve anything.")
-    return 1 if any(gap for _, gap in gaps) else 0
+    return 1 if open_gaps else 0
 
 def undecided_gates(root, data, stage_id):
     """Gates before stage_id without a recorded go decision."""
@@ -227,9 +263,11 @@ def decide_gate(root, data, gate_id, decision, owner, rationale, evidence, occur
     es = data.get("locale") == "es"
     locale = "es" if es else "en"
     prints = artifact_fingerprints(root, stage["artifacts"])
-    gaps = []
+    gaps, skipped = [], []
     for artifact_id, gap in stage_gaps(root, stage):
-        if gap:
+        if gap == "missing" and skip_label(data, artifact_id):
+            skipped.append(f"{artifact_id} ({skip_label(data, artifact_id)})")
+        elif gap:
             label = missing_label(data, artifact_id) if gap == "missing" else ""
             gaps.append(f"{artifact_id} ({GAP_LABELS[locale][gap]}{'; ' + label if label else ''})")
         elif confirmation_state(data, artifact_id, prints[artifact_id])[0] != "confirmed":
@@ -270,7 +308,7 @@ def decide_gate(root, data, gate_id, decision, owner, rationale, evidence, occur
         "next_action": action,
     }
     record = {"decision": decision, "owner": owner, "rationale": rationale,
-              "evidence_refs": evidence, "open_gaps": gaps, "artifact_fingerprints": prints, "recorded_at": occurred_at}
+              "evidence_refs": evidence, "open_gaps": gaps, "skipped": skipped, "artifact_fingerprints": prints, "recorded_at": occurred_at}
     return entry, record, gaps
 
 def append_decision(root, gate_id, record, locale):
@@ -282,6 +320,7 @@ def append_decision(root, gate_id, record, locale):
         ("Justificación" if es else "Rationale", record["rationale"]),
         ("Evidencia" if es else "Evidence", ", ".join(record["evidence_refs"]) or none),
         ("Faltantes al decidir" if es else "Gaps open at decision time", ", ".join(record["open_gaps"]) or none),
+        ("Artefactos omitidos" if es else "Skipped artifacts", ", ".join(record["skipped"]) or none),
     )
     with (root / ".field" / "decisions.md").open("a", encoding="utf-8") as stream:
         stream.write(f"\n## {gate_id} — {record['recorded_at']}\n\n")

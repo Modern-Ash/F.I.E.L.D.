@@ -66,7 +66,7 @@ Si el archivo cambia después, `field check` muestra `modificado desde la confir
 
 ## 4. Decidir el gate
 
-Pedí `field-gate` (`/field-gate` en Claude Code). El agente presenta la evidencia, sus límites y los faltantes, y espera. La persona responsable responde con una decisión **y un motivo**:
+Pedí `field-gate` (`/field-gate` en Claude Code). El agente compara las reglas clave con sus fuentes, presenta la evidencia, sus límites y los faltantes, y espera. La persona responsable responde con una decisión **y un motivo**:
 
 > Ana Ejemplo decide go para G0, porque el alcance se limita a respuestas rutinarias y ella revisa cada mensaje.
 
@@ -122,7 +122,7 @@ Antes de un gate importante, pedí el agente `field-evaluator`, o pedile a otra 
 
 ## Preguntas frecuentes
 
-**¿Tengo que producir todos los artefactos?** No. Dejá afuera lo que no aplica y explicá por qué. `field check` lo sigue mostrando como faltante y el gate lo registra como tal.
+**¿Tengo que producir todos los artefactos?** No. Dejá afuera lo que no aplica y registrá quién lo acordó y por qué: `field skip ID --by "Ana Ejemplo" --reason "..."`. Sin ese registro, `field check` lo muestra como faltante y el gate lo registra como tal.
 
 **¿Pueden trabajar varias personas en el mismo workspace?** Sí, de a una, mediante Git y handoffs. F.I.E.L.D. no bloquea archivos ni combina sesiones simultáneas.
 

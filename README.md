@@ -78,6 +78,7 @@ The main commands are below; the [CLI reference](docs/en/cli-reference.md) has e
 | `field artifact ID [path]` | Create one artifact from its template, such as `mission-brief` |
 | `field check [path]` | List missing or unfilled artifacts for the active stage |
 | `field confirm ID [path] --by "..."` | Record that a named person confirmed an artifact, or received the latest `handoff` |
+| `field skip ID [path] --by "..." --reason "..."` | Record that a named person agreed not to write an artifact, so it is not listed as missing |
 | `field gate G0 [path] --decision go --owner "..." --rationale "..."` | Record the decision a named person made: `go`, `revise`, or `stop` |
 | `field evaluate packet.json` | Record an independent evaluation of an evidence packet; it never approves |
 | `field doctor [path]` | Check version, runtime, and that managed files are present |

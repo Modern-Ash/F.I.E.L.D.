@@ -30,6 +30,7 @@ Commands of the `field` CLI in v0.2.0. For a walkthrough, see [your first engage
 | [`artifact`](#field-artifact) | `.field/artifacts/ID.md` |
 | [`check`](#field-check) | Nothing |
 | [`confirm`](#field-confirm) | `.field/session.json`, `.field/confirmations.md` |
+| [`skip`](#field-skip) | `.field/session.json`, `.field/decisions.md` |
 | [`gate`](#field-gate) | `.field/session.json`, `.field/session-handoff.md`, `.field/decisions.md` |
 | [`handoff`](#field-handoff) | `.field/session.json`, `.field/session-handoff.md` |
 | [`evaluate`](#field-evaluate) | `.field/evaluations/` |
@@ -139,6 +140,7 @@ Lists the artifacts of a stage, by default the active one, with one of these res
 | Result | Meaning |
 |---|---|
 | `missing` | The file does not exist |
+| `skipped by NAME: REASON` | The file does not exist, and that person agreed not to write it. It is not a gap |
 | `template fields not filled in` | A line of the template is still unchanged |
 | `filled in; not confirmed` | No template lines remain, and nobody confirmed it |
 | `filled in; confirmed by NAME` | That person confirmed the current content |
@@ -154,6 +156,14 @@ field confirm ID|handoff [workspace] --by NAME [--note TEXT]
 
 Records that a person confirmed the current content of an artifact. With `handoff` as the ID, it records that they received the latest handoff. It rejects an artifact that is missing or has unfilled template fields. `--note` can hold the role, the source, or a condition.
 
+### `field skip`
+
+```text
+field skip ID [workspace] --by NAME --reason TEXT
+```
+
+Records that a person agreed not to write an artifact. `field check` then shows it as skipped, and the gate lists it separately from the gaps. It rejects an artifact whose file exists. Creating the file with `field artifact`, or confirming one written by hand, ends the skip.
+
 ### `field gate`
 
 ```text
@@ -168,7 +178,7 @@ Records a decision that a person already made. `--evidence` can be repeated.
 | `revise` | The stage of that gate, `in_progress` |
 | `stop` | The stage of that gate, `blocked` |
 
-It records the missing, unfilled, and unconfirmed artifacts with the decision, and a fingerprint of each existing one. Gaps do not block it. After `go`, the decision owner is empty until the next one is known.
+It records the missing, unfilled, and unconfirmed artifacts with the decision, the skipped ones, and a fingerprint of each existing one. Gaps do not block it. After `go`, the decision owner is empty until the next one is known.
 
 ### `field evaluate`
 

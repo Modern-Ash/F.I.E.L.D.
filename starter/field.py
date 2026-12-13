@@ -416,10 +416,27 @@ def run_confirm(args):
     for warning in field_stage.handoff_warnings(root, data) if args.target == "handoff" else ():
         print(f"Warning / Aviso: {warning}", file=sys.stderr)
     data.setdefault("confirmations", []).append(record)
+    (data.get("skipped_artifacts") or {}).pop(args.target, None)  # the document exists after all
     data["updated_at"] = record["confirmed_at"]
     write_session(path, data)
     field_stage.append_confirmation(root, record, data.get("locale"))
     print(f"{args.target}: {field_stage.confirmation_label(data, args.target, record['sha256'])} | SHA-256 {record['sha256'][:12]}")
+
+def run_artifact(args):
+    path, data = load_session(args.workspace)
+    print(field_stage.create_artifact(path.parent.parent, args.id))
+    if (data.get("skipped_artifacts") or {}).pop(args.id, None):
+        write_session(path, data)
+
+def run_skip(args):
+    path, data = load_session(args.workspace)
+    root = path.parent.parent
+    record = field_stage.skip(root, args.id, args.by, args.reason, now_utc())
+    data.setdefault("skipped_artifacts", {})[args.id] = record
+    data["updated_at"] = record["recorded_at"]
+    write_session(path, data)
+    field_stage.append_skip(root, args.id, record, data.get("locale"))
+    print(f"{args.id}: {field_stage.skip_label(data, args.id)}")
 
 def run_gate(args):
     path, data = load_session(args.workspace)
@@ -521,6 +538,15 @@ def build_parser():
     confirm.add_argument("--by", required=True, help="Person who confirmed / Persona que confirmó")
     confirm.add_argument("--note", default="", help="Role, source, or condition / Rol, fuente o condición")
 
+    skip = commands.add_parser(
+        "skip", help="Record that a named person agreed not to write an artifact / "
+                     "Registrar que una persona acordó no escribir un artefacto"
+    )
+    skip.add_argument("id", help="Artifact ID, such as mission-brief / ID del artefacto")
+    skip.add_argument("workspace", nargs="?", default=".", help="F.I.E.L.D. workspace directory")
+    skip.add_argument("--by", required=True, help="Person who agreed / Persona que lo acordó")
+    skip.add_argument("--reason", required=True, help="Why it does not apply / Por qué no aplica")
+
     gate = commands.add_parser(
         "gate", help="Record a gate decision made by a named person / Registrar la decisión de una persona responsable"
     )
@@ -563,8 +589,9 @@ def main():
                 import field_upgrade
             raise SystemExit(field_upgrade.run(args.workspace, args.dry_run))
         elif args.command == "artifact":
-            path, _ = load_session(args.workspace)
-            print(field_stage.create_artifact(path.parent.parent, args.id))
+            run_artifact(args)
+        elif args.command == "skip":
+            run_skip(args)
         elif args.command == "check":
             path, data = load_session(args.workspace)
             raise SystemExit(field_stage.run_check(path.parent.parent, data, args.stage))

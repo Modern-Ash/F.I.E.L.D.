@@ -78,6 +78,7 @@ Estos son los comandos principales; la [referencia de la CLI](docs/es/referencia
 | `field artifact ID [ruta]` | Crear un artefacto desde su plantilla, por ejemplo `mission-brief` |
 | `field check [ruta]` | Listar artefactos faltantes o sin completar de la etapa activa |
 | `field confirm ID [ruta] --by "..."` | Registrar que una persona confirmó un artefacto o recibió el último `handoff` |
+| `field skip ID [ruta] --by "..." --reason "..."` | Registrar que una persona acordó no escribir un artefacto, para que no figure como faltante |
 | `field gate G0 [ruta] --decision go --owner "..." --rationale "..."` | Registrar la decisión de una persona identificada: `go`, `revise` o `stop` |
 | `field evaluate paquete.json` | Registrar una evaluación independiente de un paquete de evidencia; nunca aprueba |
 | `field doctor [ruta]` | Revisar versión, runtime y que los archivos gestionados existan |

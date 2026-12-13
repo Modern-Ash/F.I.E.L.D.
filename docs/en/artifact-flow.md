@@ -29,6 +29,7 @@ Each artifact is one Markdown file. The agent or a person edits it; the CLI only
 | Step | Command | What changes |
 |---|---|---|
 | Create | `field artifact mission-brief` | A draft appears in `.field/artifacts/`, copied from the template |
+| Skip instead | `field skip mission-brief --by "NAME" --reason "TEXT"` | The agreement is recorded; no file is created and it stops counting as missing |
 | Fill in | The agent or a person edits the file | `field check` stops reporting unfilled template fields |
 | Confirm | `field confirm mission-brief --by "NAME"` | A confirmation is recorded; the file itself is not modified |
 | Hand off | `field handoff --artifact mission-brief ...` | The handoff stores a fingerprint of the file as it was delivered |

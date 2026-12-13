@@ -316,6 +316,59 @@ class WorkspaceGenerationTest(unittest.TestCase):
             handoff()
             self.assertIn("Latest handoff receipt: not confirmed", run("resume", str(target)).stdout)
 
+    def test_skipped_artifact_is_not_a_gap(self):
+        cli = Path(field_init.__file__).with_name("field.py")
+        for language, skipped in (("en", "skipped by Ana"), ("es", "omitido por Ana")):
+            with self.subTest(locale=language), tempfile.TemporaryDirectory() as tmp:
+                target = Path(tmp) / "ws"
+                field_init.write_workspace(target, field_init.build_outputs("Synthetic", language, field_init.AGENTS[0]))
+
+                def run(*args):
+                    return subprocess.run([sys.executable, str(cli), *args], capture_output=True, text=True)
+
+                def skip(artifact, by="Ana", reason="Single user"):
+                    return run("skip", artifact, str(target), "--by", by, "--reason", reason)
+
+                def gate():
+                    run("gate", "G0", str(target), "--decision", "revise", "--owner", "Ana", "--rationale", "R")
+                    return json.loads((target / ".field/session.json").read_text(encoding="utf-8"))["gate_decisions"]["G0"]
+
+                self.assertEqual(skip("unknown").returncode, 2)
+                self.assertEqual(skip("mission-brief", by=" ").returncode, 2)
+                self.assertEqual(skip("mission-brief", reason=" ").returncode, 2)
+                self.assertEqual(run("check", str(target)).returncode, 1)
+
+                others = ("stakeholder-decision-map", "opportunity-portfolio", "value-hypothesis")
+                for artifact in ("mission-brief", *others):
+                    self.assertEqual(skip(artifact).returncode, 0)
+                checked = run("check", str(target))
+                self.assertEqual(checked.returncode, 0)
+                self.assertEqual(checked.stdout.count(skipped), 4)
+                self.assertIn("Single user", checked.stdout)
+                self.assertFalse((target / ".field/artifacts/mission-brief.md").exists())
+                record = gate()
+                self.assertEqual(record["open_gaps"], [])
+                self.assertEqual(len(record["skipped"]), 4)
+                decisions = (target / ".field/decisions.md").read_text(encoding="utf-8")
+                self.assertIn("## mission-brief", decisions)
+
+                # Writing the document ends the skip, and an existing document cannot be skipped.
+                self.assertEqual(run("artifact", "mission-brief", str(target)).returncode, 0)
+                self.assertEqual(skip("mission-brief").returncode, 2)
+                self.assertEqual(run("check", str(target)).returncode, 1)
+                brief = target / ".field/artifacts/mission-brief.md"
+                brief.unlink()
+                self.assertEqual(run("check", str(target)).returncode, 1)
+
+                # The same holds for a file written by hand and then confirmed.
+                other = target / ".field/artifacts/value-hypothesis.md"
+                other.write_text("Synthetic\n", encoding="utf-8")
+                self.assertEqual(run("confirm", "value-hypothesis", str(target), "--by", "Ana").returncode, 0)
+                other.unlink()
+                record = gate()
+                self.assertEqual(len(record["open_gaps"]), 2)
+                self.assertEqual(len(record["skipped"]), 2)
+
     def test_documented_packet_shape_is_accepted(self):
         import field_evaluate
         with tempfile.TemporaryDirectory() as tmp:
