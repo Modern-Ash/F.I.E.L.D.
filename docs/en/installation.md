@@ -8,7 +8,7 @@
 F.I.E.L.D. is installed as a command-line product, separately from the workspace it initializes. The supported installation uses [uv](https://docs.astral.sh/uv/) to create an isolated tool environment:
 
 ```sh
-uv tool install "git+https://github.com/Modern-Ash/F.I.E.L.D..git@v0.2.0"
+uv tool install field-engagement-cli
 field --help
 ```
 
@@ -132,15 +132,15 @@ Every pull request and every push to `main` runs [`validate.yml`](../../.github/
 To release, set the version in `starter/version.json`, merge it to `main`, then push a matching tag:
 
 ```sh
-git tag v0.2.0
-git push origin v0.2.0
+git tag vX.Y.Z
+git push origin vX.Y.Z
 ```
 
 [`release.yml`](../../.github/workflows/release.yml) reruns the checks, rejects a tag that does not match `starter/version.json`, builds and smoke-tests the distributions, and creates a GitHub release with the sdist, the wheel, a `SHA256SUMS` file, and generated release notes. It needs no PyPI token. GitHub Releases are always created after validation. PyPI publication is an optional, protected step: the workflow publishes to TestPyPI, installs and smoke-tests that version, then waits for approval in the `pypi` GitHub Environment before publishing the same tested distributions to PyPI. Without the required repository variables, the PyPI jobs are skipped.
 
-### Enable PyPI publishing
+### PyPI publishing configuration
 
-The package name is `field-engagement-cli`; the installed command remains `field`. Before first publication, confirm the name is available on both PyPI and TestPyPI.
+The package name is `field-engagement-cli`; the installed command remains `field`. This repository published version 0.2.1 to PyPI. The following setup is for maintainers configuring the workflow in another repository or reviewing this repository’s release settings.
 
 1. On **both** PyPI and TestPyPI, add a GitHub Actions Trusted Publisher for project `field-engagement-cli`, owner `Modern-Ash`, repository `F.I.E.L.D.`, workflow filename `release.yml`, and environment `testpypi` or `pypi`. PyPI can create a new project when its pending publisher is first used.
 2. In GitHub repository settings, create the `testpypi` and `pypi` environments. Require a maintainer's approval for the `pypi` environment and restrict deployment branches/tags to the release policy.
