@@ -158,7 +158,7 @@ uv tool uninstall field-engagement-cli
 
 ## Estado actual
 
-Versión 0.2.0. La CLI y la generación del workspace están implementadas y se prueban en CI. Los contratos de etapas y artefactos siguen propuestos. El estado de cada runtime figura en [Runtimes soportados](#runtimes-soportados).
+La CLI y la generación del workspace están implementadas y se prueban en CI. Los contratos de etapas y artefactos siguen propuestos. El estado de cada runtime figura en [Runtimes soportados](#runtimes-soportados). La versión actual está en el [registro de cambios](CHANGELOG.es.md).
 
 F.I.E.L.D. es independiente y no está afiliado ni cuenta con el respaldo de sus referencias de diseño.
 

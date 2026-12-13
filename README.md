@@ -158,7 +158,7 @@ uv tool uninstall field-engagement-cli
 
 ## Current status
 
-Version 0.2.1. The CLI and workspace scaffold are implemented and tested in CI. Stage and artifact contracts remain proposed. Runtime status is listed under [Runtime support](#runtime-support).
+The CLI and workspace scaffold are implemented and tested in CI. Stage and artifact contracts remain proposed. Runtime status is listed under [Runtime support](#runtime-support). See the [changelog](CHANGELOG.md) for the current version.
 
 F.I.E.L.D. is independent and is not affiliated with or endorsed by its design references.
 

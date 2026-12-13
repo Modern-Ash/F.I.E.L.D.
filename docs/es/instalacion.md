@@ -140,7 +140,7 @@ git push origin vX.Y.Z
 
 ### Configuración de publicación en PyPI
 
-El nombre del paquete es `field-engagement-cli`; el comando instalado sigue siendo `field`. Este repositorio publicó la versión 0.2.1 en PyPI. Los pasos siguientes sirven para que quienes mantienen el proyecto configuren el workflow en otro repositorio o revisen la configuración de releases de este repositorio.
+El nombre del paquete es `field-engagement-cli`; el comando instalado sigue siendo `field`. Este repositorio publica en PyPI. Los pasos siguientes sirven para que quienes mantienen el proyecto configuren el workflow en otro repositorio o revisen la configuración de releases de este repositorio.
 
 1. En **PyPI y TestPyPI**, agrega un Trusted Publisher de GitHub Actions para el proyecto `field-engagement-cli`, propietario `Modern-Ash`, repositorio `F.I.E.L.D.`, workflow `release.yml` y entorno `testpypi` o `pypi`. PyPI puede crear un proyecto nuevo cuando se usa por primera vez su publisher pendiente.
 2. En la configuración del repositorio de GitHub, crea los entornos `testpypi` y `pypi`. Exige aprobación de un mantenedor para el entorno `pypi` y limita las ramas/tags que pueden desplegar según la política de releases.
