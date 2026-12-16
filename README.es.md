@@ -17,6 +17,10 @@ F.I.E.L.D. incluye una CLI, instrucciones de proyecto y archivos de agente por r
 
 Este repositorio es el **engine**. Instalás su CLI una vez y lo desplegás en tu propio proyecto o workspace con `field init`; vos y tu agente trabajan ahí, no en este repositorio.
 
+## Atlas de documentación
+
+Navegá las etapas, los artefactos, los handoffs, las decisiones y las guías en el [portal HTML bilingüe](docs/index.html). Descargá el archivo y abrilo en el navegador, o publicalo con GitHub Pages. GitHub muestra el código HTML en su visor. Consultá la [guía del portal](docs/site/README.md).
+
 ## Las cinco etapas
 
 | Etapa | Nombre | Resultado principal | Gate |

@@ -1,0 +1,171 @@
+{
+  "F": {
+    "work": {
+      "en": "Clarify the priority, outcome, scope and decision owner. Compare impact, effort and confidence.",
+      "es": "Aclarar prioridad, resultado, alcance y responsable de decidir. Comparar impacto, esfuerzo y confianza."
+    },
+    "gateQuestion": {
+      "en": "Is the opportunity bounded, with an accountable owner or explicit gap and an answerable evidence question?",
+      "es": "¿La oportunidad está acotada, con responsable o brecha explícita y una pregunta de evidencia que se puede responder?"
+    },
+    "handoff": {
+      "sender": {
+        "en": "Initiative lead and business/workflow owner",
+        "es": "Líder de iniciativa y responsable de negocio o del flujo"
+      },
+      "recipient": {
+        "en": "Workflow owner and intended users",
+        "es": "Responsable del flujo y usuarios previstos"
+      },
+      "next": {
+        "en": "Walk through current work and identify available evidence",
+        "es": "Recorrer el trabajo actual e identificar evidencia disponible"
+      },
+      "authority": {
+        "en": "Business owner confirms priority; workflow owner validates process facts",
+        "es": "El responsable de negocio confirma la prioridad y el del flujo valida los hechos"
+      }
+    },
+    "loop": null
+  },
+  "I": {
+    "work": {
+      "en": "Map actual steps, handoffs, exceptions, judgment, systems and data with operators. Establish a baseline and evidence limits.",
+      "es": "Mapear con operadores los pasos reales, handoffs, excepciones, juicio, sistemas y datos. Establecer línea base y límites de evidencia."
+    },
+    "gateQuestion": {
+      "en": "Are important workflow claims supported and material gaps visible?",
+      "es": "¿Hay respaldo para las afirmaciones importantes del flujo y están visibles las brechas materiales?"
+    },
+    "handoff": {
+      "sender": {
+        "en": "Workflow owner with initiative lead",
+        "es": "Responsable del flujo con el líder de iniciativa"
+      },
+      "recipient": {
+        "en": "Workflow owner, technical and governance partners",
+        "es": "Responsable del flujo y especialistas técnicos y de gobernanza"
+      },
+      "next": {
+        "en": "Define the intervention, human checks and evaluation requirements",
+        "es": "Definir intervención, controles humanos y requisitos de evaluación"
+      },
+      "authority": {
+        "en": "Workflow owner validates process; specialists decide within their remit",
+        "es": "El responsable valida el proceso y los especialistas deciden en su ámbito"
+      }
+    },
+    "loop": {
+      "to": "F",
+      "label": {
+        "en": "Opportunity, scope or owner changes",
+        "es": "Cambia la oportunidad, el alcance o el responsable"
+      }
+    }
+  },
+  "E": {
+    "work": {
+      "en": "Define the bounded intervention, AI and human responsibilities, safeguards, architecture and representative tests.",
+      "es": "Definir la intervención acotada, las responsabilidades de IA y personas, las salvaguardas, la arquitectura y las pruebas."
+    },
+    "gateQuestion": {
+      "en": "Are scope, owners, controls, tests, acceptance criteria and open decisions explicit?",
+      "es": "¿Están claros el alcance, los responsables, los controles, las pruebas, los criterios de aceptación y las decisiones abiertas?"
+    },
+    "handoff": {
+      "sender": {
+        "en": "Workflow owner and technical partner",
+        "es": "Responsable del flujo y especialista técnico"
+      },
+      "recipient": {
+        "en": "Pilot owner, intended users and evaluators",
+        "es": "Responsable del piloto, usuarios previstos y evaluadores"
+      },
+      "next": {
+        "en": "Build or configure the minimum viable loop and run authorized cases",
+        "es": "Construir o configurar el ciclo mínimo y ejecutar los casos autorizados"
+      },
+      "authority": {
+        "en": "Named owner authorizes the test; confirm data permission separately",
+        "es": "El responsable identificado autoriza la prueba y confirma el permiso de datos por separado"
+      }
+    },
+    "loop": {
+      "to": "I",
+      "label": {
+        "en": "Design relies on an unverified workflow fact",
+        "es": "El diseño depende de un hecho sin verificar"
+      }
+    }
+  },
+  "L": {
+    "work": {
+      "en": "Run the bounded test, record observed results and operator signals, plan support and compare with the baseline.",
+      "es": "Ejecutar la prueba acotada, registrar resultados y señales de operadores, planificar soporte y comparar con la línea base."
+    },
+    "gateQuestion": {
+      "en": "What do evidence, safeguards and capacity support: Revise, Pause, Stop, Continue or a separate request to Expand?",
+      "es": "¿Qué respaldan la evidencia, las salvaguardas y la capacidad: revisar, pausar, detener, continuar o solicitar expansión?"
+    },
+    "handoff": {
+      "sender": {
+        "en": "Workflow owner and initiative lead",
+        "es": "Responsable del flujo y líder de iniciativa"
+      },
+      "recipient": {
+        "en": "Operating owner, support owners and required approvers",
+        "es": "Responsable operativo, responsables de soporte y aprobadores"
+      },
+      "next": {
+        "en": "Complete operational readiness and prepare acceptance",
+        "es": "Completar la preparación operativa y preparar la aceptación"
+      },
+      "authority": {
+        "en": "Named decision owner authorizes the next scope. Expansion requires separate approval",
+        "es": "El responsable autoriza el próximo alcance. La expansión requiere aprobación separada"
+      }
+    },
+    "loop": {
+      "to": "E",
+      "label": {
+        "en": "A test fails because of design or safeguards",
+        "es": "Una prueba falla por el diseño o las salvaguardas"
+      }
+    }
+  },
+  "D": {
+    "work": {
+      "en": "Prepare operations, support, monitoring, recovery and transfer. Record reusable learning and conditions for new scope.",
+      "es": "Preparar operación, soporte, monitoreo, recuperación y transferencia. Registrar aprendizajes reutilizables y condiciones para otro alcance."
+    },
+    "gateQuestion": {
+      "en": "Has the receiving owner explicitly accepted responsibilities, support, monitoring and open conditions?",
+      "es": "¿El responsable receptor aceptó explícitamente las responsabilidades, el soporte, el monitoreo y las condiciones abiertas?"
+    },
+    "handoff": {
+      "sender": {
+        "en": "Outgoing initiative and workflow team",
+        "es": "Equipo saliente de iniciativa y flujo"
+      },
+      "recipient": {
+        "en": "Accepted operating owner; business owner for a new scope",
+        "es": "Responsable operativo que acepta y responsable de negocio para otro alcance"
+      },
+      "next": {
+        "en": "Operate within approved scope or frame a new opportunity",
+        "es": "Operar dentro del alcance aprobado o enmarcar otra oportunidad"
+      },
+      "authority": {
+        "en": "Operating owner accepts transfer; authorized organization owner decides expansion",
+        "es": "El responsable operativo acepta la transferencia y el responsable autorizado decide la expansión"
+      }
+    },
+    "loop": {
+      "to": "L",
+      "label": {
+        "en": "Operation reveals an untested failure or risk",
+        "es": "La operación revela una falla o riesgo sin probar"
+      }
+    }
+  }
+}
