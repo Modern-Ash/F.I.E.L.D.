@@ -142,6 +142,8 @@ uv tool uninstall field-engagement-cli
 
 ## Explore the project
 
+- [Workflow board and Miro diagrams](docs/diagrams/README.md)
+
 - [Your first engagement, step by step](docs/en/guides/first-engagement.md)
 - [CLI reference](docs/en/cli-reference.md)
 - [Method: stages and gates](docs/en/method.md)

@@ -1,0 +1,29 @@
+flowchart TB
+  R["Request"] --> F["F · Frame the mission"]
+  F --> G0{"G0 · Mission fit"}
+  G0 -->|"revise"| F
+  G0 -->|"go"| I["I · Investigate the work"]
+  I --> G1{"G1 · Reality sufficiency"}
+  G1 -->|"revise"| I
+  G1 -->|"go"| E["E · Engineer the intervention"]
+  E --> G2{"G2 · Build-ready"}
+  G2 -->|"revise"| E
+  G2 -->|"go"| L["L · Launch a bounded loop"]
+  L --> G3{"G3 · Pilot decision"}
+  G3 -->|"revise"| L
+  G3 -->|"authorized next scope"| D["D · Deliver, operate and learn"]
+  D --> G4{"G4 · Operational acceptance"}
+  G4 -->|"revise"| D
+  G4 -->|"go"| O["Operations"]
+  G3 -->|"pause / stop"| P["Record decision"]
+  I -. "Opportunity, scope or owner changes" .-> F
+  E -. "Design relies on an unverified workflow fact" .-> I
+  L -. "A test fails because of design or safeguards" .-> E
+  D -. "Operation reveals an untested failure or risk" .-> L
+  O -. "New scope" .-> F
+  classDef stage fill:#DDF3F0,stroke:#087E83,color:#12354A,stroke-width:2px;
+  classDef artifact fill:#EAF0FA,stroke:#5577A8,color:#183451;
+  classDef gate fill:#FFF1CB,stroke:#AA7000,color:#503500,stroke-width:2px;
+  classDef stop fill:#FCE6E6,stroke:#A64444,color:#602020;
+  class F,I,E,L,D stage;
+  class G0,G1,G2,G3,G4 gate;

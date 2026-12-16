@@ -1,0 +1,20 @@
+flowchart TB
+  A["Leer coordinador y sesión"] --> B["field resume ."]
+  B --> C["Leer artefactos y fuentes"]
+  C --> D["field artifact ID"]
+  D --> E["Editar Markdown de trabajo"]
+  E --> F["field handoff"]
+  F --> G{"El receptor confirma recepción"}
+  G --> H["field confirm handoff"]
+  E --> I{"El responsable confirma el artefacto"}
+  I -->|"confirmado"| J["field confirm ID"]
+  J --> K{"La persona identificada decide el gate"}
+  K -->|"decisión explícita"| L["field gate"]
+  L --> M["Registrar decisión y huellas"]
+  M -. "Artefacto modificado" .-> C
+  C -. "Omisión acordada" .-> N["field skip"]
+  N --> F
+  classDef gate fill:#FFF1CB,stroke:#AA7000,color:#503500;
+  classDef artifact fill:#EAF0FA,stroke:#5577A8,color:#183451;
+  class G,I,K gate;
+  class D,E,J artifact;

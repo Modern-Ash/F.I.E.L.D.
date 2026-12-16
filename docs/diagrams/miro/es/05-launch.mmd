@@ -1,0 +1,37 @@
+flowchart LR
+  I0["poc-acceptance-contract"] --> W
+  I1["value-hypothesis"] --> W
+  I2["ai-human-boundary"] --> W
+  I3["architecture-decision-record"] --> W
+  I4["governance-risk-overlay"] --> W
+  I5["state-action-evidence-model"] --> W
+  I6["eval-pack"] --> W
+  I7["workflow-baseline"] --> W
+  I8["stakeholder-decision-map"] --> W
+  W["L · Lanzar un ciclo acotado"]
+  W --> A0["minimum-viable-loop"]
+  A0 --> R
+  W --> A1["case-replay-pack"]
+  A1 --> R
+  W --> A2["evaluation-results"]
+  A2 --> R
+  W --> A3["field-signal-log"]
+  A3 --> R
+  W --> A4["adoption-plan"]
+  A4 --> R
+  W --> A5["pilot-decision"]
+  A5 --> R
+  R["Revisar fuentes y evidencia"] --> G{"G3 · Decisión del piloto · Decisión humana"}
+  G -->|"go"| H["Handoff"]
+  H --> P["Responsable operativo, responsables de soporte y aprobadores"]
+  P --> N["Próxima acción · Completar la preparación operativa y preparar la aceptación"]
+  G -->|"revise"| W
+  G -->|"stop"| S["Registrar detención"]
+  classDef stage fill:#DDF3F0,stroke:#087E83,color:#12354A,stroke-width:2px;
+  classDef artifact fill:#EAF0FA,stroke:#5577A8,color:#183451;
+  classDef gate fill:#FFF1CB,stroke:#AA7000,color:#503500,stroke-width:2px;
+  classDef stop fill:#FCE6E6,stroke:#A64444,color:#602020;
+  class W stage;
+  class A0,A1,A2,A3,A4,A5 artifact;
+  class G gate;
+  class S stop;
