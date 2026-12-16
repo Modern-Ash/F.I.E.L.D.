@@ -1,0 +1,36 @@
+flowchart LR
+  I0["operational-reality-map"] --> W
+  I1["evidence-ledger"] --> W
+  I2["system-data-terrain"] --> W
+  I3["stakeholder-decision-map"] --> W
+  I4["workflow-baseline"] --> W
+  I5["value-hypothesis"] --> W
+  W["E · Diseñar la intervención"]
+  W --> A0["system-problem-frame"]
+  A0 --> R
+  W --> A1["ai-human-boundary"]
+  A1 --> R
+  W --> A2["state-action-evidence-model"]
+  A2 --> R
+  W --> A3["governance-risk-overlay"]
+  A3 --> R
+  W --> A4["architecture-decision-record"]
+  A4 --> R
+  W --> A5["eval-pack"]
+  A5 --> R
+  W --> A6["poc-acceptance-contract"]
+  A6 --> R
+  R["Revisar fuentes y evidencia"] --> G{"G2 · Listo para construir · Decisión humana"}
+  G -->|"go"| H["Handoff"]
+  H --> P["Responsable del piloto, usuarios previstos y evaluadores"]
+  P --> N["Próxima acción · Construir o configurar el ciclo mínimo y ejecutar los casos autorizados"]
+  G -->|"revise"| W
+  G -->|"stop"| S["Registrar detención"]
+  classDef stage fill:#DDF3F0,stroke:#087E83,color:#12354A,stroke-width:2px;
+  classDef artifact fill:#EAF0FA,stroke:#5577A8,color:#183451;
+  classDef gate fill:#FFF1CB,stroke:#AA7000,color:#503500,stroke-width:2px;
+  classDef stop fill:#FCE6E6,stroke:#A64444,color:#602020;
+  class W stage;
+  class A0,A1,A2,A3,A4,A5,A6 artifact;
+  class G gate;
+  class S stop;

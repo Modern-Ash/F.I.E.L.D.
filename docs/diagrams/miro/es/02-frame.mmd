@@ -1,0 +1,27 @@
+flowchart LR
+  I0["Solicitud y contexto autorizado"] --> W
+  I1["expansion-roadmap (si existen)"] --> W
+  I2["asset-distillation-log (si existen)"] --> W
+  W["F · Enmarcar la misión"]
+  W --> A0["mission-brief"]
+  A0 --> R
+  W --> A1["stakeholder-decision-map"]
+  A1 --> R
+  W --> A2["opportunity-portfolio"]
+  A2 --> R
+  W --> A3["value-hypothesis"]
+  A3 --> R
+  R["Revisar fuentes y evidencia"] --> G{"G0 · Encaje de misión · Decisión humana"}
+  G -->|"go"| H["Handoff"]
+  H --> P["Responsable del flujo y usuarios previstos"]
+  P --> N["Próxima acción · Recorrer el trabajo actual e identificar evidencia disponible"]
+  G -->|"revise"| W
+  G -->|"stop"| S["Registrar detención"]
+  classDef stage fill:#DDF3F0,stroke:#087E83,color:#12354A,stroke-width:2px;
+  classDef artifact fill:#EAF0FA,stroke:#5577A8,color:#183451;
+  classDef gate fill:#FFF1CB,stroke:#AA7000,color:#503500,stroke-width:2px;
+  classDef stop fill:#FCE6E6,stroke:#A64444,color:#602020;
+  class W stage;
+  class A0,A1,A2,A3 artifact;
+  class G gate;
+  class S stop;

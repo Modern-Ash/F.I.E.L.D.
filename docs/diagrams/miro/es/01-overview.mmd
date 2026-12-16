@@ -1,0 +1,29 @@
+flowchart TB
+  R["Solicitud"] --> F["F · Enmarcar la misión"]
+  F --> G0{"G0 · Encaje de misión"}
+  G0 -->|"revise"| F
+  G0 -->|"go"| I["I · Investigar el trabajo"]
+  I --> G1{"G1 · Suficiencia de realidad"}
+  G1 -->|"revise"| I
+  G1 -->|"go"| E["E · Diseñar la intervención"]
+  E --> G2{"G2 · Listo para construir"}
+  G2 -->|"revise"| E
+  G2 -->|"go"| L["L · Lanzar un ciclo acotado"]
+  L --> G3{"G3 · Decisión del piloto"}
+  G3 -->|"revise"| L
+  G3 -->|"próximo alcance autorizado"| D["D · Entregar, operar y aprender"]
+  D --> G4{"G4 · Aceptación operativa"}
+  G4 -->|"revise"| D
+  G4 -->|"go"| O["Operación"]
+  G3 -->|"pausar / detener"| P["Registrar decisión"]
+  I -. "Cambia la oportunidad, el alcance o el responsable" .-> F
+  E -. "El diseño depende de un hecho sin verificar" .-> I
+  L -. "Una prueba falla por el diseño o las salvaguardas" .-> E
+  D -. "La operación revela una falla o riesgo sin probar" .-> L
+  O -. "Nuevo alcance" .-> F
+  classDef stage fill:#DDF3F0,stroke:#087E83,color:#12354A,stroke-width:2px;
+  classDef artifact fill:#EAF0FA,stroke:#5577A8,color:#183451;
+  classDef gate fill:#FFF1CB,stroke:#AA7000,color:#503500,stroke-width:2px;
+  classDef stop fill:#FCE6E6,stroke:#A64444,color:#602020;
+  class F,I,E,L,D stage;
+  class G0,G1,G2,G3,G4 gate;

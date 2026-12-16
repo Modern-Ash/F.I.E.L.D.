@@ -1,0 +1,36 @@
+flowchart LR
+  I0["pilot-decision"] --> W
+  I1["evaluation-results"] --> W
+  I2["field-signal-log"] --> W
+  I3["minimum-viable-loop"] --> W
+  I4["state-action-evidence-model"] --> W
+  I5["governance-risk-overlay"] --> W
+  I6["adoption-plan"] --> W
+  I7["stakeholder-decision-map"] --> W
+  W["D · Entregar, operar y aprender"]
+  W --> A0["production-readiness-review"]
+  A0 --> R
+  W --> A1["day-2-operations-plan"]
+  A1 --> R
+  W --> A2["runbook"]
+  A2 --> R
+  W --> A3["handoff-record"]
+  A3 --> R
+  W --> A4["expansion-roadmap"]
+  A4 --> R
+  W --> A5["asset-distillation-log"]
+  A5 --> R
+  R["Revisar fuentes y evidencia"] --> G{"G4 · Aceptación operativa · Decisión humana"}
+  G -->|"go"| H["Handoff"]
+  H --> P["Responsable operativo que acepta y responsable de negocio para otro alcance"]
+  P --> N["Próxima acción · Operar dentro del alcance aprobado o enmarcar otra oportunidad"]
+  G -->|"revise"| W
+  G -->|"stop"| S["Registrar detención"]
+  classDef stage fill:#DDF3F0,stroke:#087E83,color:#12354A,stroke-width:2px;
+  classDef artifact fill:#EAF0FA,stroke:#5577A8,color:#183451;
+  classDef gate fill:#FFF1CB,stroke:#AA7000,color:#503500,stroke-width:2px;
+  classDef stop fill:#FCE6E6,stroke:#A64444,color:#602020;
+  class W stage;
+  class A0,A1,A2,A3,A4,A5 artifact;
+  class G gate;
+  class S stop;

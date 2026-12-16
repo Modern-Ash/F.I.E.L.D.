@@ -1,0 +1,2 @@
+# Build-time only. The portal has no runtime dependencies.
+Markdown==3.7

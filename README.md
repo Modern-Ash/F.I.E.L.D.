@@ -17,6 +17,10 @@ F.I.E.L.D. provides a CLI, project instructions and runtime-specific agent files
 
 This repository is the **engine**. You install its CLI once and deploy it into your own project or workspace with `field init`; you and your agent work there, not in this repository.
 
+## Documentation atlas
+
+Explore stages, artifacts, handoffs, gates and guides in the [bilingual HTML portal](docs/index.html). Download the file and open it in a browser, or publish it through GitHub Pages. GitHub displays HTML source in its file viewer. See the [portal setup guide](docs/site/README.md).
+
 ## The five stages
 
 | Stage | Name | Main outcome | Gate |
@@ -141,6 +145,8 @@ uv tool uninstall field-engagement-cli
 - A complete generated workspace or a passing smoke test does not establish permission to use data, production readiness, or organizational approval.
 
 ## Explore the project
+
+- [Workflow board and Miro diagrams](docs/diagrams/README.md)
 
 - [Your first engagement, step by step](docs/en/guides/first-engagement.md)
 - [CLI reference](docs/en/cli-reference.md)
